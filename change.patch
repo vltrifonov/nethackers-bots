@@ -1,0 +1,27 @@
+diff --git a/base/nhbot_dt448_main/global_logic.py b/base/nhbot_dt448_main/global_logic.py
+index 8a1ce5f..89a0fc7 100644
+--- a/base/nhbot_dt448_main/global_logic.py
++++ b/base/nhbot_dt448_main/global_logic.py
+@@ -482,6 +482,22 @@ class GlobalLogic:
+                 yield True
+                 yielded = True
+ 
++            agent = self.agent
++            bl = agent.blstats
++            if (agent.character.prop.blind and self.dive.diving and bl.depth <= 8
++                    and bl.hitpoints < 0.75 * bl.max_hitpoints and agent._hurt_recently(8)
++                    and bl.time - getattr(self, '_blind_route_diag_turn', -1000) >= 3):
++                self._blind_route_diag_turn = bl.time
++                level = agent.current_level()
++                pos = (int(bl.y), int(bl.x))
++                dis = agent.bfs()
++                goal_positions = [tuple(map(int, t)) for t in zip(*utils.isin(level.objects, G.STAIR_DOWN).nonzero())]
++                near = [tuple(map(int, t)) for t in agent.neighbors(*pos, shuffle=False, diagonal=False)]
++                goals = [(p, int(dis[p]), [int(agent.bfs(*p)[t]) for t in near]) for p in goal_positions]
++                local = [(p, int(dis[p]), int(level.objects[p]), int(agent.glyphs[p])) for p in near]
++                agent.log(f'BLIND WAIT DIAG pos={pos} msg={(agent.message or "")[:150]!r} '
++                          f'local={local} stairs={goals} blind={agent.character.prop.blind} '
++                          f'fight={[(m[3].mname, int(m[1]), int(m[2])) for m in agent.get_visible_monsters()]}')
+             self.agent.direction('.')
+ 
+         if not yielded:
