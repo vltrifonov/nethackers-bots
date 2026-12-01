@@ -1,0 +1,123 @@
+diff --git a/e1_hed_b81587/nhbot/known_items.py b/e1_hed_b81587/nhbot/known_items.py
+index cbb712b..41cc32e 100644
+--- a/e1_hed_b81587/nhbot/known_items.py
++++ b/e1_hed_b81587/nhbot/known_items.py
+@@ -49,6 +49,7 @@ import nle.nethack as nh
+ from . import castle_power, jf_config, utils
+ from . import objects as O
+ from .combat.monster_utils import WEAK_MONSTERS
++from .character import Character
+ from .glyph import G, MON
+ from .item import Item
+ from .level import Level
+@@ -295,7 +296,12 @@ class KnownItemsGuard:
+             yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+         wand, _ = rescue_wand(('striking',))
+         if wand is not None:
+-            yield ('zap', (wand, direction, target), f'known striking at the {name}')
++            bat = self._valley_striking_target(adjacent, target)
++            if bat is not None:
++                aim = agent.calc_direction(bl.y, bl.x, int(bat[1]), int(bat[2]))
++                yield ('zap', (wand, aim, bat), 'known striking at the vampire bat')
++            else:
++                yield ('zap', (wand, direction, target), f'known striking at the {name}')
+         # RAY_BOUNCE_FIX: cold and fire are rays too -- with a wall close behind the target the bolt bounces back
+         # through us (6d6): 7 of our dev deaths were our own bounce (a5 arc-dwa s319: cold at an earth elemental).
+         # A Valkyrie resists cold; otherwise these need the same free run as the other rays, even when critical.
+@@ -313,6 +319,27 @@ class KnownItemsGuard:
+             if wand is not None:
+                 yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+ 
++    def _valley_striking_target(self, adjacent, target):
++        # The bat's rapid bites do more immediate damage than the ghost's touch.
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        if not self.dive.in_valley() or char.role != Character.PRIEST or char.race != Character.HUMAN or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or \
++                len(adjacent) != 2 or target[3].mname != 'ghost' or \
++                'The vampire bat bites!' not in (agent.message or ''):
++            return None
++        bat = next((m for m in adjacent if m[3].mname == 'vampire bat'), None)
++        if bat is None or castle_power.zap_effect(bat[3], 'striking') == 0:
++            return None
++        bl = agent.blstats
++        dy, dx = int(bat[1]) - bl.y, int(bat[2]) - bl.x
++        if abs(dy) + abs(dx) != 1 or self._line_hits_peaceful(dy, dx):
++            return None
++        if self._on_elbereth() and not self.dive._melee_ignores_elbereth(bat[3]):
++            return None
++        return bat
++
+     @staticmethod
+     def _block_key(plan):
+         kind, arg, _ = plan
+diff --git a/e3_hed_8e23ec/nhbot/known_items.py b/e3_hed_8e23ec/nhbot/known_items.py
+index cbb712b..41cc32e 100644
+--- a/e3_hed_8e23ec/nhbot/known_items.py
++++ b/e3_hed_8e23ec/nhbot/known_items.py
+@@ -49,6 +49,7 @@ import nle.nethack as nh
+ from . import castle_power, jf_config, utils
+ from . import objects as O
+ from .combat.monster_utils import WEAK_MONSTERS
++from .character import Character
+ from .glyph import G, MON
+ from .item import Item
+ from .level import Level
+@@ -295,7 +296,12 @@ class KnownItemsGuard:
+             yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+         wand, _ = rescue_wand(('striking',))
+         if wand is not None:
+-            yield ('zap', (wand, direction, target), f'known striking at the {name}')
++            bat = self._valley_striking_target(adjacent, target)
++            if bat is not None:
++                aim = agent.calc_direction(bl.y, bl.x, int(bat[1]), int(bat[2]))
++                yield ('zap', (wand, aim, bat), 'known striking at the vampire bat')
++            else:
++                yield ('zap', (wand, direction, target), f'known striking at the {name}')
+         # RAY_BOUNCE_FIX: cold and fire are rays too -- with a wall close behind the target the bolt bounces back
+         # through us (6d6): 7 of our dev deaths were our own bounce (a5 arc-dwa s319: cold at an earth elemental).
+         # A Valkyrie resists cold; otherwise these need the same free run as the other rays, even when critical.
+@@ -313,6 +319,27 @@ class KnownItemsGuard:
+             if wand is not None:
+                 yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+ 
++    def _valley_striking_target(self, adjacent, target):
++        # The bat's rapid bites do more immediate damage than the ghost's touch.
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        if not self.dive.in_valley() or char.role != Character.PRIEST or char.race != Character.HUMAN or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or \
++                len(adjacent) != 2 or target[3].mname != 'ghost' or \
++                'The vampire bat bites!' not in (agent.message or ''):
++            return None
++        bat = next((m for m in adjacent if m[3].mname == 'vampire bat'), None)
++        if bat is None or castle_power.zap_effect(bat[3], 'striking') == 0:
++            return None
++        bl = agent.blstats
++        dy, dx = int(bat[1]) - bl.y, int(bat[2]) - bl.x
++        if abs(dy) + abs(dx) != 1 or self._line_hits_peaceful(dy, dx):
++            return None
++        if self._on_elbereth() and not self.dive._melee_ignores_elbereth(bat[3]):
++            return None
++        return bat
++
+     @staticmethod
+     def _block_key(plan):
+         kind, arg, _ = plan
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..c3b79ee 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "Priestess striking target during an active vampire bat attack",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
