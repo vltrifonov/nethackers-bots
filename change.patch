@@ -1,0 +1,169 @@
+diff --git a/e0_base_dee75b/nhbot_v2/dive_logic.py b/e0_base_dee75b/nhbot_v2/dive_logic.py
+index 4b45f91..e545523 100644
+--- a/e0_base_dee75b/nhbot_v2/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v2/dive_logic.py
+@@ -1064,7 +1064,13 @@ class DiveLogic:
+                 self.medusa_level = key   # Medusa-2's dark landing room (see MEDUSA_TITAN_DETECT)
+                 agent.log(f'DIVE Medusa level detected: {key} depth {agent.blstats.depth} (Medusa-2: titan)')
+         if key != self._last_level_key:
++            previous = self._last_level_key
+             self._last_level_key = key
++            self._raven_return_level = None
++            if previous is not None and previous == self.medusa_level and previous in self._raven_levels and \
++                    key == (previous[0], previous[1] - 1) and \
++                    agent.blstats.hitpoints < DIG_REST_BELOW * agent.blstats.max_hitpoints:
++                self._raven_return_level = key
+             self._raven_arrival_turn = turn   # RAVEN_CYCLE: floods count per visit
+         if key == self.medusa_level and 'fills with water' in agent.message:
+             self._raven_flood_turn = turn
+@@ -2335,12 +2341,30 @@ class DiveLogic:
+         return dest is not None and tuple(int(v) for v in dest[0]) in \
+             {tuple(int(v) for v in k) for k in self._raven_levels}
+ 
++    def _raven_return_stair_ready(self):
++        agent = self.agent
++        bl = agent.blstats
++        char = agent.character
++        prop = char.prop
++        if RAVEN_CYCLE or not self.diving or char.role != Character.BARBARIAN or char.race != Character.HUMAN or \
++                getattr(self, '_raven_return_level', None) != agent.current_level().key() or \
++                bl.hunger_state >= Hunger.WEAK or prop.blind or prop.hallu or prop.confusion or prop.stun or \
++                prop.polymorph or self.levitating() or not self._stairs_lead_to_raven_level() or \
++                self.shot_recently() or self._fast_hp_loss():
++            return False
++        # A lone slow attacker can be fought on the safe floor. Preserve digging under serious pressure.
++        nearby = self._near_hostiles(radius=3)
++        return len(nearby) <= 1 and all(getattr(m[3], 'mmove', 12) <= 6 and
++                                        getattr(m[3], 'mlevel', 99) <= 5 and not self._ignores_elbereth(m[3])
++                                        for m in nearby)
++
+     def _raven_level_below(self):
+-        """The level right below this one is Medusa-3's raven island (RAVEN_CYCLE: never dig down onto it)."""
+-        if not (RAVEN_CYCLE and self.medusa_level is not None and self.medusa_level in self._raven_levels):
++        """Use the linked stair instead of digging after an injured retreat from the raven island."""
++        medusa = self.medusa_level
++        if medusa is None or medusa not in self._raven_levels:
+             return False
+         key = self.agent.current_level().key()
+-        return int(key[0]) == int(self.medusa_level[0]) and int(key[1]) + 1 == int(self.medusa_level[1])
++        return (key[0], key[1] + 1) == medusa and (RAVEN_CYCLE or self._raven_return_stair_ready())
+ 
+     @Strategy.wrap
+     def raven_cycle(self):
+@@ -2903,7 +2927,7 @@ class DiveLogic:
+             self._task('hold before the raven island')
+             agent.search(1)
+             return True
+-        if digger and agent._hurt_recently(3):
++        if digger and agent._hurt_recently(3) and not self._raven_return_stair_ready():
+             # something is hurting us right here (base-jf16 s7 rested on a '>' Elbereth while a rock troll's
+             # partisan reached it from two squares away, 17 -> 10 HP): the stairs are the escape
+             return False
+@@ -6173,9 +6197,12 @@ class DiveLogic:
+ 
+     def descend(self):
+         agent = self.agent
+-        if self.try_dig_down():
+-            return
+-        targets = self.down_targets()
++        if self._raven_return_stair_ready():
++            targets = [(0, agent.blstats.y, agent.blstats.x, 'stairs')]
++        else:
++            if self.try_dig_down():
++                return
++            targets = self.down_targets()
+         if not targets and utils.isin(agent.current_level().objects, G.STAIR_DOWN).any() and \
+                 self._walk_through_traps():
+             targets = self.down_targets()
+diff --git a/e2_hed_8e23ec/nhbot/dive_logic.py b/e2_hed_8e23ec/nhbot/dive_logic.py
+index 21e0650..700a364 100644
+--- a/e2_hed_8e23ec/nhbot/dive_logic.py
++++ b/e2_hed_8e23ec/nhbot/dive_logic.py
+@@ -1106,7 +1106,13 @@ class DiveLogic:
+             self.medusa_level = key   # (see jf_config.MEDUSA_TITAN_MSG)
+             agent.log(f'DIVE Medusa level detected: {key} depth {agent.blstats.depth} (Medusa-2: titan named)')
+         if key != self._last_level_key:
++            previous = self._last_level_key
+             self._last_level_key = key
++            self._raven_return_level = None
++            if previous is not None and previous == self.medusa_level and previous in self._raven_levels and \
++                    key == (previous[0], previous[1] - 1) and \
++                    agent.blstats.hitpoints < DIG_REST_BELOW * agent.blstats.max_hitpoints:
++                self._raven_return_level = key
+             self._raven_arrival_turn = turn   # RAVEN_CYCLE: floods count per visit
+         if key == self.medusa_level and 'fills with water' in agent.message:
+             self._raven_flood_turn = turn
+@@ -2591,12 +2597,30 @@ class DiveLogic:
+         return dest is not None and tuple(int(v) for v in dest[0]) in \
+             {tuple(int(v) for v in k) for k in self._raven_levels}
+ 
++    def _raven_return_stair_ready(self):
++        agent = self.agent
++        bl = agent.blstats
++        char = agent.character
++        prop = char.prop
++        if RAVEN_CYCLE or not self.diving or char.role != Character.BARBARIAN or char.race != Character.HUMAN or \
++                getattr(self, '_raven_return_level', None) != agent.current_level().key() or \
++                bl.hunger_state >= Hunger.WEAK or prop.blind or prop.hallu or prop.confusion or prop.stun or \
++                prop.polymorph or self.levitating() or not self._stairs_lead_to_raven_level() or \
++                self.shot_recently() or self._fast_hp_loss():
++            return False
++        # A lone slow attacker can be fought on the safe floor. Preserve digging under serious pressure.
++        nearby = self._near_hostiles(radius=3)
++        return len(nearby) <= 1 and all(getattr(m[3], 'mmove', 12) <= 6 and
++                                        getattr(m[3], 'mlevel', 99) <= 5 and not self._ignores_elbereth(m[3])
++                                        for m in nearby)
++
+     def _raven_level_below(self):
+-        """The level right below this one is Medusa-3's raven island (RAVEN_CYCLE: never dig down onto it)."""
+-        if not (RAVEN_CYCLE and self.medusa_level is not None and self.medusa_level in self._raven_levels):
++        """Use the linked stair instead of digging after an injured retreat from the raven island."""
++        medusa = self.medusa_level
++        if medusa is None or medusa not in self._raven_levels:
+             return False
+         key = self.agent.current_level().key()
+-        return int(key[0]) == int(self.medusa_level[0]) and int(key[1]) + 1 == int(self.medusa_level[1])
++        return (key[0], key[1] + 1) == medusa and (RAVEN_CYCLE or self._raven_return_stair_ready())
+ 
+     @Strategy.wrap
+     def raven_cycle(self):
+@@ -3159,7 +3183,7 @@ class DiveLogic:
+             self._task('hold before the raven island')
+             agent.search(1)
+             return True
+-        if digger and agent._hurt_recently(3):
++        if digger and agent._hurt_recently(3) and not self._raven_return_stair_ready():
+             # something is hurting us right here (base-jf16 s7 rested on a '>' Elbereth while a rock troll's
+             # partisan reached it from two squares away, 17 -> 10 HP): the stairs are the escape
+             return False
+@@ -6608,9 +6632,12 @@ class DiveLogic:
+ 
+     def descend(self):
+         agent = self.agent
+-        if self.try_dig_down():
+-            return
+-        targets = self.down_targets()
++        if self._raven_return_stair_ready():
++            targets = [(0, agent.blstats.y, agent.blstats.x, 'stairs')]
++        else:
++            if self.try_dig_down():
++                return
++            targets = self.down_targets()
+         if not targets and utils.isin(agent.current_level().objects, G.STAIR_DOWN).any() and \
+                 self._walk_through_traps():
+             targets = self.down_targets()
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..b8f14dc 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Barbarian recovery on a linked raven stair",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
