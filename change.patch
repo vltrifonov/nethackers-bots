@@ -1,0 +1,37 @@
+diff --git a/e0_base_dee75b/nhbot_v2/dive_logic.py b/e0_base_dee75b/nhbot_v2/dive_logic.py
+index 4b45f91..55ce3f8 100644
+--- a/e0_base_dee75b/nhbot_v2/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v2/dive_logic.py
+@@ -3338,8 +3338,32 @@ class DiveLogic:
+         # the portal level is the plan's business
+         if action is None or self.should_sweep_portal():
+             return None
++        if jf_log.enabled() and action[0] in ('dig', 'step'):
++            self._trace_raven_return(action[0])
+         return action
+ 
++    def _trace_raven_return(self, action):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        medusa = self.medusa_level
++        if medusa is None or medusa not in self._raven_levels or (key[0], key[1] + 1) != medusa:
++            return
++        marker = (key, bl.time)
++        if getattr(self, '_raven_return_trace', None) == marker:
++            return
++        self._raven_return_trace = marker
++        distance = agent.bfs()
++        linked = [(tuple(map(int, key)), tuple(map(int, dest[0])), int(distance[key]),
++                   bool(agent.monster_tracker.monster_mask[key]))
++                  for key, dest in level.stair_destination.items() if dest[0] == medusa]
++        near = [(m[3].mname, int(m[1]), int(m[2]), getattr(m[3], 'mmove', None), int(m[0]))
++                for m in self._near_hostiles(radius=4)]
++        agent.log(f'RAVEN_RETURN_DIAG action={action} where={(int(bl.y), int(bl.x))} '
++                  f'linked={linked} near={near[:8]} wounded={agent._hurt_recently(3)} '
++                  f'visit={self._visit_start} hunger={bl.hunger_state} rest_floor={DIG_REST_BELOW}')
++
+     def _escape_act(self, action):
+         agent = self.agent
+         level = agent.current_level()
