@@ -1,0 +1,1774 @@
+2_perform_action
+    self.go_to(target_y, target_x, stop_one_before=True, max_steps=1,
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (12, 62), got (12, 63)
+
+[s549 t373 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (13, 56), got (12, 56)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (13, 56), got (12, 56)
+
+[s755 t500 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(41)) acts=[SEARCH:186 E:73 W:56 SPACE:53 SW:35] gotos=[check_items(3, 19):9 check_items(5, 65):7 open_visit_search(4, 55):6]
+[s774 t517 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (8, 37), got (9, 37)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 37), got (9, 37)
+
+[s856 t568 d1 0:1 xl1 hp14/14] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s1299 t1000 d1 0:1 xl2 hp16/16] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(7), np.int64(66)) acts=[SEARCH:136 E:47 NUM_5:38 SPACE:35 SW:33] gotos=[open_visit_search(4, 44):7 open_visit_search(7, 17):6 open_visit_search(6, 8):4]
+[s1523 t1217 d1 0:1 xl2 hp16/16] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s1557 t1254 d1 0:1 xl2 hp16/16] PRAY hp=16/16 hunger=3 gap=None reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14 p_answered=1.00]
+[s1561 t1257 d1 0:1 xl2 hp16/16] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14] prayers=1 failures=0
+[s1760 t1475 d1 0:1 xl2 hp16/16] PANIC AgentPanic: agent position do not match after "move": expected (10, 38), got (10, 37)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (10, 38), got (10, 37)
+
+[s1790 t1500 d1 0:1 xl2 hp16/16] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(12), np.int64(38)) acts=[SEARCH:87 NUM_5:66 SPACE:48 W:39 SW:33] gotos=[open_visit_search(5, 70):3 open_visit_search(7, 54):3 open_visit_search(7, 67):2]
+[s1876 t1568 d1 0:1 xl2 hp16/16] PANIC AgentPanic: agent position do not match after "move": expected (15, 33), got (15, 32)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 33), got (15, 32)
+
+[s1894 t1569 d1 0:1 xl2 hp16/16] PANIC AgentPanic: agent position do not match after "move": expected (15, 33), got (15, 32)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 33), got (15, 32)
+
+[s2027 t1718 d1 0:1 xl3 hp20/20] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s2075 t1763 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (7, 11), got (8, 11)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (7, 11), got (8, 11)
+
+[s2232 t1894 d1 0:1 xl3 hp20/20] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s2319 t2002 d1 0:1 xl3 hp20/20] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(2), np.int64(36)) acts=[SEARCH:91 NUM_5:69 SPACE:60 E:29 SW:27] gotos=[open_visit_search(8, 11):4 open_visit_search(7, 11):3 open_visit_search(13, 34):2]
+[s2320 t2003 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (2, 37), got (2, 36)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (2, 37), got (2, 36)
+
+[s2342 t2017 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (2, 39), got (2, 38)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (2, 39), got (2, 38)
+
+[s2449 t2124 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (16, 36), got (16, 35)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (16, 36), got (16, 35)
+
+[s2555 t2262 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (14, 43), got (14, 42)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (14, 43), got (14, 42)
+
+[s2753 t2459 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (15, 61), got (14, 61)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 61), got (14, 61)
+
+[s2807 t2500 d1 0:1 xl3 hp20/20] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(14), np.int64(56)) acts=[SEARCH:80 NUM_5:68 E:53 SPACE:40 W:29] gotos=[open_visit_search(2, 37):3 open_visit_search(16, 36):3 open_visit_search(2, 39):2]
+[s2817 t2509 d1 0:1 xl3 hp20/20] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s3045 t2766 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (11, 45), got (11, 44)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 45), got (11, 44)
+
+[s3266 t3004 d1 0:1 xl3 hp20/20] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(10), np.int64(30)) acts=[SEARCH:80 NUM_5:66 W:45 SPACE:34 E:28] gotos=[open_visit_search(17, 56):2 open_visit_search(18, 61):2 open_visit_search(18, 62):2]
+[s3411 t3125 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (9, 8), got (8, 8)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 8), got (8, 8)
+
+[s3476 t3212 d1 0:1 xl3 hp20/20] PRAY hp=20/20 hunger=3 gap=1955 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=25 p_answered=1.00]
+[s3480 t3215 d1 0:1 xl3 hp20/20] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=25] prayers=2 failures=0
+[s3586 t3342 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (8, 8), got (9, 8)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 8), got (9, 8)
+
+[s3674 t3389 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (4, 19), got (3, 18)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (4, 19), got (3, 18)
+
+[s3693 t3392 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (3, 20), got (4, 19)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (3, 20), got (4, 19)
+
+[s3823 t3500 d1 0:1 xl3 hp20/20] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(6), np.int64(17)) acts=[SEARCH:81 SPACE:59 NUM_5:58 W:33 LOOK:31] gotos=[check_items(4, 21):4 check_items(3, 22):2 open_visit_search(3, 13):2]
+[s3882 t3593 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (14, 10), got (13, 10)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (14, 10), got (13, 10)
+
+[s3924 t3630 d1 0:1 xl3 hp20/20] PANIC AgentPanic: agent position do not match after "move": expected (16, 8), got (15, 7)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (16, 8), got (15, 7)
+
+[s4185 t3825 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (6, 14), got (6, 13)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (6, 14), got (6, 13)
+
+[s4233 t3846 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (5, 17), got (5, 16)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 17), got (5, 16)
+
+[s4291 t3858 d1 0:1 xl4 hp22/23] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s4325 t3869 d1 0:1 xl4 hp23/23] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s4374 t3907 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (9, 27), got (10, 27)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 27), got (10, 27)
+
+[s4446 t4004 d1 0:1 xl4 hp23/23] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(6), np.int64(18)) acts=[SPACE:82 SEARCH:78 NUM_5:58 LOOK:34 E:32] gotos=[open_visit_search(8, 8):2 open_visit_search(14, 10):2 eat_corpses_from_ground(17, 9):2]
+[s4574 t4120 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (11, 35), got (12, 34)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 35), got (12, 34)
+
+[s4589 t4121 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (11, 35), got (12, 34)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 35), got (12, 34)
+
+[s4776 t4292 d1 0:1 xl4 hp23/23] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s4867 t4374 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (4, 49), got (5, 50)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (4, 49), got (5, 50)
+
+[s5029 t4445 d1 0:1 xl4 hp23/23] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s5121 t4500 d1 0:1 xl4 hp23/23] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(15), np.int64(64)) acts=[SPACE:95 SEARCH:60 NUM_5:54 LOOK:44 E:43] gotos=[open_visit_search(18, 67):6 eat_corpses_from_ground(11, 35):3 eat_corpses_from_ground(9, 19):2]
+[s5180 t4589 d1 0:1 xl4 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (11, 55), got (12, 55)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 55), got (12, 55)
+
+[s5458 t5004 d1 0:1 xl4 hp23/23] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(40)) acts=[NUM_5:77 SEARCH:77 W:29 E:26 SW:21] gotos=[open_visit_search(11, 55):2 open_visit_search(7, 68):2 open_visit_search(16, 61):1]
+[s5706 t5359 d1 0:1 xl4 hp23/23] PRAY hp=23/23 hunger=3 gap=2144 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=32 p_answered=1.00]
+[s5710 t5362 d1 0:1 xl4 hp23/23] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=32] prayers=3 failures=0
+[s5759 t5409 d1 0:1 xl5 hp30/30] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s5921 t5500 d2 0:2 xl5 hp30/30] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(18), np.int64(4)) acts=[SEARCH:70 NUM_5:60 W:45 SW:34 SPACE:33] gotos=[go_to_strategy(15, 5):4 open_visit_search(12, 41):2 open_visit_search(12, 60):2]
+[s5921 t5500 d2 0:2 xl5 hp30/30] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s6036 t5601 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (2, 9), got (3, 10)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (2, 9), got (3, 10)
+
+[s6096 t5638 d2 0:2 xl5 hp30/30] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s6296 t5791 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (4, 69), got (5, 68)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (4, 69), got (5, 68)
+
+[s6403 t5868 d2 0:2 xl5 hp30/30] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s6437 t5884 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (8, 45), got (7, 45)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 45), got (7, 45)
+
+[s6557 t5971 d2 0:2 xl5 hp30/30] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s6602 t6000 d2 0:2 xl5 hp30/30] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(6), np.int64(21)) acts=[SEARCH:159 E:68 W:63 SPACE:47 SW:31] gotos=[check_items(3, 73):14 open_visit_search(6, 18):7 open_visit_search(1, 9):5]
+[s6684 t6059 d2 0:2 xl5 hp30/30] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s6857 t6146 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (15, 31), got (15, 30)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 31), got (15, 30)
+
+[s6932 t6175 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (15, 36), got (15, 37)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 36), got (15, 37)
+
+[s7107 t6286 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (16, 50), got (15, 49)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (16, 50), got (15, 49)
+
+[s7259 t6399 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (18, 53), got (17, 54)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (18, 53), got (17, 54)
+
+[s7362 t6483 d2 0:2 xl5 hp13/30] RANGED hit: holds and Elbereth waits off for 8 turns
+[s7382 t6498 d2 0:2 xl5 hp15/30] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s7418 t6500 d2 0:2 xl5 hp15/30] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(10), np.int64(20)) acts=[SEARCH:165 SPACE:92 E:80 W:62 LOOK:47] gotos=[open_visit_search(18, 43):7 check_items(14, 25):5 open_visit_search(13, 70):4]
+[s7673 t6650 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (6, 29), got (5, 28)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 246, in go_to_strategy
+    return self.agent.go_to(y, x, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (6, 29), got (5, 28)
+
+[s7711 t6662 d2 0:2 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (3, 39), got (4, 38)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 246, in go_to_strategy
+    return self.agent.go_to(y, x, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (3, 39), got (4, 38)
+
+[s7741 t6677 d3 0:3 xl5 hp30/30] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s7784 t6714 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (3, 10), got (3, 9)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (3, 10), got (3, 9)
+
+[s7873 t6766 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (8, 23), got (8, 24)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 23), got (8, 24)
+
+[s8016 t6858 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (16, 33), got (16, 34)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2868, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2971, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (16, 33), got (16, 34)
+
+[s8147 t6942 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (9, 36), got (8, 36)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 36), got (8, 36)
+
+[s8227 t7000 d3 0:3 xl5 hp30/30] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(9), np.int64(36)) acts=[SEARCH:144 SPACE:104 E:66 W:53 SW:34] gotos=[check_items(3, 11):6 check_items(16, 42):6 check_items(17, 12):5]
+[s8315 t7080 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (9, 29), got (10, 28)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 29), got (10, 28)
+
+[s8332 t7082 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (7, 29), got (8, 28)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (7, 29), got (8, 28)
+
+[s8398 t7137 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (11, 47), got (10, 46)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 47), got (10, 46)
+
+[s8526 t7239 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (11, 58), got (11, 59)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 58), got (11, 59)
+
+[s8654 t7328 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (5, 41), got (6, 41)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 41), got (6, 41)
+
+[s8669 t7329 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (5, 41), got (6, 41)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 41), got (6, 41)
+
+[s8767 t7396 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (6, 59), got (7, 59)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (6, 59), got (7, 59)
+
+[s8939 t7500 d3 0:3 xl5 hp30/30] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(8), np.int64(28)) acts=[SEARCH:151 SPACE:61 W:60 E:50 N:38] gotos=[open_visit_search(6, 30):8 open_visit_search(7, 38):7 open_visit_search(13, 59):6]
+[s8981 t7522 d3 0:3 xl5 hp30/30] PRAY hp=30/30 hunger=3 gap=2160 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=46 p_answered=1.00]
+[s8986 t7525 d3 0:3 xl5 hp30/30] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=46] prayers=4 failures=0
+[s8995 t7534 d3 0:3 xl5 hp30/30] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s9141 t7713 d3 0:3 xl5 hp30/30] PANIC AgentPanic: agent position do not match after "move": expected (12, 13), got (13, 13)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (12, 13), got (13, 13)
+
+[s9386 t8003 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(8), np.int64(23)) acts=[SEARCH:92 NUM_5:67 E:36 W:34 SPACE:33] gotos=[open_visit_search(11, 13):3 open_visit_search(14, 15):3 eat_corpses_from_ground(8, 11):2]
+[s9426 t8041 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (8, 29), got (8, 28)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 190, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 29), got (8, 28)
+
+[s9453 t8049 d3 0:3 xl6 hp33/33] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s9531 t8134 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (6, 27), got (6, 26)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (6, 27), got (6, 26)
+
+[s9659 t8250 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (12, 46), got (13, 46)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (12, 46), got (13, 46)
+
+[s9816 t8409 d3 0:3 xl6 hp33/33] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 190, in atom_operation
+    self.update_state()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 700, in update_state
+    self.call_update_functions()
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 711, in call_update_functions
+    func()
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot.exceptions.AgentPanic: items below me changed
+
+[s9836 t8414 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (16, 59), got (15, 58)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 190, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (16, 59), got (15, 58)
+
+[s9955 t8472 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (17, 65), got (16, 65)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (17, 65), got (16, 65)
+
+[s9999 t8500 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(16), np.int64(75)) acts=[SEARCH:85 E:67 SPACE:66 NUM_5:55 LOOK:32] gotos=[check_items(17, 75):5 _fight2_perform_action(15, 52):4 check_items(14, 73):4]
+[s10358 t8863 d3 0:3 xl6 hp33/33] DIGGER dwarf in rock/tunnel at (10, 50)
+[s10362 t8869 d3 0:3 xl6 hp33/33] APPROACH dwarf at (9, 50) via (11, 48)
+[s10363 t8870 d3 0:3 xl6 hp33/33] DIGGER dwarf in rock/tunnel at (10, 49)
+[s10364 t8871 d3 0:3 xl6 hp33/33] PANIC AgentPanic: end point is no longer accessible
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/dive_logic.py", line 5198, in hunt_strategy
+    elif not self._approach_dwarf():
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/dive_logic.py", line 5633, in _approach_dwarf
+    agent.go_to(int(ys[i]), int(xs[i]), max_steps=3)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2503, in go_to
+    raise AgentPanic('end point is no longer accessible')
+nhbot.exceptions.AgentPanic: end point is no longer accessible
+
+[s10380 t8871 d3 0:3 xl6 hp33/33] DIVE attacking a peaceful dwarf at (11, 48) for its digging tool (digger=True, align~54)
+[s10383 t8872 d3 0:3 xl6 hp33/33] ALIGN estimate 53 (cap 54) after -1
+[s10397 t8876 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (12, 49), got (13, 50)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3287, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (12, 49), got (13, 50)
+
+[s10564 t8935 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (12, 47), got (13, 48)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (12, 47), got (13, 48)
+
+[s10612 t8959 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (8, 43), got (7, 42)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 43), got (7, 42)
+
+[s10657 t9002 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(9), np.int64(41)) acts=[SEARCH:91 SPACE:91 W:54 NUM_5:49 NW:40] gotos=[_fight2_perform_action(15, 52):10 open_visit_search(14, 69):4 open_visit_search(14, 48):4]
+[s10810 t9218 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (4, 25), got (5, 24)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (4, 25), got (5, 24)
+
+[s10969 t9320 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (5, 24), got (4, 25)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 24), got (4, 25)
+
+[s10992 t9322 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (5, 24), got (4, 23)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 24), got (4, 23)
+
+[s11029 t9360 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (8, 26), got (9, 26)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 300, in preempt
+    val = f()
+          ^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (8, 26), got (9, 26)
+
+[s11204 t9502 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(18)) acts=[SEARCH:87 SPACE:70 NUM_5:62 SW:40 LOOK:28] gotos=[open_visit_search(9, 25):5 open_visit_search(2, 19):5 open_visit_search(7, 25):4]
+[s11309 t9627 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (9, 33), got (8, 34)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 33), got (8, 34)
+
+[s11341 t9632 d3 0:3 xl6 hp33/33] PRAY hp=33/33 hunger=3 gap=2107 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=58 p_answered=1.00]
+[s11347 t9635 d3 0:3 xl6 hp33/33] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=58] prayers=5 failures=0
+[s11501 t9765 d3 0:3 xl6 hp33/33] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 311, in preempt
+    next(iterator)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 3303, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 871, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot.exceptions.AgentPanic: no such food is lying here
+
+[s11741 t10000 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(12), np.int64(27)) acts=[SPACE:72 SEARCH:71 NUM_5:62 SE:31 W:29] gotos=[open_visit_search(11, 30):3 open_visit_search(10, 24):3 open_visit_search(5, 30):2]
+[s12368 t10500 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(11), np.int64(50)) acts=[SPACE:95 SEARCH:82 NUM_5:51 LOOK:42 E:33] gotos=[open_visit_search(6, 45):4 open_visit_search(7, 49):4 open_visit_search(20, 40):3]
+[s12977 t10938 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (15, 24), got (14, 23)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 24), got (14, 23)
+
+[s13102 t11000 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=3 pos=(np.int64(9), np.int64(44)) acts=[SPACE:109 E:77 NW:59 W:58 SEARCH:51] gotos=[check_items(14, 15):4 open_visit_search(16, 10):3 go_to_item_to_pickup(15, 52):3]
+[s13106 t11003 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (10, 40), got (9, 41)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (10, 40), got (9, 41)
+
+[s13134 t11014 d3 0:3 xl6 hp33/33] FAINT guard (Weak): Elbereth vs ['leprechaun'] hp=33/33
+[s13148 t11015 d3 0:3 xl6 hp33/33] FAINT guard (Weak, idle): Elbereth vs ['leprechaun'] hp=33/33
+[s13184 t11022 d3 0:3 xl6 hp33/33] FAINT guard (Weak, idle): Elbereth vs ['leprechaun'] hp=33/33
+[s13358 t11110 d3 0:3 xl6 hp33/33] FAINT guard (Fainting, idle): Elbereth vs [] hp=33/33
+[s13374 t11123 d3 0:3 xl6 hp33/33] FAINT guard (Fainting, idle): Elbereth vs [] hp=33/33
+[s13410 t11142 d3 0:3 xl6 hp33/33] FAINT guard (Fainting, idle): Elbereth vs [] hp=33/33
+[s13507 t11249 d3 0:3 xl6 hp33/33] PRAY hp=33/33 hunger=4 gap=1614 reason=None model[ok200=0.99 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=64 p_answered=0.99]
+[s13513 t11252 d3 0:3 xl6 hp33/33] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=64] prayers=6 failures=0
+[s13513 t11252 d3 0:3 xl6 hp33/33] HOLD over: wiping our Elbereth at (np.int64(15), np.int64(33))
+[s13785 t11419 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (15, 18), got (15, 17)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (15, 18), got (15, 17)
+
+[s13858 t11504 d3 0:3 xl6 hp33/33] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(10), np.int64(31)) acts=[SPACE:165 LOOK:110 SEARCH:99 W:39 E:38] gotos=[open_visit_search(9, 24):3 check_items(16, 33):2 open_visit_search(15, 17):2]
+[s13910 t11541 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (9, 41), got (10, 40)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (9, 41), got (10, 40)
+
+[s14115 t11689 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (11, 42), got (11, 43)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (11, 42), got (11, 43)
+
+[s14144 t11701 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (5, 43), got (6, 44)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e1_hed_b81587/nhbot/utils.py", line 134, in f
+    next(it)
+  File "/sol/e1_hed_b81587/nhbot/item/inventory.py", line 1732, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (5, 43), got (6, 44)
+
+[s14183 t11727 d3 0:3 xl6 hp33/33] PANIC AgentPanic: agent position do not match after "move": expected (4, 44), got (5, 44)
+Traceback (most recent call last):
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 298, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e1_hed_b81587/nhbot/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e1_hed_b81587/nhbot/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2531, in go_to
+    self.move(y, x)
+  File "/sol/e1_hed_b81587/nhbot/agent.py", line 2084, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot.exceptions.AgentPanic: agent position do not match after "move": expected (4, 44), got (5, 44)
+
+[s14247 t11762 d3 0:3 xl6 hp23/33] RETREAT upstairs at hp 23/33
+[s14250 t11764 d2 0:2 xl6 hp23/33] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s14301 t11814 d3 0:3 xl6 hp27/33] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s14322 t11822 d3 0:3 xl7 hp25/39] DIVE_PRAYER_GAP waiting: 570 turns since the last prayer, hunger 1, food 0
+[s14397 t11868 d2 0:2 xl7 hp34/39] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s14544 t12000 d2 0:2 xl7 hp39/39] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(3), np.int64(38)) acts=[SPACE:101 SEARCH:65 W:44 SW:43 E:40] gotos=[_fight2_perform_action(5, 46):4 open_visit_search(6, 40):3 open_visit_search(2, 38):3]
+[s14605 t12055 d2 0:2 xl7 hp39/39] DIVE_PRAYER_GAP waited 233 turns (gap 803, hunger 2)
+[s14605 t12055 d2 0:2 xl7 hp39/39] DIVE phase starts (milestone BE_ON_FIRST_LEVEL)
+[s14605 t12055 d2 0:2 xl7 hp39/39] DIVE task descend
+[s14605 t12055 d2 0:2 xl7 hp39/39] DIVE stuck in task 'descend' on level (np.int64(0), np.int64(2)) for 6555 turns; up stairs (y,x,dist)=[(18, 4, 43)]
+
+
+         #                                                   ----------------
+        -|------                       ---------          ###...............|
+        |.......### ----------      @##-.......|      #####  |..............|
+        |e.....|# # |.........#######d#|........#######      |..>...........|
+        -|----.-# # |........|   ###  #|......)|            #...............|
+         #   ## [ # |.......>-####    #--.------            #----------------
+             #  # ##.........|        #  #####
+          ####  ##  ----------               #
+        ###      ####                        ####
+        #           *                           ################`#
+        #           #                                            #######
+        #           #                                           -------.-
+        #           # -----------                    -------   #-.......|
+        #           ##..........|                    |.....-####|.......|
+    #####             |..........###############`#   |...^.|   #........|
+ ---|--------       `#-.........|      #         ####-......####|.......|
+ |..........-######## -----------      #####         |.....|    ---------
+ |..<.......|                              ##########-.....|
+ ------------                                        --.----
+                                                       #
+Agent the Trailblazer          St:17 Dx:11 Co:16 In:14 Wi:13 Ch:8 Neutral S:273
+Dlvl:2 $:0 HP:39(39) Pw:32(32) AC:-3 Xp:7/655 T:12055 Hungry
+[s14613 t12063 d2 0:2 xl7 hp39/39] DIVE going down stairs at (np.int64(6), np.int64(28))
+[s14615 t12064 d3 0:3 xl7 hp39/39] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s14615 t12064 d3 0:3 xl7 hp39/39] DIVE stuck in task 'descend' on level (np.int64(0), np.int64(3)) for 5387 turns; up stairs (y,x,dist)=[(13, 13, 0)]
+
+
+                       **------    ---------             #
+     ---------     ###  *|.....####|.......|            -|-----
+     |......%|      **##*..*...   #|....*..-############-..>..|
+     |.......|    ####*# ......## #|........*           |.....|
+     |.......|    ###*# #|..... ###|.....!.-#           |.....|
+     --.-.----     *#**#*......# ##|........*#          |.....|
+       # ###         ####.---|-# #*---.--.*.####*#      ---.---
+       ###############*###############  ***## #(*          #
+           #            ##*#`#** #  #  # *#**`#``**
+           #            ######## # `    # ##*##* #* ###
+           ###         -|.|-|-#(#######*%##)################`############
+         ----.--       |.....|   ?##  #*  #  #[#####--|-----           -.----
+         |..(@*|       |...*.|   #*###**##*##*#/####|.......###`       |.{..|
+         |...%..###*###-^....[####        #     #  #|..*...|         ##.....|
+         |.....| ##*   *.....|   [--------.-       #..*....|           |....|
+         |.....|    # *-------   #-........|        |...=..-######     |....|
+         -------                  |...!....|        --------     ######....!|
+                                  |........|                           |....|
+                                  ------/---                           ------
+                                        #
+Agent the Trailblazer          St:17 Dx:11 Co:16 In:14 Wi:13 Ch:8 Neutral S:273
+Dlvl:3 $:0 HP:39(39) Pw:32(32) AC:-3 Xp:7/655 T:12064 Hungry
+[s14616 t12065 d3 0:3 xl7 hp39/39] DIVE digging down with 'a pick-axe' (try 1)
+[s14620 t12071 d3 0:3 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14626 t12075 d3 0:3 xl7 hp39/39] DIVE digging out, hostiles at [('homunculus', 1)]
+[s14626 t12075 d3 0:3 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['homunculus']
+[s14640 t12076 d3 0:3 xl7 hp39/39] DIVE digging out, hostiles at [('homunculus', 1)]
+[s14640 t12076 d3 0:3 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['homunculus']
+[s14656 t12077 d3 0:3 xl7 hp39/39] DIVE digging out, hostiles at [('homunculus', 1)]
+[s14656 t12077 d3 0:3 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['homunculus']
+[s14674 t12078 d3 0:3 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s14686 t12092 d3 0:3 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s14704 t12094 d3 0:3 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s14713 t12099 d4 0:4 xl7 hp39/39] SESSILE floating eye at (17, 22) remembered
+[s14713 t12099 d4 0:4 xl7 hp39/39] DIVE fell through a trap door at (np.int64(13), np.int64(12)) on (np.int64(0), np.int64(3)); remembered
+[s14713 t12099 d4 0:4 xl7 hp39/39] DIVE level (np.int64(0), np.int64(4)) depth 4
+[s14713 t12099 d4 0:4 xl7 hp39/39] DIVE digging out, hostiles at [('floating eye', -1)]
+[s14713 t12099 d4 0:4 xl7 hp39/39] DIVE Elbereth before digging: ['floating eye']
+[s14729 t12100 d4 0:4 xl7 hp39/39] DIVE digging out, hostiles at [('floating eye', -1)]
+[s14729 t12100 d4 0:4 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14733 t12108 d4 0:4 xl7 hp39/39] PRAY hp=39/39 hunger=3 gap=856 reason=None model[ok200=0.92 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=69 p_answered=0.92]
+[s14737 t12111 d4 0:4 xl7 hp39/39] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=69] prayers=7 failures=0
+[s14737 t12111 d4 0:4 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14742 t12132 d5 0:5 xl7 hp39/39] DIVE fell through a trap door at (np.int64(16), np.int64(19)) on (np.int64(0), np.int64(4)); remembered
+[s14742 t12132 d5 0:5 xl7 hp39/39] DIVE level (np.int64(0), np.int64(5)) depth 5
+[s14742 t12132 d5 0:5 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14748 t12135 d5 0:5 xl7 hp39/39] DIVE digging out, hostiles at [('cave spider', 4)]
+[s14748 t12135 d5 0:5 xl7 hp39/39] DIVE Elbereth before digging: ['cave spider']
+[s14764 t12136 d5 0:5 xl7 hp39/39] DIVE digging out, hostiles at [('cave spider', 3)]
+[s14764 t12136 d5 0:5 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14769 t12139 d5 0:5 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s14783 t12140 d5 0:5 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s14801 t12141 d5 0:5 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s14816 t12161 d6 0:6 xl7 hp39/39] DIVE fell through a trap door at (np.int64(16), np.int64(61)) on (np.int64(0), np.int64(5)); remembered
+[s14816 t12161 d6 0:6 xl7 hp39/39] DIVE level (np.int64(0), np.int64(6)) depth 6
+[s14816 t12161 d6 0:6 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14820 t12166 d6 0:6 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14825 t12186 d7 0:7 xl7 hp39/39] DIVE fell through a trap door at (np.int64(15), np.int64(32)) on (np.int64(0), np.int64(6)); remembered
+[s14825 t12186 d7 0:7 xl7 hp39/39] DIVE level (np.int64(0), np.int64(7)) depth 7
+[s14828 t12189 d7 0:7 xl7 hp39/39] DIVE going down stairs at (np.int64(7), np.int64(3))
+[s14830 t12190 d8 0:8 xl7 hp39/39] DIVE level (np.int64(0), np.int64(8)) depth 8
+[s14831 t12191 d8 0:8 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14834 t12197 d8 0:8 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14848 t12218 d9 0:9 xl7 hp39/39] DIVE fell through a trap door at (np.int64(17), np.int64(62)) on (np.int64(0), np.int64(8)); remembered
+[s14848 t12218 d9 0:9 xl7 hp39/39] DIVE level (np.int64(0), np.int64(9)) depth 9
+[s14848 t12218 d9 0:9 xl7 hp39/39] DIVE digging out, hostiles at [('rabid rat', 3)]
+[s14848 t12218 d9 0:9 xl7 hp39/39] DIVE Elbereth before digging: ['rabid rat']
+[s14864 t12219 d9 0:9 xl7 hp39/39] DIVE digging out, hostiles at [('rabid rat', 2)]
+[s14864 t12219 d9 0:9 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14868 t12224 d9 0:9 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s14884 t12225 d9 0:9 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14891 t12245 d10 0:10 xl7 hp39/39] DIVE fell through a trap door at (np.int64(13), np.int64(40)) on (np.int64(0), np.int64(9)); remembered
+[s14891 t12245 d10 0:10 xl7 hp39/39] DIVE level (np.int64(0), np.int64(10)) depth 10
+[s14891 t12245 d10 0:10 xl7 hp39/39] POWER kit at depth 10 XL 7 AC -3: P(passage)=0.00 certain=0 steps=0 scare_known=0 P(scare among candidates)=0.00 door_tools=0
+[s14891 t12245 d10 0:10 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14894 t12250 d10 0:10 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14905 t12271 d11 0:11 xl7 hp39/39] DIVE fell through a trap door at (np.int64(13), np.int64(15)) on (np.int64(0), np.int64(10)); remembered
+[s14905 t12271 d11 0:11 xl7 hp39/39] DIVE level (np.int64(0), np.int64(11)) depth 11
+[s14905 t12271 d11 0:11 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14908 t12276 d11 0:11 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14916 t12297 d12 0:12 xl7 hp39/39] DIVE fell through a trap door at (np.int64(4), np.int64(49)) on (np.int64(0), np.int64(11)); remembered
+[s14916 t12297 d12 0:12 xl7 hp39/39] DIVE level (np.int64(0), np.int64(12)) depth 12
+[s14916 t12297 d12 0:12 xl7 hp39/39] DIVE quest portal level detected: (np.int64(0), np.int64(12))
+[s14916 t12297 d12 0:12 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14919 t12302 d12 0:12 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14930 t12322 d13 0:13 xl7 hp39/39] DIVE fell through a trap door at (np.int64(12), np.int64(7)) on (np.int64(0), np.int64(12)); remembered
+[s14930 t12322 d13 0:13 xl7 hp39/39] DIVE level (np.int64(0), np.int64(13)) depth 13
+[s14930 t12322 d13 0:13 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14933 t12328 d13 0:13 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14941 t12349 d14 0:14 xl7 hp39/39] DIVE fell through a trap door at (np.int64(15), np.int64(36)) on (np.int64(0), np.int64(13)); remembered
+[s14941 t12349 d14 0:14 xl7 hp39/39] DIVE level (np.int64(0), np.int64(14)) depth 14
+[s14941 t12349 d14 0:14 xl7 hp39/39] DIVE digging out, hostiles at [('Grey-elf', 7)]
+[s14941 t12349 d14 0:14 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14950 t12352 d14 0:14 xl7 hp39/39] DIVE digging out, hostiles at [('Grey-elf', 4)]
+[s14950 t12352 d14 0:14 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14959 t12355 d14 0:14 xl7 hp39/39] PIT fight: in a pit beside an attacker, no stepping out
+[s14978 t12364 d14 0:14 xl7 hp11/39] LOWHP_CRIT no prayer at 11/39 XL 7 (pray.c sees no HP trouble)
+[s14981 t12366 d14 0:14 xl7 hp12/39] DIVE digging down with 'a pick-axe' (try 2)
+[s14993 t12388 d15 0:15 xl7 hp16/39] DIVE fell through a trap door at (np.int64(16), np.int64(22)) on (np.int64(0), np.int64(14)); remembered
+[s14993 t12388 d15 0:15 xl7 hp16/39] DIVE level (np.int64(0), np.int64(15)) depth 15
+[s14993 t12388 d15 0:15 xl7 hp16/39] DIVE task rest
+[s14993 t12388 d15 0:15 xl7 hp16/39] DIVE Elbereth before resting
+[s15021 t12429 d15 0:15 xl7 hp24/39] DIVE task descend
+[s15021 t12429 d15 0:15 xl7 hp24/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15025 t12435 d15 0:15 xl7 hp26/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15037 t12452 d15 0:15 xl7 hp29/39] DIVE digging out, hostiles at [('scorpion', 1)]
+[s15037 t12452 d15 0:15 xl7 hp29/39] DIVE Elbereth before digging in the pit: ['scorpion']
+[s15051 t12453 d15 0:15 xl7 hp27/39] DIVE digging out, hostiles at [('scorpion', 1)]
+[s15051 t12453 d15 0:15 xl7 hp27/39] DIVE Elbereth before digging in the pit: ['scorpion']
+[s15069 t12454 d15 0:15 xl7 hp27/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s15075 t12459 d16 0:16 xl7 hp28/39] DIVE fell through a trap door at (np.int64(5), np.int64(52)) on (np.int64(0), np.int64(15)); remembered
+[s15075 t12459 d16 0:16 xl7 hp28/39] DIVE level (np.int64(0), np.int64(16)) depth 16
+[s15075 t12459 d16 0:16 xl7 hp28/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15078 t12465 d16 0:16 xl7 hp30/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15083 t12486 d17 0:17 xl7 hp34/39] DIVE fell through a trap door at (np.int64(5), np.int64(70)) on (np.int64(0), np.int64(16)); remembered
+[s15083 t12486 d17 0:17 xl7 hp34/39] DIVE level (np.int64(0), np.int64(17)) depth 17
+[s15083 t12486 d17 0:17 xl7 hp34/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15086 t12492 d17 0:17 xl7 hp35/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15097 t12512 d18 0:18 xl7 hp39/39] STATUS milestone=BE_ON_FIRST_LEVEL diving=True hunger=1 pos=(np.int64(10), np.int64(6)) acts=[SPACE:118 LOOK:37 EAT:35 DOWN:35 APPLY:34] gotos=[open_visit_search(4, 37):1 open_visit_search(4, 36):1 open_visit_search(4, 35):1]
+[s15097 t12512 d18 0:18 xl7 hp39/39] DIVE fell through a trap door at (np.int64(16), np.int64(37)) on (np.int64(0), np.int64(17)); remembered
+[s15097 t12512 d18 0:18 xl7 hp39/39] DIVE level (np.int64(0), np.int64(18)) depth 18
+[s15097 t12512 d18 0:18 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15101 t12518 d18 0:18 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15106 t12540 d19 0:19 xl7 hp39/39] DIVE fell through a trap door at (np.int64(10), np.int64(6)) on (np.int64(0), np.int64(18)); remembered
+[s15106 t12540 d19 0:19 xl7 hp39/39] DIVE level (np.int64(0), np.int64(19)) depth 19
+[s15106 t12540 d19 0:19 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15109 t12545 d19 0:19 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15120 t12566 d20 0:20 xl7 hp39/39] DIVE fell through a trap door at (np.int64(13), np.int64(8)) on (np.int64(0), np.int64(19)); remembered
+[s15120 t12566 d20 0:20 xl7 hp39/39] DIVE level (np.int64(0), np.int64(20)) depth 20
+[s15120 t12566 d20 0:20 xl7 hp39/39] POWER kit at depth 20 XL 7 AC -3: P(passage)=0.00 certain=0 steps=0 scare_known=0 P(scare among candidates)=0.00 door_tools=0
+[s15120 t12566 d20 0:20 xl7 hp39/39] MINO kit d20 last_prayer=12111: A - a runed dagger; E - 12 crossbow bolts; G - a sling; H - a +0 pair of hard shoes (being worn); I - a pick-axe (weapon in hand); M - a two-handed sword; a - a +1 dagger; c - 10 +2 crossbow bolts (in quiver pouch); d - 34 +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 darts; n - a sling; r - a +0 iron skull cap (being worn); u - a +0 plate mail (being worn)
+[s15124 t12570 d20 0:20 xl7 hp39/39] DIVE going down stairs at (np.int64(13), np.int64(19))
+[s15126 t12571 d21 0:21 xl7 hp39/39] DIVE level (np.int64(0), np.int64(21)) depth 21
+[s15126 t12571 d21 0:21 xl7 hp39/39] MINO kit d21 last_prayer=12111: A - a runed dagger; E - 12 crossbow bolts; G - a sling; H - a +0 pair of hard shoes (being worn); I - a pick-axe (weapon in hand); M - a two-handed sword; a - a +1 dagger; c - 10 +2 crossbow bolts (in quiver pouch); d - 34 +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 darts; n - a sling; r - a +0 iron skull cap (being worn); u - a +0 plate mail (being worn)
+[s15127 t12572 d21 0:21 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15130 t12577 d21 0:21 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15135 t12597 d22 0:22 xl7 hp39/39] DIVE fell through a trap door at (np.int64(13), np.int64(66)) on (np.int64(0), np.int64(21)); remembered
+[s15135 t12597 d22 0:22 xl7 hp39/39] DIVE level (np.int64(0), np.int64(22)) depth 22
+[s15135 t12597 d22 0:22 xl7 hp39/39] MINO kit d22 last_prayer=12111: A - a runed dagger; E - 12 crossbow bolts; G - a sling; H - a +0 pair of hard shoes (being worn); I - a pick-axe (weapon in hand); M - a two-handed sword; a - a +1 dagger; c - 10 +2 crossbow bolts (in quiver pouch); d - 34 +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 darts; n - a sling; r - a +0 iron skull cap (being worn); u - a +0 plate mail (being worn)
+[s15135 t12597 d22 0:22 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15138 t12602 d22 0:22 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE Medusa level detected: (np.int64(0), np.int64(23)) depth 23
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE Medusa-3 (ravens)
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE MEDUSA_MAP: this is medusa-3 (0 of 567 seen squares disagree)
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE fell through a trap door at (np.int64(4), np.int64(42)) on (np.int64(0), np.int64(22)); remembered
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE level (np.int64(0), np.int64(23)) depth 23
+[s15152 t12622 d23 0:23 xl7 hp39/39] MINO kit d23 last_prayer=12111: A - a runed dagger; E - 12 crossbow bolts; G - a sling; H - a +0 pair of hard shoes (being worn); I - a pick-axe (weapon in hand); M - a two-handed sword; a - a +1 dagger; c - 10 +2 crossbow bolts (in quiver pouch); d - 34 +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 darts; n - a sling; r - a +0 iron skull cap (being worn); u - a +0 plate mail (being worn)
+[s15152 t12622 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging: []
+[s15171 t12623 d23 0:23 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s15177 t12628 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s15194 t12629 d23 0:23 xl7 hp39/39] DIVE digging out, hostiles at [('raven', 1)]
+[s15194 t12629 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['raven']
+[s15213 t12630 d23 0:23 xl7 hp39/39] DIVE digging out, hostiles at [('raven', -1)]
+[s15213 t12630 d23 0:23 xl7 hp39/39] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s15234 t12651 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging: []
+[s15250 t12652 d23 0:23 xl7 hp39/39] DIVE digging down with 'a rusty pick-axe (weapon in hand)' (try 2)
+[s15264 t12658 d23 0:23 xl7 hp39/39] DIVE digging out, hostiles at [('raven', -1)]
+[s15264 t12658 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging: ['raven']
+[s15283 t12659 d23 0:23 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 3)
+[s15288 t12665 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s15304 t12666 d23 0:23 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 4)
+[s15319 t12684 d23 0:23 xl7 hp39/39] DIVE digging out, hostiles at [('unknown', -1)]
+[s15319 t12684 d23 0:23 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['unknown']
+[s15337 t12685 d23 0:23 xl7 hp39/39] DIVE digging out, hostiles at [('unknown', -1)]
+[s15337 t12685 d23 0:23 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 5)
+[s15343 t12693 d24 0:24 xl7 hp39/39] DIVE fell through a trap door at (np.int64(7), np.int64(40)) on (np.int64(0), np.int64(23)); remembered
+[s15343 t12693 d24 0:24 xl7 hp39/39] DIVE level (np.int64(0), np.int64(24)) depth 24
+[s15343 t12693 d24 0:24 xl7 hp39/39] MINO kit d24 last_prayer=12111: A - a runed dagger; E - 12 rusty crossbow bolts; G - a sling; H - a very rusty +0 pair of hard shoes (being worn); I - a very rusty pick-axe (weapon in hand); M - a very rusty two-handed sword; a - a very rusty +1 dagger; c - 10 very rusty +2 crossbow bolts (in quiver pouch); d - 34 very rusty +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 rusty darts; n - a sling; r - a rusty +0 iron skull cap (being worn); u - a very rusty +0 plate mail (being worn)
+[s15343 t12693 d24 0:24 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 1)
+[s15346 t12699 d24 0:24 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 2)
+[s15351 t12723 d25 0:25 xl7 hp39/39] DIVE fell through a trap door at (np.int64(8), np.int64(44)) on (np.int64(0), np.int64(24)); remembered
+[s15351 t12723 d25 0:25 xl7 hp39/39] DIVE level (np.int64(0), np.int64(25)) depth 25
+[s15351 t12723 d25 0:25 xl7 hp39/39] MINO kit d25 last_prayer=12111: A - a runed dagger; E - 12 rusty crossbow bolts; G - a sling; H - a very rusty +0 pair of hard shoes (being worn); I - a very rusty pick-axe (weapon in hand); M - a very rusty two-handed sword; a - a very rusty +1 dagger; c - 10 very rusty +2 crossbow bolts (in quiver pouch); d - 34 very rusty +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 rusty darts; n - a sling; r - a rusty +0 iron skull cap (being worn); u - a very rusty +0 plate mail (being worn)
+[s15351 t12723 d25 0:25 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 1)
+[s15357 t12724 d25 0:25 xl7 hp39/39] DIVE digging out, hostiles at [('xan', 2)]
+[s15357 t12724 d25 0:25 xl7 hp39/39] DIVE Elbereth before digging: ['xan']
+[s15373 t12725 d25 0:25 xl7 hp39/39] DIVE digging out, hostiles at [('xan', -1)]
+[s15373 t12725 d25 0:25 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 2)
+[s15377 t12731 d25 0:25 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s15391 t12732 d25 0:25 xl7 hp39/39] DIVE Elbereth before digging in the pit: []
+[s15412 t12733 d25 0:25 xl7 hp39/39] DIVE digging out, hostiles at [('xan', 2)]
+[s15412 t12733 d25 0:25 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 3)
+[s15426 t12750 d25 0:25 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 3)
+[s15434 t12759 d26 0:26 xl7 hp39/39] DIVE fell through a trap door at (np.int64(14), np.int64(74)) on (np.int64(0), np.int64(25)); remembered
+[s15434 t12759 d26 0:26 xl7 hp39/39] DIVE level (np.int64(0), np.int64(26)) depth 26
+[s15434 t12759 d26 0:26 xl7 hp39/39] MINO kit d26 last_prayer=12111: A - a runed dagger; E - 12 rusty crossbow bolts; G - a sling; H - a very rusty +0 pair of hard shoes (being worn); I - a very rusty pick-axe (weapon in hand); M - a very rusty two-handed sword; a - a very rusty +1 dagger; c - 10 very rusty +2 crossbow bolts (in quiver pouch); d - 34 very rusty +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 rusty darts; n - a sling; r - a rusty +0 iron skull cap (being worn); u - a very rusty +0 plate mail (being worn)
+[s15434 t12759 d26 0:26 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 1)
+[s15437 t12765 d26 0:26 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 2)
+[s15443 t12769 d26 0:26 xl7 hp39/39] DIVE digging out, hostiles at [('owlbear', 1)]
+[s15443 t12769 d26 0:26 xl7 hp39/39] DIVE Elbereth before digging in the pit: ['owlbear']
+[s15463 t12770 d26 0:26 xl7 hp39/39] DIVE digging out, hostiles at [('fire ant', 1)]
+[s15463 t12770 d26 0:26 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 3)
+[s15478 t12793 d27 0:27 xl7 hp39/39] DIVE fell through a trap door at (np.int64(12), np.int64(29)) on (np.int64(0), np.int64(26)); remembered
+[s15478 t12793 d27 0:27 xl7 hp39/39] DIVE level (np.int64(0), np.int64(27)) depth 27
+[s15478 t12793 d27 0:27 xl7 hp39/39] MINO kit d27 last_prayer=12111: A - a runed dagger; E - 12 rusty crossbow bolts; G - a sling; H - a very rusty +0 pair of hard shoes (being worn); I - a very rusty pick-axe (weapon in hand); M - a very rusty two-handed sword; a - a very rusty +1 dagger; c - 10 very rusty +2 crossbow bolts (in quiver pouch); d - 34 very rusty +0 crossbow bolts; e - an uncursed +2 cloak of displacement (being worn); i - 3 rusty darts; n - a sling; r - a rusty +0 iron skull cap (being worn); u - a very rusty +0 plate mail (being worn)
+[s15478 t12793 d27 0:27 xl7 hp39/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 1)
+[s15482 t12795 d27 0:27 xl7 hp39/39] DIVE digging out, hostiles at [('yeti', 2)]
+[s15482 t12795 d27 0:27 xl7 hp39/39] DIVE a boulder blocks the dig at (np.int64(7), np.int64(2)): digging elsewhere
+[s15485 t12795 d27 0:27 xl7 hp39/39] DIVE walking to dig at (6, 2), hostiles at [('yeti', 2)]
+[s15491 t12796 d27 0:27 xl7 hp26/39] DIVE digging out, hostiles at [('rust monster', -1), ('yeti', 1)]
+[s15491 t12796 d27 0:27 xl7 hp26/39] DIVE Elbereth before digging: ['rust monster', 'yeti']
+[s15508 t12797 d27 0:27 xl7 hp26/39] DIVE digging out, hostiles at [('yeti', 2)]
+[s15508 t12797 d27 0:27 xl7 hp26/39] DIVE digging down with 'a very rusty pick-axe (weapon in hand)' (try 2)
+[s15547 t12802 d27 0:27 xl7 hp4/39] PRAY hp=4/39 hunger=1 gap=691 reason=hp (DEEP_PRAY_FIRST) model[ok200=0.90 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=71 p_answered=0.90]
+[s15560 t12805 d27 0:27 xl7 hp44/44] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=71] prayers=8 failures=0
