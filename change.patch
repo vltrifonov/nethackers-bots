@@ -1,0 +1,100 @@
+diff --git a/e0_base_dee75b/nhbot_knight_c48_abi/agent.py b/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
+index f16eaf3..e6ec44b 100644
+--- a/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
++++ b/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
+@@ -445,6 +445,13 @@ class Agent:
+             assert len(action) == 1
+             action = A.ACTIONS[A.ACTIONS.index(ord(action))]
+         observation, reward, done, info = self.env.step(action)
++        readback = self.__dict__.pop('_pool_step_readback', None)
++        if readback is not None:
++            origin, target = readback
++            state = BLStats(*observation['blstats'])
++            at = (int(state.y), int(state.x))
++            self.log(f'POOL_STEP_NATIVE action={action.name} turn={state.time} level={state.dungeon_number}:'
++                     f'{state.level_number} from={origin} target={target} actual={at} hp={state.hitpoints}')
+         observation = {k: v.copy() for k, v in observation.items()}
+         self.step_count += 1
+         self._hb_actions[getattr(action, 'name', str(action))] += 1
+diff --git a/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py b/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
+index d82f252..edc88ae 100644
+--- a/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
++++ b/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
+@@ -6372,10 +6372,62 @@ class DiveLogic:
+         self.dig_with_tool(tool)
+         return True
+ 
++    def _boxed_pool_diagonal(self):
++        """Take one dry step when pools box a digger into a flood-prone square.
++
++        BFS treats pools as blocked corners. NetHack's test_move only requires a
++        squeeze between two bad_rock squares, and a pool is not rock.
++        """
++        agent = self.agent
++        level = agent.current_level()
++        prop = agent.character.prop
++        bl = agent.blstats
++        if level.dungeon_number != Level.DUNGEONS_OF_DOOM or prop.polymorph or self.levitating():
++            return False
++        if prop.blind or prop.confusion or prop.stun or prop.hallu or agent.in_pit() or self._in_own_pit():
++            return False
++        y, x = int(bl.y), int(bl.x)
++        origin = (y, x)
++        spot = (level.key(), origin)
++        attempted = self.__dict__.setdefault('_pool_diagonal_attempts', set())
++        h, w = level.objects.shape
++        if not (0 < y < h - 1 and 0 < x < w - 1) or spot in attempted or origin in level.stair_destination or \
++                level.intact_doors[origin] or (level.objects[origin] != -1 and level.objects[origin] not in PLAIN_FLOOR):
++            return False
++
++        def pool(point):
++            return agent.glyphs[point] == SS.S_pool and level.objects[point] == SS.S_pool
++
++        corners = [(dy, dx) for dy in (-1, 1) for dx in (-1, 1) if pool((y + dy, x)) and pool((y, x + dx))]
++        if not corners or agent.bfs().max() > 0:
++            return False
++        if any(max(abs(my - y), abs(mx - x)) <= 1 for _, my, mx, _, _ in agent.get_visible_monsters()):
++            return False
++        targets = []
++        for dy, dx in corners:
++            target = (y + dy, x + dx)
++            if agent.glyphs[target] != SS.S_room or level.objects[target] != SS.S_room or \
++                    not level.walkable[target] or level.intact_doors[target] or level.forbidden[target] or \
++                    level.forbidden_until[target] > bl.time or agent.monster_tracker.monster_mask[target]:
++                continue
++            targets.append((self._wet_neighbours(*target), -self._crawl_exits(*target), target))
++        if not targets:
++            return False
++        _, _, target = min(targets)
++        attempted.add(spot)
++        agent._pool_step_readback = origin, target
++        agent.direction(*target)
++        landed = (int(agent.blstats.y), int(agent.blstats.x))
++        result = 'moved' if agent.current_level().key() == spot[0] and landed == target else 'blocked'
++        agent.log(f'DIVE pool diagonal {result} from {origin} toward {target}, now at {landed}')
++        return True
++
+     def dig_with_tool(self, tool):
+         agent = self.agent
+         key = agent.current_level().key()
+         spot = (agent.blstats.y, agent.blstats.x)
++        if self._boxed_pool_diagonal():
++            return
+         if DIG_BOULDER_FIX and self._boulder_blocks_dig(key, spot):
+             return
+         if self._elbereth_before_digging():
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..56af878 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "Knight dry diagonal out of a pool corner",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
