@@ -1,0 +1,97 @@
+diff --git a/e0_base_dee75b/pf_hh/agent.py b/e0_base_dee75b/pf_hh/agent.py
+index 31e5c04..7b36e07 100644
+--- a/e0_base_dee75b/pf_hh/agent.py
++++ b/e0_base_dee75b/pf_hh/agent.py
+@@ -2544,7 +2544,7 @@ class Agent:
+         if not yielded:
+             yield False
+ 
+-    def should_cast_heal(self):
++    def should_cast_heal(self, *, hp_threshold=0.5):
+         # TODO: consider casting for other classes
+         if self.character.role != self.character.HEALER:
+             return False
+@@ -2557,7 +2557,7 @@ class Agent:
+         if self.character.spell_fail_chance['healing'] > 0.2:
+             return False
+         hp_ratio = self.blstats.hitpoints / self.blstats.max_hitpoints
+-        low_hp = hp_ratio < 0.5 or (self.blstats.hitpoints < 10 and self.blstats.max_hitpoints > 10)
++        low_hp = hp_ratio < hp_threshold or (self.blstats.hitpoints < 10 and self.blstats.max_hitpoints > 10)
+         return self.blstats.energy >= 5 and low_hp
+ 
+     def should_cast_extra_heal(self):
+diff --git a/e0_base_dee75b/pf_hh/dive_logic.py b/e0_base_dee75b/pf_hh/dive_logic.py
+index 182f0b5..9c424ea 100644
+--- a/e0_base_dee75b/pf_hh/dive_logic.py
++++ b/e0_base_dee75b/pf_hh/dive_logic.py
+@@ -593,6 +593,7 @@ class DiveLogic:
+         self.pick_trip = False             # the grind's detour to the Mines for a pick-axe (PICK_TRIP_XL)
+         self.undiggable = set()            # level keys where the floor is too hard to dig
+         self._hp_history = []              # (turn, hp) of the last few turns
++        self._last_rest_ward = None
+         self._status_logged = -1
+         self._murder_turn = -1
+         self._demon_vigil_until = -1       # turn until which a released water demon is kept off with Elbereth
+@@ -1261,7 +1262,7 @@ class DiveLogic:
+                 bl.hunger_state < Hunger.WEAK and not (digger and self._in_own_pit()) and \
+                 not self._gehennom_digger():
+             self._task('rest')
+-            if digger and self._rest_elbereth():
++            if self._heal_on_rest_ward(rest_below) or (digger and self._rest_elbereth()):
+                 return
+             agent.search(20)
+             return
+@@ -1508,8 +1509,10 @@ class DiveLogic:
+         if not self._elbereth_resting:
+             agent.log(f'ELBERETH rest start: {[m[3].mname for m in near]}')
+         self._elbereth_resting = True
+-        self._hold_squares.add((agent.current_level().key(), bl.y, bl.x))
++        spot = (agent.current_level().key(), bl.y, bl.x)
++        self._hold_squares.add(spot)
+         if engraving != 'elbereth':
++            self._last_rest_ward = (*spot, bl.time)
+             agent.engrave('Elbereth')
+             return
+         agent.search()
+@@ -2290,6 +2293,26 @@ class DiveLogic:
+         return self.diving and level.dungeon_number in MAIN_LINE and level.dungeon_number != GEHENNOM and \
+             level.key() not in self.undiggable and self.digging_tool() is not None
+ 
++    def _heal_on_rest_ward(self, rest_below):
++        """Spend one known Healing cast just after a ward has driven away the attacker."""
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        ward = self._last_rest_ward
++        if char.role != Character.HEALER or char.race != Character.HUMAN or ward is None or \
++                prop.blind or prop.confusion or prop.stun or prop.hallu or prop.polymorph or \
++                2 * bl.hitpoints < bl.max_hitpoints or not agent._hurt_recently(3) or self.shot_recently():
++            return False
++        if ward[:3] != (agent.current_level().key(), bl.y, bl.x) or not 0 <= bl.time - ward[3] <= 2 or \
++                self._hurt_on_elbereth >= ward[3] or (agent.inventory.engraving_below_me or '').lower() != 'elbereth' or \
++                not agent.should_cast_heal(hp_threshold=rest_below):
++            return False
++        self._last_rest_ward = None
++        agent.log('DIVE casting Healing while shielded by fresh Elbereth')
++        agent.cast('healing', direction=(0, 0))
++        return True
++
+     def _rest_elbereth(self):
+         """DIVE_REST: engrave Elbereth before resting, so that what arrives meanwhile can't melee us (the
+         deep rests that killed diggers were on bare floor). Capped per square; not while blind (unreadable)."""
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..988e4e1 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "human-healer-sheltered-recovery",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
