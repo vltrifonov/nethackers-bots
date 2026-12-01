@@ -1,0 +1,29 @@
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -2522,6 +2522,26 @@
+                 ty, tx = y, x
+                 steps_before = steps_taken
+                 for y, x in path:
++                    if sys._getframe(1).f_code.co_name == '_medusa_hop':
++                        current = self.current_level()
++                        py, px = int(self.blstats.y), int(self.blstats.x)
++                        h, w = current.objects.shape
++                        tracks = []
++                        tiles = []
++                        for yy in range(max(0, py - 3), min(h, py + 4)):
++                            for xx in range(max(0, px - 3), min(w, px + 4)):
++                                live = int(self.glyphs[yy, xx])
++                                if self.monster_tracker.monster_mask[yy, xx]:
++                                    name = MON.permonst(live).mname if MON.is_monster(live) else 'unknown'
++                                    tracks.append((yy, xx, name, live,
++                                                   bool(self.monster_tracker.peaceful_monster_mask[yy, xx])))
++                                if abs(yy - py) <= 1 and abs(xx - px) <= 1:
++                                    tiles.append((yy, xx, live, int(current.objects[yy, xx]),
++                                                  bool(current.walkable[yy, xx])))
++                        self.log(f'MEDUSA HOP TRACE xy={(py, px)} next={(int(y), int(x))}'
++                                 f' target={(int(ty), int(tx))} tracks={tracks!r} tiles={tiles!r}'
++                                 f' pit={self.in_pit()} blind={self.character.prop.blind}'
++                                 f' oldmsg={self.message!r}')
+                     if self.monster_tracker.peaceful_monster_mask[y, x]:
+                         cont = True
+                         break
