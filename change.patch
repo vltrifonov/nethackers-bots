@@ -1,0 +1,61 @@
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..92c4858 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -3780,14 +3780,13 @@ class DiveLogic:
+             spot = (level.key(), bl.y, bl.x, 'scare')
+             if self.__dict__.get('_elbereth_tries', {}).get(spot, 0) < 2:
+                 return ('scare', spot)   # (counted when done: this also runs as a mere condition check)
+-        return ('step', target)
++        return self._raven_gap_wait(leaving=True) or ('step', target)
+ 
+     _EEL_GRAB = re.compile(r'(eel|kraken) swings itself around you|You cannot escape from the [a-z ]*(eel|kraken)')
+ 
+-    def _raven_gap_wait(self):
+-        """RAVEN_GAP (jf_config): on Medusa-3, before a fresh dig on the chosen square, stay on our intact Elbereth while
+-        a raven is within RAVEN_GAP_RADIUS (at most RAVEN_GAP_MAX turns per square): ('raven_gap', spot) or None."""
+-        if not (jf_config.RAVEN_GAP and self.on_medusa_level() and self.medusa_level in self._raven_levels):
++    def _raven_gap_wait(self, *, leaving=False):
++        """Stay on intact Elbereth for ravens to move away before a dig or a walk to the dig square."""
++        if not ((leaving or jf_config.RAVEN_GAP) and self.on_medusa_level() and self.medusa_level in self._raven_levels):
+             return None
+         agent = self.agent
+         if agent.character.prop.blind or self._in_own_pit():
+@@ -3796,12 +3795,18 @@ class DiveLogic:
+             return None   # the dig's own Elbereth first (dig_with_tool -> _elbereth_before_digging)
+         bl = agent.blstats
+         r = jf_config.RAVEN_GAP_RADIUS
++        monsters = agent.get_visible_monsters()
++        spot = (agent.current_level().key(), int(bl.y), int(bl.x))
++        if leaving:
++            # Keep our fresh ward between us and the raven until it is safely beyond the walk's first steps.
++            if not self.__dict__.get('_elbereth_tries', {}).get((*spot, 'scare')) or \
++                    any(m[3].mname != 'raven' for m in monsters):
++                return None
+         if not any(getattr(m[3], 'mname', '') == 'raven' and
+-                   max(abs(int(m[1]) - int(bl.y)), abs(int(m[2]) - int(bl.x))) <= r
+-                   for m in agent.get_visible_monsters()):
++                   max(abs(int(m[1]) - int(bl.y)), abs(int(m[2]) - int(bl.x))) <= r for m in monsters):
+             return None
+-        spot = (agent.current_level().key(), int(bl.y), int(bl.x))
+-        if self.__dict__.get('_raven_gap_waits', {}).get(spot, 0) >= jf_config.RAVEN_GAP_MAX:
++        wait_limit = 4 if leaving else jf_config.RAVEN_GAP_MAX
++        if self.__dict__.get('_raven_gap_waits', {}).get(spot, 0) >= wait_limit:
+             return None
+         return ('raven_gap', spot)
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..253d5b1 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "archaeologist-medusa-raven-departure",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
