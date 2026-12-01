@@ -1,0 +1,45 @@
+diff --git a/e0_base_dee75b/nhbot_v2/item/scroll_identify.py b/e0_base_dee75b/nhbot_v2/item/scroll_identify.py
+index 74bb121..2be0659 100644
+--- a/e0_base_dee75b/nhbot_v2/item/scroll_identify.py
++++ b/e0_base_dee75b/nhbot_v2/item/scroll_identify.py
+@@ -19,6 +19,7 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from .. import jf_config, utils
++from ..glyph import Hunger
+ from ..strategy import Strategy
+ from . import ring_amulet_config as cfg
+ from .item import Item
+@@ -222,7 +223,31 @@ def _always_wear(item):
+ def wear_identified_beneficial(self):
+     """Wear an identified ring/amulet that helps whenever it is worn (see cfg.ALWAYS_WEAR_*); the
+     combat-only ones are the other strategy's."""
+-    from .ring_amulet_logic import _wear_allowed, _hostile_within, _safe_to_put_on, _puton_blocked
++    from .ring_amulet_logic import _wear_allowed, _role_in, _hostile_within, _safe_to_put_on, _puton_blocked
++    try:
++        agent = self.agent
++        bl = agent.blstats
++        if bl.hunger_state in (Hunger.HUNGRY, Hunger.WEAK) and _role_in(agent, ('Wizard',)):
++            ring = next((i for i in self.items if i.category == nh.RING_CLASS and i.is_unambiguous() and
++                         i.object.name == 'slow digestion' and not i.equipped), None)
++            if ring is not None:
++                prop = agent.character.prop
++                status = (prop.blind, prop.confusion, prop.stun, prop.hallu, prop.polymorph)
++                condition = int(agent.last_observation['blstats'][nh.NLE_BL_CONDITION])
++                food = tuple(it.text for it in agent.edible_carried_food())
++                quiet = not _hostile_within(self, cfg.AMULET_WEAR_SAFE_RADIUS) and not agent._hurt_recently(2)
++                free = not agent.no_free_hand() and self.items.gloves is None
++                worn = sum(i.category == nh.RING_CLASS and i.equipped for i in self.items)
++                safe = _safe_to_put_on(self, ring) and ring.shop_status == Item.NOT_SHOP
++                stamp = (bl.hunger_state, food, quiet, free, worn, safe, status, condition)
++                seen = self.__dict__.setdefault('_hunger_ring_probe', set())
++                if stamp not in seen:
++                    seen.add(stamp)
++                    agent.log(f'HUNGER RING TRACE hunger={bl.hunger_state} eligible_food={food} quiet={quiet} '
++                              f'free_hand={free} rings_worn={worn} safe_item={safe} status={status} '
++                              f'condition={condition} item={ring.text!r}')
++    except Exception as error:
++        self.agent.log(f'HUNGER RING TRACE unavailable: {error}')
+     if not jf_config.RING_WEAR_IDENTIFIED or not _wear_allowed(self):
+         yield False
+     worn_rings = [i for i in self.items if i.category == nh.RING_CLASS and i.equipped]
