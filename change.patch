@@ -1,0 +1,24 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index c0865eb..d7f9754 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -2812,6 +2812,19 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            dive = self.global_logic.dive
++            if self.character.prop.blind and dive.castle.castle_key == self.current_level().key() and \
++                    self.in_pit() and getattr(self, '_blind_pit_ward_context_turn', -1) != self.blstats.time:
++                self._blind_pit_ward_context_turn = self.blstats.time
++                wand = dive._dig_wand()
++                bl = self.blstats
++                target = self.glyphs[target_y, target_x]
++                known_terrain = int(self.current_level().objects[bl.y, bl.x])
++                self.log(f'CHAOS_PRIEST_PIT_WARD_CONTEXT floor={known_terrain} ownpit={dive._in_own_pit()} '
++                         f'can_engrave={self.can_engrave()} ward={self.inventory.engraving_below_me!r} '
++                         f'wand={getattr(wand, "text", None)!r} charges={getattr(wand, "uses", None)!r} '
++                         f'choice={best_action} target_glyph={int(target)} '
++                         f'hist_hp={dive._hp_history[-5:]} history={self._message_history[-16:]!r}')
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
