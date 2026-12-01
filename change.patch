@@ -1,0 +1,40 @@
+diff --git a/e0_base_dee75b/nhbot/power_route.py b/e0_base_dee75b/nhbot/power_route.py
+index 859f556..6ef0687 100644
+--- a/e0_base_dee75b/nhbot/power_route.py
++++ b/e0_base_dee75b/nhbot/power_route.py
+@@ -36,7 +36,7 @@ from nle.nethack import actions as A
+ 
+ from . import jf_config
+ from . import objects as O
+-from .glyph import SS
++from .glyph import Hunger, SS
+ from .level import Level
+ from .strategy import Strategy
+ 
+@@ -689,6 +689,11 @@ def _ring_test_step(agent, ring):
+     if 'float in the air' in msg:
+         _log(agent, f'ring glyph {g} is levitation: taking it off for the castle')
+     if worn is not None:
++        if (worn.is_unambiguous() and worn.object.name == 'protection' and worn.modifier is not None
++                and worn.modifier >= 3 and buc_known(worn) and not known_cursed(worn)
++                and agent.blstats.hunger_state < Hunger.HUNGRY):
++            _log(agent, f'keeping known armor bonus from {worn.text!r}')
++            return
+         _remove(agent, worn)
+ 
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..5bc1f5d 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "barbarian-known-protection-ring",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
