@@ -1,0 +1,35 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..f71357e 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -7831,6 +7831,20 @@ class DiveLogic:
+         if self._scare_spot is None:
+             return False
+         agent = self.agent
++        probe = getattr(self, '_scare_search_context', None)
++        bl = agent.blstats
++        here = agent.current_level().key(), (bl.y, bl.x)
++        if probe is not None and probe[:2] == (here, self._scare_drop_turn) and bl.hitpoints < probe[2] and \
++                getattr(self, '_scare_search_logged', None) != (here, bl.time):
++            self._scare_search_logged = (here, bl.time)
++            history = (agent._message_history[probe[3]:] + [agent.message])[-12:]
++            mino = agent.global_logic.mino
++            awake = [m for m in mino._minos() if m[0] <= 1 and not mino._frozen(m)]
++            view = [(m[3].mname, int(m[1]), int(m[2])) for m in agent.get_visible_monsters()]
++            known = any(power.is_known_scare(agent, item) for item in (agent.inventory.items_below_me or ()))
++            agent.log(f'ELF_SCARE_WAIT_CONTEXT here={here} hp_before={probe[2]} castle={self._castle_scare()} '
++                      f'known={known} awake={[(m[0], m[1], m[2]) for m in awake]} view={view[:6]} '
++                      f'step={mino._step_away(awake) if awake else None} messages={history!r}')
+         if self._castle_scare() and self._scare_spot == (agent.current_level().key(), (agent.blstats.y, agent.blstats.x)) \
+                 and self._MELEE_HIT.search(agent.message) and \
+                 any(utils.adjacent((m[1], m[2]), (agent.blstats.y, agent.blstats.x))
+@@ -8058,6 +8072,9 @@ class DiveLogic:
+                 elif self._castle_scare() and self._scare_throw():
+                     pass
+                 else:
++                    level = agent.current_level()
++                    self._scare_search_context = ((level.key(), (bl.y, bl.x)), self._scare_drop_turn,
++                                                  bl.hitpoints, len(agent._message_history))
+                     agent.search(1 if adjacent else 10)
+             if agent.step_count == steps:
+                 return   # nothing happened (a refused action): never spin
