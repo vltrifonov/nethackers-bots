@@ -1,0 +1,33 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..647007e 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -2382,6 +2382,13 @@ class DiveLogic:
+         # fled out of range, the bot walked off its Elbereth and fainted 10 turns later (gc-lf2 public s4)
+         idle = jf_config.FAINT_GUARD_IDLE and (fainting or weak_long or bl.time < self._guard_hold_until) and \
+             not rescue_guard
++        if (idle and not fainting and not self.diving and agent.character.role == Character.CAVEMAN
++                and not near and not agent.get_visible_monsters()):
++            meal = agent.eat_corpses_from_ground(only_below_me=False, max_dist=2, max_age=50)
++            if meal.check_condition():
++                yield True
++                meal.run()
++                return
+         if idle:
+             level = agent.current_level()
+             here = level.corpses_to_eat.get((y0, x0), {})
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..ed35b08 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "Weak Caveman leaves idle shelter for a fresh nearby meal when clear",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
