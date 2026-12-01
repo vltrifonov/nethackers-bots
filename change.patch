@@ -1,0 +1,34 @@
+diff --git a/e1_hed_b81587/nhbot/castle_logic.py b/e1_hed_b81587/nhbot/castle_logic.py
+index ceef8dc..974ecb2 100644
+--- a/e1_hed_b81587/nhbot/castle_logic.py
++++ b/e1_hed_b81587/nhbot/castle_logic.py
+@@ -622,6 +622,18 @@ class CastlePassage:
+         agent = self.agent
+         y, x = to_bot(mx, my)
+         d = agent.calc_direction(agent.blstats.y, agent.blstats.x, y, x)
++        moat_debug = west_zone((mx, my)) is not None and self.levitating() and self._pos()[0] in (-1, 0, 1)
++        if moat_debug:
++            y0, x0 = agent.blstats.y, agent.blstats.x
++            level = agent.current_level()
++            agent.log(f'MOAT_RETRACE BEFORE pos={self._pos()} target={(mx, my)} '
++                      f'role={agent.character.role} race={agent.character.race} lift={self._lev_source} '
++                      f'timed={self._timed_levitation()} hurt={agent._hurt_recently(1)} '
++                      f'current_terrain={level.objects[y0,x0]} current_glyph={agent.glyphs[y0,x0]} '
++                      f'target_terrain={level.objects[y,x]} target_glyph={agent.glyphs[y,x]} '
++                      f'target_monster={self._monster_at(mx,my)} '
++                      f'target_peaceful={agent.monster_tracker.peaceful_monster_mask[y,x]} '
++                      f'messages={(agent._message_history[-8:] + [agent.message])!r}')
+         if self._monster_at(mx, my):
+             if jf_config.CFP_ZAP and self._floating():
+                 # castle-first-pass: teleportation/striking beams (or a ray along a long straight stretch) first
+@@ -645,6 +657,10 @@ class CastlePassage:
+                 agent.direction(d)
+             return
+         agent.direction(d)
++        if moat_debug:
++            agent.log(f'MOAT_RETRACE AFTER pos={self._pos()} target={(mx,my)} '
++                      f'prev_terrain={level.objects[y0,x0]} prev_glyph={agent.glyphs[y0,x0]} '
++                      f'prev_forbidden={level.forbidden[y0,x0]} moved={self._pos() == (mx,my)}')
+ 
+     def _step_downhill(self, dist, pos, prefer_route=False):
+         nexts = _downhill(dist, pos)
