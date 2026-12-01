@@ -1,0 +1,38 @@
+diff --git a/e3_hed_e3ce2e/nhbot/dive_logic.py b/e3_hed_e3ce2e/nhbot/dive_logic.py
+index 21e0650..2f773cb 100644
+--- a/e3_hed_e3ce2e/nhbot/dive_logic.py
++++ b/e3_hed_e3ce2e/nhbot/dive_logic.py
+@@ -1780,6 +1780,8 @@ class DiveLogic:
+             self._task('rest')
+             if digger and self._rest_elbereth():
+                 return
++            if jf_log.enabled():
++                self._trace_shore_rest()
+             agent.search(20)
+             return
+ 
+@@ -3173,6 +3175,24 @@ class DiveLogic:
+         agent.search(1 if agent.get_visible_monsters() else 20)
+         return True
+ 
++    def _trace_shore_rest(self):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        if bl.depth < jf_config.CASTLE_SCARE_DEPTH or not self._wet_neighbours(bl.y, bl.x):
++            return
++        key = (level.key(), bl.time)
++        if getattr(self, '_shore_rest_trace', None) == key:
++            return
++        self._shore_rest_trace = key
++        dis = agent.bfs()
++        rows = [(int(y), int(x), int(level.objects[y, x]), int(agent.glyphs[y, x]),
++                 level.objects[y, x] in WET, agent.glyphs[y, x] in G.WARNING, int(dis[y, x]),
++                 int(self._wet_neighbours(y, x)), bool(agent.monster_tracker.monster_mask[y, x]))
++                for y, x in agent.neighbors(bl.y, bl.x, shuffle=False)]
++        agent.log(f'SHORE_REST_DIAG at={(int(bl.y), int(bl.x))} '
++                  f'ward={agent.inventory.engraving_below_me!r} rows={rows}')
++
+     def _digger_here(self):
+         """Diving with a usable digging tool on a level we can still dig through."""
+         agent = self.agent
