@@ -1,0 +1,96 @@
+diff --git a/e0_base_dee75b/pf_vlom_9ef4063/agent.py b/e0_base_dee75b/pf_vlom_9ef4063/agent.py
+index 6cc5422..60f69a0 100644
+--- a/e0_base_dee75b/pf_vlom_9ef4063/agent.py
++++ b/e0_base_dee75b/pf_vlom_9ef4063/agent.py
+@@ -1704,13 +1704,14 @@ class Agent:
+ 
+         return ret
+ 
+-    def bfs(self, y=None, x=None, force_squeeze=False):
++    def bfs(self, y=None, x=None, force_squeeze=False, open_mask=None):
+         if y is None:
+             y = self.blstats.y
+         if x is None:
+             x = self.blstats.x
+ 
+-        if not force_squeeze and self.last_bfs_step == self.step_count and y == self.blstats.y and \
++        if open_mask is None and not force_squeeze and self.last_bfs_step == self.step_count and \
++                y == self.blstats.y and \
+                 x == self.blstats.x:
+             return self.last_bfs_dis.copy()
+ 
+@@ -1764,6 +1765,8 @@ class Agent:
+                 if (my, mx) != (y, x):
+                     walkable[my, mx] = False
+ 
++        if open_mask is not None:
++            walkable |= open_mask
+         walkable_diagonally = walkable & ~utils.isin(level.objects, G.DOORS) & (level.objects != -1) \
+             & ~level.intact_doors
+         can_squeeze = (force_squeeze or self.inventory.items.total_weight <= 600) and \
+@@ -1774,7 +1777,7 @@ class Agent:
+                         can_squeeze=can_squeeze,
+                         )
+ 
+-        if y == self.blstats.y and x == self.blstats.x and not force_squeeze:
++        if open_mask is None and y == self.blstats.y and x == self.blstats.x and not force_squeeze:
+             self.last_bfs_dis = dis
+             self.last_bfs_step = self.step_count
+ 
+diff --git a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+index b391b1c..ea2248b 100644
+--- a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
++++ b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+@@ -4768,6 +4768,8 @@ class DiveLogic:
+         if not near:
+             if self._walk_through_traps(climbing=direction == '<'):
+                 return self._take_stairs(stairs, direction)
++            if jf_log.enabled() and direction == '<':
++                self._trace_mines_exit(stairs)
+             return False
+         d, (y, x) = min(near)
+         if not utils.adjacent(pos, (y, x)):
+@@ -4779,6 +4781,43 @@ class DiveLogic:
+         agent.move(agent.calc_direction(pos[0], pos[1], y, x))
+         return True
+ 
++    def _trace_mines_exit(self, stairs):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        if level.dungeon_number != Level.GNOMISH_MINES:
++            return
++        if bl.time - getattr(self, '_mines_exit_trace_turn', -1000) < 100:
++            return
++        self._mines_exit_trace_turn = bl.time
++
++        from .combat.fight_heur import spore_blast_hits_friend
++        targets = []
++        for pos in level.sessile:
++            glyph = int(agent.glyphs[pos])
++            if MON.is_monster(glyph):
++                monster = MON.permonst(glyph).mname
++                if monster in ('gas spore', 'floating eye'):
++                    targets.append((pos, monster))
++        all_open = np.zeros(level.walkable.shape, dtype=bool)
++        results = []
++        for pos, monster in targets[:8]:
++            all_open[pos] = True
++            mask = np.zeros(level.walkable.shape, dtype=bool)
++            mask[pos] = True
++            dis = agent.bfs(open_mask=mask)
++            exposed_friend = monster == 'gas spore' and spore_blast_hits_friend(agent, *pos)
++            results.append((pos, monster, [int(dis[p]) for p in stairs], bool(exposed_friend)))
++        dis_all = agent.bfs(open_mask=all_open)
++        dis_squeeze = agent.bfs(force_squeeze=True)
++        adj = [(int(y), int(x), int(level.objects[y, x]), int(agent.glyphs[y, x]),
++                bool(level.walkable[y, x])) for y, x in agent.neighbors(bl.y, bl.x, shuffle=False)]
++        agent.log(f'MINES_EXIT_DIAG at={(int(bl.y), int(bl.x))} key={key} '
++                  f'stairs={stairs} weight={agent.inventory.items.total_weight} '
++                  f'force_squeeze={[int(dis_squeeze[p]) for p in stairs]} '
++                  f'open_each={results} open_all={[int(dis_all[p]) for p in stairs]} adj={adj}')
++
+     def return_to_main_dungeon(self):
+         """Back to the main line from a side branch: up out of the Mines, down out of Sokoban."""
+         agent = self.agent
