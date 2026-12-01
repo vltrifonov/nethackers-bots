@@ -1,0 +1,21 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index df0d516..7f9dcab 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -443,6 +443,16 @@ class Agent:
+         if isinstance(action, str):
+             assert len(action) == 1
+             action = A.ACTIONS[A.ACTIONS.index(ord(action))]
++        if action == A.Command.WIELD and self.blstats is not None:
++            castle = self.global_logic.dive.castle
++            level = self.current_level()
++            if level.key() == castle.castle_key and castle.levitating() and castle._timed_levitation():
++                here = (self.blstats.y, self.blstats.x)
++                routes = [(int(y), int(x), int(self.glyphs[y, x]), int(level.objects[y, x]))
++                          for y, x in self.neighbors(*here, shuffle=False)]
++                frames = [(frame.name, frame.lineno) for frame in traceback.extract_stack(limit=9)[:-1]]
++                enemies = [(m[3].mname, int(m[1]), int(m[2])) for m in self.get_visible_monsters()]
++                self.log(f'MOAT wield context from={here} routes={routes} enemies={enemies} call={frames}')
+         observation, reward, done, info = self.env.step(action)
+         observation = {k: v.copy() for k, v in observation.items()}
+         self.step_count += 1
