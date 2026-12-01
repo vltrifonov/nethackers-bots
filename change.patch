@@ -1,0 +1,37 @@
+diff --git a/e0_base_dee75b/nhbot/castle_power.py b/e0_base_dee75b/nhbot/castle_power.py
+index f642446..173639d 100644
+--- a/e0_base_dee75b/nhbot/castle_power.py
++++ b/e0_base_dee75b/nhbot/castle_power.py
+@@ -562,6 +562,17 @@ def deep_poly_escape_strategy(dive):
+             if not ignorers or hp >= 0.9 * hpmax:
+                 yield False
+                 return
++            if hp >= 0.75 * hpmax and not dive.shot_recently() and \
++                    (agent.inventory.engraving_below_me or '').lower() == 'elbereth' and \
++                    all(not dive._melee_ignores_elbereth(m[3]) for m in adjacent):
++                plan = dive._dig_escape_action()
++                if plan is not None and plan[0] == 'dig' and plan[1].equipped:
++                    # Continue an available dig under the intact ward. Attacking from it erases the protection.
++                    if getattr(dive, '_power_deferred_dig_turn', None) != bl.time:
++                        dive._power_deferred_dig_turn = bl.time
++                        agent.log('POWER keeping the ward for the prepared dig')
++                    yield False
++                    return
+             zapped = agent._last_resort_zapped
+             unknown = [i for i in agent.inventory.items if i.is_wand() and not i.is_unambiguous() and
+                        i.glyphs[0] not in zapped and not agent.inventory.is_known_empty(i) and i.comment != 'EMPT']
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..254f1bf 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "barbarian-dig-from-intact-ward",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
