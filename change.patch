@@ -1,0 +1,32 @@
+diff --git a/e0_base_dee75b/nhbot_dt736_abi/agent.py b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+index 8526959..353cff4 100644
+--- a/e0_base_dee75b/nhbot_dt736_abi/agent.py
++++ b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+@@ -2974,6 +2974,27 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            current = self.inventory.items.main_hand
++            if self.character.role == Character.RANGER and self.character.race == Character.ORC and \
++                    current is not None and current.is_launcher():
++                available = self.fight_monsters()
++                target = next((p for p in available if p[1:3] == (target_y, target_x) and \
++                               p[3].mname == 'werejackal'), None)
++                if target is not None:
++                    heur = combat.fight_heur
++                    shot = heur.ranged_priority(self, dy, dx, available)
++                    launcher, ammo = self.inventory.get_best_ranged_set()
++                    focus = heur.focus_ignorer(self, target[3])
++                    heuristic_melee = heur.melee_monster_priority(self, available, target)
++                    heuristic_melee += heur.elbereth_attack_penalty(self, available, target)
++                    heuristic_melee += jf_config.AT_FOCUS if focus else 0
++                    thrown = shot[0] + heur.elbereth_attack_penalty(self, available, shot[3]) if shot else None
++                    self.log(f'POINT_BLANK_ORC_CONTEXT choice={best_action} pos={(self.blstats.y,self.blstats.x)} '
++                             f'target={(target_y,target_x)} glyph={target[4]} held={current.text!r} '
++                             f'launcher={getattr(launcher,"text",None)!r} ammo={getattr(ammo,"text",None)!r} '
++                             f'focus={focus} focus_amount={jf_config.AT_FOCUS} melee={heuristic_melee} ranged={thrown} '
++                             f'ward={self.inventory.engraving_below_me!r} '
++                             f'visible={[(p[0],int(p[1]),int(p[2]),p[3].mname) for p in available[:10]]}')
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
