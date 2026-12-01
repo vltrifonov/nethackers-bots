@@ -1,0 +1,32 @@
+diff --git a/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py b/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
+index d82f252..c8dcac4 100644
+--- a/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
++++ b/e0_base_dee75b/nhbot_knight_c48_abi/dive_logic.py
+@@ -6376,6 +6376,27 @@ class DiveLogic:
+         agent = self.agent
+         key = agent.current_level().key()
+         spot = (agent.blstats.y, agent.blstats.x)
++        if agent.blstats.depth >= 20 and self.__dict__.get('_flood_diagnostic_turn') != agent.blstats.time:
++            self._flood_diagnostic_turn = agent.blstats.time
++            level = agent.current_level()
++            y, x = map(int, spot)
++            h, w = level.objects.shape
++            dis = agent.bfs()
++            local = [(yy - y, xx - x, int(agent.glyphs[yy, xx]), int(level.objects[yy, xx]),
++                      bool(level.walkable[yy, xx]), int(dis[yy, xx]),
++                      bool(agent.monster_tracker.monster_mask[yy, xx]))
++                     for yy in range(max(y - 1, 0), min(y + 2, h))
++                     for xx in range(max(x - 1, 0), min(x + 2, w))]
++            choices = []
++            for yy, xx in zip(*(dis > 0).nonzero()):
++                if not self._diggable_spot(yy, xx, 8):
++                    continue
++                choices.append((self._wet_neighbours(yy, xx), int(dis[yy, xx]), int(yy), int(xx),
++                                self._crawl_exits(yy, xx)))
++            agent.log(f'KNIGHT_FLOOD_CONTEXT level={key} origin={(y, x)} medusa={self.on_medusa_level()} '
++                      f'own_pit={self._in_own_pit()} wet={self._wet_neighbours(y, x)} '
++                      f'wet_glyphs={sorted(WET)} exits={self._crawl_exits(y, x)} '
++                      f'reachable={int((dis >= 0).sum())} local={local} choices={sorted(choices)[:5]}')
+         if DIG_BOULDER_FIX and self._boulder_blocks_dig(key, spot):
+             return
+         if self._elbereth_before_digging():
