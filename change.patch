@@ -1,0 +1,25 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..dcd0cc4 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -2132,6 +2132,20 @@ class DiveLogic:
+     def elbereth_rest(self):
+         agent = self.agent
+         bl = agent.blstats
++        if self.diving and bl.depth >= 20 and getattr(self, '_leocrotta_trace_turn', None) != bl.time:
++            nearby = self._near_hostiles()
++            if any(mon.mname == 'leocrotta' for _, _, _, mon, _ in nearby):
++                self._leocrotta_trace_turn = bl.time
++                here = (int(bl.y), int(bl.x))
++                dis = agent.bfs()
++                level = agent.current_level()
++                terrain = [(int(y), int(x), int(dis[y, x]), int(agent.glyphs[y, x]), int(level.objects[y, x]),
++                            bool(agent.monster_tracker.monster_mask[y, x]))
++                           for y, x in agent.neighbors(*here, shuffle=False)]
++                agent.log(f'LEOCROTTA contact proof pos={here}, ward={agent.inventory.engraving_below_me!r}, '
++                          f'can={agent.can_engrave()}, pit={agent.in_pit()}, '
++                          f'enemies={[(int(y), int(x), m.mname) for _, y, x, m, _ in nearby]}, '
++                          f'nearby={terrain}, msg={agent.message[:160]!r}')
+         if self.shot_recently():
+             self._elbereth_resting = False
+             yield False
