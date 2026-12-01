@@ -1,0 +1,105 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index c0865eb..7435445 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -2102,23 +2102,30 @@ class Agent:
+             return False
+         return (self.blstats.y, self.blstats.x) != self._forbidden_engrave_position
+ 
+-    def engrave(self, text):
++    def engrave(self, text, wand=None):
+         assert '\r' not in text
+         ret = False
++        letter = '-' if wand is None else self.inventory.items.get_letter(wand)
++        prompt = 'What do you want to write in the dust here?' if wand is None else 'What do you want to engrave'
+ 
+         def gen():
+             nonlocal ret
+             if 'What do you want to write with?' not in self.single_message:
+-                self._forbidden_engrave_position = (self.blstats.y, self.blstats.x)
++                if wand is None:
++                    self._forbidden_engrave_position = (self.blstats.y, self.blstats.x)
+                 yield A.Command.ESC
+                 return
+-            yield '-'
++            yield letter
++            if wand is not None and 'too worn out to engrave' in self.single_message:
++                self.inventory.empty_wands.add(wand.text)
++                return
+             if 'Do you want to add to the current engraving?' in self.single_message:
+                 yield 'n'
+             while self._observation['misc'][2]:
+                 yield ' '
+-            if 'What do you want to write in the dust here?' not in self.single_message:
+-                self._forbidden_engrave_position = (self.blstats.y, self.blstats.x)
++            if prompt not in self.single_message:
++                if wand is None:
++                    self._forbidden_engrave_position = (self.blstats.y, self.blstats.x)
+                 yield A.Command.ESC
+                 return
+             yield from text
+@@ -2799,6 +2806,40 @@ class Agent:
+             return self.inventory.items.boots is None
+         return self.inventory.items.gloves is None and self.inventory.items.main_hand is None
+ 
++    def _ward_blind_castle_pit(self, target_y, target_x):
++        """Spend one known digging charge against an aquatic attacker while blind in a Castle pit."""
++        prop = self.character.prop
++        if not prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or not self.in_pit():
++            return False
++        dive = self.global_logic.dive
++        key = self.current_level().key()
++        bl = self.blstats
++        spot = (key, (bl.y, bl.x))
++        if key != dive.castle.castle_key or dive.levitating() or not self.can_engrave() or \
++                (self.inventory.engraving_below_me or '').lower() == 'elbereth':
++            return False
++        glyph = self.glyphs[target_y, target_x]
++        if glyph not in G.MONS or MON.permonst(glyph).mname not in ('giant eel', 'shark'):
++            return False
++        # A blind multi-turn search samples HP only once it is interrupted by the first bite.
++        if not self._hurt_recently(5) or not any(re.search(r'The (?:giant eel|shark) bites!', msg)
++                                                for msg in self._message_history[-8:]):
++            return False
++        attempts = self.__dict__.setdefault('_blind_castle_pit_ward_attempts', set())
++        if spot in attempts:
++            return False
++        wand = dive._dig_wand()
++        if wand is None or wand.status == Item.CURSED or wand.shop_status != Item.NOT_SHOP:
++            return False
++        _, _, charges = (wand.uses or '').partition(':')
++        if charges.lstrip('-').isdigit() and int(charges) <= 0:
++            return False
++        attempts.add(spot)
++        self.log('FIGHT trying a digging-wand ward in the blind Castle pit')
++        if not self.engrave('Elbereth', wand=wand):
++            self.log('FIGHT Castle pit digging ward was unavailable')
++        return True
++
+     def _fight2_perform_action(self, best_action, wait_counter):
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+@@ -2812,6 +2853,8 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            if self._ward_blind_castle_pit(target_y, target_x):
++                return wait_counter
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..d1842ab 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "Chaotic Priestess blind Castle pit ward",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
