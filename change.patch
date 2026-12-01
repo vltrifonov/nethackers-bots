@@ -1,0 +1,30 @@
+diff --git a/e0_base_dee75b/pf_v37/exploration_logic.py b/e0_base_dee75b/pf_v37/exploration_logic.py
+index 91a6663..698a919 100644
+--- a/e0_base_dee75b/pf_v37/exploration_logic.py
++++ b/e0_base_dee75b/pf_v37/exploration_logic.py
+@@ -553,6 +553,10 @@ class ExplorationLogic:
+             yield False
+             return
+ 
++        # Only traps worth disarming should contribute an approach square.
++        trap_mask.fill(False)
++        for trap_y, trap_x in trap_locations:
++            trap_mask[trap_y, trap_x] = True
+         trap_mask = cv2.dilate(trap_mask.astype(np.uint8), kernel=np.ones((3, 3))).astype(bool)
+         bfs = self.agent.bfs()
+         trap_mask[self.agent.blstats.y, self.agent.blstats.x] = 0  # don't try to untrap when standing on it
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..b6f58e9 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "Samurai selects approach squares only for traps worth disarming",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
