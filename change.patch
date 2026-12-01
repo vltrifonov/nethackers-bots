@@ -1,0 +1,113 @@
+diff --git a/e2_hed_e3ce2e/nhbot/castle_logic.py b/e2_hed_e3ce2e/nhbot/castle_logic.py
+index ceef8dc..32b6845 100644
+--- a/e2_hed_e3ce2e/nhbot/castle_logic.py
++++ b/e2_hed_e3ce2e/nhbot/castle_logic.py
+@@ -29,6 +29,7 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from . import jf_config
++from .character import Character
+ from .exceptions import AgentChangeStrategy, AgentFinished, AgentPanic
+ from .glyph import G, SS
+ from .level import Level
+@@ -965,6 +966,27 @@ class CastlePassage:
+ 
+         return Strategy(f)
+ 
++    def _float_before_wield(self, pos):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        if char.role != Character.WIZARD or char.race != Character.ORC or \
++                not self.levitating() or not self._timed_levitation() or map_char(*pos) != '}' or \
++                self._dry(*pos) or self._sea_retreat or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph:
++            return False
++        hand = agent.inventory.items.main_hand
++        if hand is None or not hand.is_unambiguous() or hand.object.name not in ('pick-axe', 'dwarvish mattock'):
++            return False
++
++        # On timed lift, take a free crossing step while we have the turn to spare.
++        half = SOUTH if jf_config.CASTLE_SEA_SWITCH and self._half == 'south' else NORTH
++        distance = _bfs(GOAL, half)
++        if pos not in distance:
++            distance = _bfs(GOAL, OUTSIDE)
++        nexts = _downhill(distance, pos)
++        return bool(nexts) and all(not self._monster_at(*p) and not self._boulder_at(*p) for p in nexts)
++
+     def _wield_weapon(self):
+         """The failed dig leaves the pick-axe in hand (jf27 seed 0 bashed a shark with it): the crossing's
+         fights want the real weapon. Once per castle visit."""
+@@ -1455,7 +1477,7 @@ class CastlePassage:
+             self._door_step(pos)
+             return
+         if self._floating():
+-            if self._wield_weapon():
++            if not self._float_before_wield(pos) and self._wield_weapon():
+                 return
+             bl = agent.blstats
+             if jf_config.BREACH_PROBE and pos in WEST_COURTYARD and not self._timed_levitation() and \
+diff --git a/e3_hed_8e23ec/nhbot/castle_logic.py b/e3_hed_8e23ec/nhbot/castle_logic.py
+index ceef8dc..32b6845 100644
+--- a/e3_hed_8e23ec/nhbot/castle_logic.py
++++ b/e3_hed_8e23ec/nhbot/castle_logic.py
+@@ -29,6 +29,7 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from . import jf_config
++from .character import Character
+ from .exceptions import AgentChangeStrategy, AgentFinished, AgentPanic
+ from .glyph import G, SS
+ from .level import Level
+@@ -965,6 +966,27 @@ class CastlePassage:
+ 
+         return Strategy(f)
+ 
++    def _float_before_wield(self, pos):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        if char.role != Character.WIZARD or char.race != Character.ORC or \
++                not self.levitating() or not self._timed_levitation() or map_char(*pos) != '}' or \
++                self._dry(*pos) or self._sea_retreat or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph:
++            return False
++        hand = agent.inventory.items.main_hand
++        if hand is None or not hand.is_unambiguous() or hand.object.name not in ('pick-axe', 'dwarvish mattock'):
++            return False
++
++        # On timed lift, take a free crossing step while we have the turn to spare.
++        half = SOUTH if jf_config.CASTLE_SEA_SWITCH and self._half == 'south' else NORTH
++        distance = _bfs(GOAL, half)
++        if pos not in distance:
++            distance = _bfs(GOAL, OUTSIDE)
++        nexts = _downhill(distance, pos)
++        return bool(nexts) and all(not self._monster_at(*p) and not self._boulder_at(*p) for p in nexts)
++
+     def _wield_weapon(self):
+         """The failed dig leaves the pick-axe in hand (jf27 seed 0 bashed a shark with it): the crossing's
+         fights want the real weapon. Once per castle visit."""
+@@ -1455,7 +1477,7 @@ class CastlePassage:
+             self._door_step(pos)
+             return
+         if self._floating():
+-            if self._wield_weapon():
++            if not self._float_before_wield(pos) and self._wield_weapon():
+                 return
+             bl = agent.blstats
+             if jf_config.BREACH_PROBE and pos in WEST_COURTYARD and not self._timed_levitation() and \
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..a4f1490 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "Orc Wizard timed moat crossing before a weapon swap",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
