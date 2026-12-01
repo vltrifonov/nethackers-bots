@@ -1,0 +1,999 @@
+[s25 t1 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(7), np.int64(64)) acts=[SPACE:7 ESC:4 AUTOPICKUP:2 ATTRIBUTES:1 ENHANCE:1] gotos=[]
+[s25 t1 d1 0:1 xl1 hp14/14] DIVE level (np.int64(0), np.int64(1)) depth 1
+[s164 t71 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (7, 45), got (6, 45)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (7, 45), got (6, 45)
+
+[s484 t261 d1 0:1 xl1 hp14/14] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s751 t437 d1 0:1 xl1 hp14/14] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s794 t472 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (11, 57), got (12, 57)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 296, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (11, 57), got (12, 57)
+
+[s827 t500 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(7), np.int64(55)) acts=[SEARCH:208 W:58 E:56 SPACE:50 SW:46] gotos=[open_visit_search(14, 57):12 check_items(11, 43):10 open_visit_search(11, 40):6]
+[s980 t682 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (10, 51), got (10, 50)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (10, 51), got (10, 50)
+
+[s1014 t706 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (11, 53), got (10, 54)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (11, 53), got (10, 54)
+
+[s1297 t1000 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(17), np.int64(31)) acts=[SEARCH:144 NUM_5:103 W:38 SW:23 E:23] gotos=[open_visit_search(9, 29):4 open_visit_search(10, 51):3 open_visit_search(20, 31):3]
+[s1340 t1031 d1 0:1 xl1 hp14/14] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s1507 t1198 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (2, 64), got (2, 63)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (2, 64), got (2, 63)
+
+[s1526 t1202 d1 0:1 xl1 hp14/14] PRAY hp=14/14 hunger=3 gap=None reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14 p_answered=1.00]
+[s1531 t1205 d1 0:1 xl1 hp14/14] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14] prayers=1 failures=0
+[s1629 t1330 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (10, 70), got (9, 69)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (10, 70), got (9, 69)
+
+[s1826 t1500 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(76)) acts=[SEARCH:106 NUM_5:96 E:48 SPACE:29 NE:24] gotos=[open_visit_search(9, 42):2 open_visit_search(2, 64):2 open_visit_search(2, 65):2]
+[s2130 t1824 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (9, 42), got (10, 41)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (9, 42), got (10, 41)
+
+[s2315 t2001 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(43)) acts=[SEARCH:113 NUM_5:95 W:41 SW:31 N:28] gotos=[open_visit_search(4, 42):4 open_visit_search(5, 41):4 open_visit_search(5, 35):4]
+[s2392 t2090 d1 0:1 xl2 hp20/21] RANGED hit: holds and Elbereth waits off for 8 turns
+[s2444 t2106 d1 0:1 xl2 hp21/21] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s2720 t2352 d1 0:1 xl2 hp20/21] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s2870 t2500 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(72)) acts=[SEARCH:89 NUM_5:88 E:46 SPACE:36 SW:33] gotos=[eat_corpses_from_ground(12, 51):2 open_visit_search(14, 63):2 open_visit_search(5, 40):1]
+[s3068 t2688 d1 0:1 xl3 hp25/25] PANIC AgentPanic: agent position do not match after "move": expected (15, 74), got (16, 75)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (15, 74), got (16, 75)
+
+[s3368 t2929 d1 0:1 xl3 hp25/25] PRAY hp=25/25 hunger=3 gap=1724 reason=None model[ok200=0.99 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=24 p_answered=0.99]
+[s3373 t2932 d1 0:1 xl3 hp25/25] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=24] prayers=2 failures=0
+[s3383 t2936 d1 0:1 xl3 hp25/25] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s3466 t3002 d1 0:1 xl3 hp25/25] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=0 pos=(np.int64(15), np.int64(30)) acts=[SEARCH:98 NUM_5:93 SPACE:50 W:47 SW:36] gotos=[eat_corpses_from_ground(4, 62):12 open_visit_search(3, 62):12 open_visit_search(9, 70):3]
+[s3538 t3072 d1 0:1 xl3 hp25/25] PANIC AgentPanic: agent position do not match after "move": expected (17, 34), got (16, 33)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3075, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (17, 34), got (16, 33)
+
+[s3622 t3119 d1 0:1 xl3 hp25/25] PANIC AgentPanic: Monster on a next tile when moving: (3,50)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 1990, in move
+    raise AgentPanic(f'Monster on a next tile when moving: ({expected_y},{expected_x})')
+nhbot_v2.exceptions.AgentPanic: Monster on a next tile when moving: (3,50)
+
+[s3651 t3123 d1 0:1 xl3 hp25/25] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s4066 t3500 d1 0:1 xl4 hp31/31] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(55)) acts=[SEARCH:86 NUM_5:76 E:49 SW:38 SPACE:38] gotos=[eat_corpses_from_ground(17, 34):2 check_items(3, 52):2 open_visit_search(14, 65):2]
+[s4422 t3794 d1 0:1 xl4 hp31/31] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s4641 t3979 d1 0:1 xl4 hp31/31] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s4674 t4000 d1 0:1 xl4 hp31/31] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(7), np.int64(65)) acts=[SEARCH:97 NUM_5:92 SPACE:50 E:35 SW:33] gotos=[check_items(2, 68):2 open_visit_search(5, 76):2 open_visit_search(5, 67):2]
+[s5126 t4461 d1 0:1 xl4 hp31/31] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s5161 t4464 d1 0:1 xl4 hp31/31] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s5261 t4500 d1 0:1 xl4 hp31/31] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(51)) acts=[SEARCH:109 NUM_5:94 SPACE:43 W:34 E:34] gotos=[check_items(3, 53):2 check_items(3, 52):2 open_visit_search(9, 62):1]
+[s5623 t4710 d1 0:1 xl4 hp30/31] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s5726 t4732 d1 0:1 xl4 hp31/31] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s5912 t4816 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (8, 2), got (7, 3)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 296, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (8, 2), got (7, 3)
+
+[s6148 t4947 d1 0:1 xl5 hp39/40] PANIC AgentPanic: agent position do not match after "move": expected (14, 28), got (15, 29)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3075, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (14, 28), got (15, 29)
+
+[s6244 t5000 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(12), np.int64(38)) acts=[SEARCH:118 SPACE:117 N:74 E:68 S:65] gotos=[open_visit_search(5, 30):9 open_visit_search(14, 59):7 open_visit_search(8, 2):5]
+[s6258 t5010 d1 0:1 xl5 hp40/40] PANIC AgentPanic: end point is no longer accessible
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 296, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 246, in go_to_strategy
+    return self.agent.go_to(y, x, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2325, in go_to
+    raise AgentPanic('end point is no longer accessible')
+nhbot_v2.exceptions.AgentPanic: end point is no longer accessible
+
+[s6317 t5036 d2 0:2 xl5 hp40/40] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s6947 t5399 d2 0:2 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (2, 49), got (3, 50)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (2, 49), got (3, 50)
+
+[s7009 t5418 d2 0:2 xl5 hp40/40] PRAY hp=40/40 hunger=3 gap=2486 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=37 p_answered=1.00]
+[s7014 t5421 d2 0:2 xl5 hp40/40] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=37] prayers=3 failures=0
+[s7040 t5440 d3 0:3 xl5 hp40/40] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s7115 t5458 d3 0:3 xl5 hp38/40] DIGGER dwarf in rock/tunnel at (16, 21)
+[s7134 t5462 d3 0:3 xl5 hp39/40] ALIGN estimate 25 (cap 37) after -12
+[s7134 t5462 d3 0:3 xl5 hp39/40] DWARF died near [(16, 17), (16, 18)]: piles to check
+[s7150 t5476 d3 0:3 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s7178 t5476 d3 0:3 xl5 hp40/40] DIVE checked the pile at (16, 17): tool a pick-axe
+[s7202 t5484 d3 0:3 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s7285 t5500 d3 0:3 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=0 pos=(np.int64(18), np.int64(15)) acts=[SEARCH:205 SPACE:118 E:94 W:64 S:52] gotos=[open_visit_search(2, 47):8 check_items(4, 60):7 check_items(17, 11):6]
+[s7769 t5792 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (10, 57)
+[s7778 t5795 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (9, 57)
+[s7909 t5879 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (10, 66)
+[s8109 t6000 d3 0:3 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(9), np.int64(62)) acts=[SEARCH:245 E:77 SPACE:60 N:49 W:45] gotos=[check_items(4, 54):6 check_items(17, 29):5 open_visit_search(17, 31):5]
+[s8245 t6063 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (4, 49)
+[s8291 t6085 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (2, 47)
+[s8294 t6089 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (3, 46)
+[s8314 t6098 d3 0:3 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (4, 43), got (4, 44)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (4, 43), got (4, 44)
+
+[s8466 t6167 d3 0:3 xl5 hp40/40] PANIC AgentPanic: end point is no longer accessible
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2325, in go_to
+    raise AgentPanic('end point is no longer accessible')
+nhbot_v2.exceptions.AgentPanic: end point is no longer accessible
+
+[s8790 t6387 d3 0:3 xl5 hp40/40] DIGGER dwarf in rock/tunnel at (3, 54)
+[s8904 t6500 d3 0:3 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(8), np.int64(53)) acts=[SEARCH:138 SPACE:85 NUM_5:61 W:49 NW:48] gotos=[check_items(2, 67):8 open_visit_search(1, 63):4 open_visit_search(1, 48):4]
+[s9289 t6815 d3 0:3 xl6 hp45/45] DIGGER dwarf in rock/tunnel at (9, 69)
+[s9318 t6839 d3 0:3 xl6 hp45/45] DIGGER dwarf in rock/tunnel at (12, 66)
+[s9480 t7003 d3 0:3 xl6 hp45/45] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(13), np.int64(68)) acts=[SEARCH:124 NUM_5:80 SE:34 E:32 NE:30] gotos=[open_visit_search(10, 77):6 open_visit_search(1, 43):4 open_visit_search(3, 43):4]
+[s9616 t7139 d3 0:3 xl6 hp45/45] PANIC AgentPanic: agent position do not match after "move": expected (2, 73), got (3, 73)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (2, 73), got (3, 73)
+
+[s9692 t7211 d3 0:3 xl6 hp45/45] PANIC AgentPanic: agent position do not match after "move": expected (10, 75), got (9, 76)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 298, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (10, 75), got (9, 76)
+
+[s9863 t7334 d3 0:3 xl6 hp45/45] PRAY hp=45/45 hunger=3 gap=1913 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=46 p_answered=1.00]
+[s9868 t7337 d3 0:3 xl6 hp45/45] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=46] prayers=4 failures=0
+[s9942 t7389 d3 0:3 xl6 hp42/45] RANGED hit: holds and Elbereth waits off for 8 turns
+[s9965 t7402 d3 0:3 xl6 hp44/45] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s10137 t7500 d3 0:3 xl6 hp45/45] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=0 pos=(np.int64(2), np.int64(56)) acts=[SEARCH:97 NUM_5:83 SPACE:79 NW:39 SW:35] gotos=[open_visit_search(3, 73):4 open_visit_search(6, 77):2 open_visit_search(5, 76):2]
+[s10172 t7524 d3 0:3 xl6 hp45/45] DIGGER dwarf in rock/tunnel at (10, 76)
+[s10337 t7644 d3 0:3 xl6 hp40/45] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s10481 t7733 d3 0:3 xl6 hp45/45] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3091, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+nhbot_v2.exceptions.AgentPanic: no such food is lying here
+
+[s10782 t8001 d3 0:3 xl6 hp40/45] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(10), np.int64(38)) acts=[SEARCH:95 NUM_5:81 SPACE:59 SW:48 W:40] gotos=[open_visit_search(13, 55):4 open_visit_search(12, 54):4 open_visit_search(2, 77):3]
+[s10921 t8142 d3 0:3 xl6 hp45/45] PANIC AgentPanic: agent position do not match after "move": expected (4, 32), got (3, 31)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 309, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 3075, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (4, 32), got (3, 31)
+
+[s10953 t8156 d3 0:3 xl6 hp45/45] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s11062 t8240 d3 0:3 xl6 hp45/45] PANIC AgentPanic: agent position do not match after "move": expected (14, 39), got (13, 38)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 296, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/exploration_logic.py", line 523, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (14, 39), got (13, 38)
+
+[s11347 t8455 d3 0:3 xl6 hp45/45] PANIC AgentPanic: end point is no longer accessible
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 190, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2325, in go_to
+    raise AgentPanic('end point is no longer accessible')
+nhbot_v2.exceptions.AgentPanic: end point is no longer accessible
+
+[s11410 t8500 d3 0:3 xl6 hp45/45] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(17), np.int64(77)) acts=[SEARCH:115 NUM_5:92 SPACE:57 E:37 N:33] gotos=[open_visit_search(16, 70):4 open_visit_search(8, 31):2 open_visit_search(5, 29):2]
+[s11517 t8559 d3 0:3 xl6 hp45/45] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s11691 t8673 d3 0:3 xl6 hp45/45] PANIC AgentPanic: agent position do not match after "move": expected (14, 57), got (13, 56)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2353, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2022, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+nhbot_v2.exceptions.AgentPanic: agent position do not match after "move": expected (14, 57), got (13, 56)
+
+[s11805 t8748 d3 0:3 xl6 hp45/45] DIGGER dwarf in rock/tunnel at (16, 63)
+[s11831 t8764 d3 0:3 xl6 hp45/45] DIGGER dwarf in rock/tunnel at (18, 63)
+[s12240 t9003 d3 0:3 xl6 hp45/45] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(6), np.int64(59)) acts=[SPACE:102 SEARCH:97 NUM_5:80 W:52 WHATIS:51] gotos=[open_visit_search(18, 64):4 open_visit_search(19, 62):4 open_visit_search(19, 58):4]
+[s12359 t9058 d3 0:3 xl6 hp45/45] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s12857 t9221 d3 0:3 xl6 hp41/45] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 188, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 696, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 707, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+nhbot_v2.exceptions.AgentPanic: items below me changed
+
+[s13114 t9355 d3 0:3 xl6 hp45/45] PANIC AgentPanic: end point is no longer accessible
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 190, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/nhbot_v2/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/nhbot_v2/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/nhbot_v2/item/inventory.py", line 1688, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/nhbot_v2/agent.py", line 2325, in go_to
+    raise AgentPanic('end point is no longer accessible')
+nhbot_v2.exceptions.AgentPanic: end point is no longer accessible
+
+[s13189 t9371 d3 0:3 xl7 hp49/49] DIVE phase starts (milestone BE_ON_FIRST_LEVEL)
+[s13189 t9371 d3 0:3 xl7 hp49/49] DIVE task descend
+[s13189 t9371 d3 0:3 xl7 hp49/49] DIVE stuck in task 'descend' on level (np.int64(0), np.int64(3)) for 3931 turns; up stairs (y,x,dist)=[(15, 13, 9)]
+
+
+       -------...                          ##  *#*## ####  #**##*######
+       |.........           -----         #  #`##################**##*###$   *
+       |..)......           |...|          # ##*#-.-.-....###*####*###`#*#  ##
+       |...)..... ###       |...-##        $**# #.........##########**##*-...-
+       |....$....*###*      |...| #             #.........#*#############-...|
+       ----..@...*#*#*      |.>.| ##            #|...*....** ###`########.....
+             *##*`#####     |...|  #            #|......*.##  **###`####*.*...
+               #####**`##   |...|  #            #|...[....#####`#########-....
+               ##**######   --.--  ## ####%######.........####*###`##`##*.....
+               #  *#####    ###     # #----- ####*`#*######**#####*#*##`#..|..
+               # # #####    #       # #|...|##  ###################`####*#*#**
+               ##*##  #     #       # #|...|##### *#* #*###`#***##*###*#**#`#*
+          .........-..     ##       ###|....#      # *###--.....*`#####*#``***
+          1..*.......| ###-|----    ###-...|#           #-......# `  ###**####
+          |1.<.......|#   ......#####  -----             |......##**##*##***##
+          |...........%###.....|                         |......#####*#**`#*##
+          |..........|    |.....                         ---....*#####*####**#
+          |.*........|    --|---                           ### **######***`#*#
+          -----....---      #                             #*  #**#`*##***# ##*
+
+Agent the Initiate             St:17 Dx:14 Co:15 In:10 Wi:10 Ch:12 Lawful S:274
+Dlvl:3 $:40 HP:49(49) Pw:34(34) AC:1 Xp:7/651 T:9371
+[s13190 t9372 d3 0:3 xl7 hp49/49] DIVE digging down with 'a pick-axe' (try 1)
+[s13199 t9377 d3 0:3 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13207 t9394 d4 0:4 xl7 hp49/49] DIVE fell through a trap door at (np.int64(5), np.int64(12)) on (np.int64(0), np.int64(3)); remembered
+[s13207 t9394 d4 0:4 xl7 hp49/49] DIVE level (np.int64(0), np.int64(4)) depth 4
+[s13207 t9394 d4 0:4 xl7 hp49/49] DIVE digging out, hostiles at [('elf zombie', 1)]
+[s13207 t9394 d4 0:4 xl7 hp49/49] DIVE Elbereth before digging: ['elf zombie']
+[s13223 t9395 d4 0:4 xl7 hp49/49] DIVE digging out, hostiles at [('elf zombie', 1)]
+[s13223 t9395 d4 0:4 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13231 t9399 d4 0:4 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13245 t9400 d4 0:4 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13263 t9400 d4 0:4 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13278 t9414 d5 0:5 xl7 hp49/49] DIVE fell through a trap door at (np.int64(18), np.int64(22)) on (np.int64(0), np.int64(4)); remembered
+[s13278 t9414 d5 0:5 xl7 hp49/49] DIVE level (np.int64(0), np.int64(5)) depth 5
+[s13278 t9414 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('giant ant', 2), ('giant ant', 2), ('giant ant', 3)]
+[s13278 t9414 d5 0:5 xl7 hp49/49] DIVE Elbereth before digging: ['giant ant', 'giant ant', 'giant ant', 'giant ant']
+[s13297 t9415 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('giant ant', 2), ('giant ant', 2), ('giant ant', 2)]
+[s13297 t9415 d5 0:5 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13303 t9419 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('giant ant', 1)]
+[s13303 t9419 d5 0:5 xl7 hp49/49] DIVE Elbereth before digging in the pit: ['giant ant']
+[s13322 t9419 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('garter snake', 1)]
+[s13322 t9419 d5 0:5 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13332 t9431 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('garter snake', 1)]
+[s13332 t9431 d5 0:5 xl7 hp49/49] DIVE Elbereth before digging in the pit: ['garter snake']
+[s13348 t9432 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('garter snake', 1), ('garter snake', 1), ('garter snake', 1)]
+[s13348 t9432 d5 0:5 xl7 hp49/49] DIVE Elbereth before digging in the pit: ['garter snake', 'garter snake', 'garter snake']
+[s13366 t9432 d5 0:5 xl7 hp49/49] DIVE digging out, hostiles at [('garter snake', 1), ('garter snake', 1)]
+[s13366 t9432 d5 0:5 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13378 t9439 d6 0:6 xl7 hp49/49] DIVE fell through a trap door at (np.int64(10), np.int64(9)) on (np.int64(0), np.int64(5)); remembered
+[s13378 t9439 d6 0:6 xl7 hp49/49] DIVE level (np.int64(0), np.int64(6)) depth 6
+[s13380 t9439 d6 0:6 xl7 hp49/49] DIVE digging out, hostiles at [('shrieker', 2)]
+[s13380 t9439 d6 0:6 xl7 hp49/49] DIVE Elbereth before digging: ['shrieker']
+[s13396 t9440 d6 0:6 xl7 hp49/49] DIVE digging out, hostiles at [('shrieker', 1)]
+[s13396 t9440 d6 0:6 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13400 t9444 d6 0:6 xl7 hp49/49] DIVE digging out, hostiles at [('shrieker', 1)]
+[s13400 t9444 d6 0:6 xl7 hp49/49] DIVE Elbereth before digging in the pit: ['shrieker']
+[s13416 t9444 d6 0:6 xl7 hp49/49] DIVE digging out, hostiles at [('shrieker', 1)]
+[s13416 t9444 d6 0:6 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13425 t9446 d6 0:6 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13431 t9462 d7 0:7 xl7 hp49/49] DIVE fell through a trap door at (np.int64(7), np.int64(11)) on (np.int64(0), np.int64(6)); remembered
+[s13431 t9462 d7 0:7 xl7 hp49/49] DIVE level (np.int64(0), np.int64(7)) depth 7
+[s13431 t9462 d7 0:7 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13440 t9466 d7 0:7 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13445 t9482 d8 0:8 xl7 hp49/49] DIVE fell through a trap door at (np.int64(4), np.int64(4)) on (np.int64(0), np.int64(7)); remembered
+[s13445 t9482 d8 0:8 xl7 hp49/49] DIVE level (np.int64(0), np.int64(8)) depth 8
+[s13445 t9482 d8 0:8 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13448 t9486 d8 0:8 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13455 t9498 d8 0:8 xl7 hp49/49] DIVE digging out, hostiles at [('jaguar', 1)]
+[s13455 t9498 d8 0:8 xl7 hp49/49] DIVE Elbereth before digging in the pit: ['jaguar']
+[s13474 t9499 d8 0:8 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s13483 t9505 d9 0:9 xl7 hp49/49] STATUS milestone=BE_ON_FIRST_LEVEL diving=True hunger=1 pos=(np.int64(17), np.int64(43)) acts=[SPACE:252 W:98 SW:77 LOOK:71 WHATIS:62] gotos=[check_items(18, 12):7 open_visit_search(19, 28):4 open_visit_search(13, 21):4]
+[s13483 t9505 d9 0:9 xl7 hp49/49] DIVE fell through a trap door at (np.int64(2), np.int64(41)) on (np.int64(0), np.int64(8)); remembered
+[s13483 t9505 d9 0:9 xl7 hp49/49] DIVE level (np.int64(0), np.int64(9)) depth 9
+[s13483 t9505 d9 0:9 xl7 hp49/49] DIVE digging out, hostiles at [('large cat', 5)]
+[s13483 t9505 d9 0:9 xl7 hp49/49] DIVE Elbereth before digging: ['large cat']
+[s13497 t9506 d9 0:9 xl7 hp49/49] DIVE digging out, hostiles at [('large cat', 3)]
+[s13497 t9506 d9 0:9 xl7 hp49/49] DIVE Elbereth before digging: ['large cat']
+[s13515 t9507 d9 0:9 xl7 hp49/49] DIVE digging out, hostiles at [('large cat', 2)]
+[s13515 t9507 d9 0:9 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13523 t9512 d9 0:9 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13542 t9513 d9 0:9 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13555 t9528 d10 0:10 xl7 hp49/49] DIVE fell through a trap door at (np.int64(17), np.int64(43)) on (np.int64(0), np.int64(9)); remembered
+[s13555 t9528 d10 0:10 xl7 hp49/49] DIVE level (np.int64(0), np.int64(10)) depth 10
+[s13555 t9528 d10 0:10 xl7 hp49/49] POWER kit at depth 10 XL 7 AC 1: P(passage)=0.10 certain=0 steps=3 scare_known=0 P(scare among candidates)=0.18 door_tools=0
+[s13555 t9528 d10 0:10 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13558 t9531 d10 0:10 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13569 t9547 d11 0:11 xl7 hp49/49] DIVE fell through a trap door at (np.int64(8), np.int64(72)) on (np.int64(0), np.int64(10)); remembered
+[s13569 t9547 d11 0:11 xl7 hp49/49] DIVE level (np.int64(0), np.int64(11)) depth 11
+[s13569 t9547 d11 0:11 xl7 hp49/49] DIVE quest portal level detected: (np.int64(0), np.int64(11))
+[s13569 t9547 d11 0:11 xl7 hp49/49] DIVE digging out, hostiles at [('warhorse', 4)]
+[s13569 t9547 d11 0:11 xl7 hp49/49] DIVE Elbereth before digging: ['warhorse']
+[s13585 t9548 d11 0:11 xl7 hp49/49] DIVE digging out, hostiles at [('warhorse', 2)]
+[s13585 t9548 d11 0:11 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13593 t9552 d11 0:11 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13609 t9552 d11 0:11 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13617 t9567 d12 0:12 xl7 hp49/49] DIVE fell through a trap door at (np.int64(15), np.int64(12)) on (np.int64(0), np.int64(11)); remembered
+[s13617 t9567 d12 0:12 xl7 hp49/49] DIVE level (np.int64(0), np.int64(12)) depth 12
+[s13617 t9567 d12 0:12 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13620 t9571 d12 0:12 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13634 t9587 d13 0:13 xl7 hp49/49] DIVE fell through a trap door at (np.int64(6), np.int64(61)) on (np.int64(0), np.int64(12)); remembered
+[s13634 t9587 d13 0:13 xl7 hp49/49] DIVE level (np.int64(0), np.int64(13)) depth 13
+[s13634 t9587 d13 0:13 xl7 hp49/49] DIVE digging out, hostiles at [('werejackal', 4)]
+[s13634 t9587 d13 0:13 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13646 t9591 d13 0:13 xl7 hp42/49] PIT fight: in a pit beside an attacker, no stepping out
+[s13652 t9591 d13 0:13 xl7 hp38/49] DIVE digging out, hostiles at [('werejackal', 1)]
+[s13652 t9591 d13 0:13 xl7 hp38/49] DIVE Elbereth before digging in the pit: ['werejackal']
+[s13668 t9592 d13 0:13 xl7 hp38/49] DIVE digging out, hostiles at [('werejackal', 1)]
+[s13668 t9592 d13 0:13 xl7 hp38/49] DIVE digging down with 'a pick-axe' (try 2)
+[s13681 t9609 d14 0:14 xl7 hp41/49] DIVE fell through a trap door at (np.int64(4), np.int64(36)) on (np.int64(0), np.int64(13)); remembered
+[s13681 t9609 d14 0:14 xl7 hp41/49] DIVE level (np.int64(0), np.int64(14)) depth 14
+[s13681 t9609 d14 0:14 xl7 hp41/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13684 t9614 d14 0:14 xl7 hp42/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13692 t9631 d15 0:15 xl7 hp46/49] DIVE fell through a trap door at (np.int64(6), np.int64(24)) on (np.int64(0), np.int64(14)); remembered
+[s13692 t9631 d15 0:15 xl7 hp46/49] DIVE level (np.int64(0), np.int64(15)) depth 15
+[s13692 t9631 d15 0:15 xl7 hp46/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13698 t9634 d15 0:15 xl7 hp46/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13710 t9640 d15 0:15 xl7 hp48/49] DIVE digging out, hostiles at [('fire giant', 1)]
+[s13710 t9640 d15 0:15 xl7 hp48/49] DIVE Elbereth before digging in the pit: ['fire giant']
+[s13724 t9641 d15 0:15 xl7 hp48/49] DIVE digging out, hostiles at [('fire giant', 1)]
+[s13724 t9641 d15 0:15 xl7 hp48/49] DIVE Elbereth before digging in the pit: ['fire giant']
+[s13745 t9642 d15 0:15 xl7 hp48/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 3)
+[s13757 t9653 d16 0:16 xl7 hp49/49] DIVE fell through a trap door at (np.int64(3), np.int64(34)) on (np.int64(0), np.int64(15)); remembered
+[s13757 t9653 d16 0:16 xl7 hp49/49] DIVE level (np.int64(0), np.int64(16)) depth 16
+[s13757 t9653 d16 0:16 xl7 hp49/49] DIVE digging out, hostiles at [('quantum mechanic', 4)]
+[s13757 t9653 d16 0:16 xl7 hp49/49] DIVE Elbereth before digging: ['quantum mechanic']
+[s13773 t9653 d16 0:16 xl7 hp49/49] DIVE digging out, hostiles at [('quantum mechanic', 3)]
+[s13773 t9653 d16 0:16 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13781 t9659 d16 0:16 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13795 t9659 d16 0:16 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s13813 t9660 d16 0:16 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13824 t9679 d17 0:17 xl7 hp49/49] DIVE fell through a trap door at (np.int64(12), np.int64(28)) on (np.int64(0), np.int64(16)); remembered
+[s13824 t9679 d17 0:17 xl7 hp49/49] DIVE level (np.int64(0), np.int64(17)) depth 17
+[s13824 t9679 d17 0:17 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13827 t9685 d17 0:17 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13841 t9700 d18 0:18 xl7 hp49/49] DIVE fell through a trap door at (np.int64(5), np.int64(32)) on (np.int64(0), np.int64(17)); remembered
+[s13841 t9700 d18 0:18 xl7 hp49/49] DIVE level (np.int64(0), np.int64(18)) depth 18
+[s13841 t9700 d18 0:18 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13980 t9797 d18 0:18 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s13992 t9810 d19 0:19 xl7 hp49/49] DIVE fell through a trap door at (np.int64(16), np.int64(49)) on (np.int64(0), np.int64(18)); remembered
+[s13992 t9810 d19 0:19 xl7 hp49/49] DIVE level (np.int64(0), np.int64(19)) depth 19
+[s13992 t9810 d19 0:19 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s13995 t9816 d19 0:19 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14004 t9835 d20 0:20 xl7 hp49/49] DIVE fell through a trap door at (np.int64(7), np.int64(61)) on (np.int64(0), np.int64(19)); remembered
+[s14004 t9835 d20 0:20 xl7 hp49/49] DIVE level (np.int64(0), np.int64(20)) depth 20
+[s14004 t9835 d20 0:20 xl7 hp49/49] POWER kit at depth 20 XL 7 AC 1: P(passage)=0.10 certain=0 steps=3 scare_known=0 P(scare among candidates)=0.18 door_tools=0
+[s14004 t9835 d20 0:20 xl7 hp49/49] MINO kit d20 last_prayer=7337: $ - 40 gold pieces; A - a scroll labeled PRATYAVAYAH; B - a tin opener; C - 2 food rations; D - a steel ring; F - 3 darts; I - a potion of full healing; J - an empty bag named #0; K - a corroded crude dagger; L - a copper ring; a - an uncursed +2 pair of leather gloves (being worn); b - an uncursed +1 robe (being worn); d - an uncursed scroll of confuse monster; e - 2 uncursed potions of healing; f - a blessed potion of healing; g - 2 uncursed food rations; h - 5 uncursed apples; i - 6 uncursed oranges; j - 4 uncursed fortune cookies; k - a wooden ring; l - 2 tins; m - a +0 orcish helm (being worn); n - a scroll labeled READ ME; p - 4 crude daggers (at the ready); q - 2 cream pies; s - a tripe ration; t - a scroll labeled GARVEN DEH; u - a carrot; v - a scroll labeled TEMOV; w - a scroll labeled READ ME; x - 2 food rations; y - a +0 pair of iron shoes (being worn); z - a pick-axe (weapon in hand)
+[s14004 t9835 d20 0:20 xl7 hp49/49] DIVE digging out, hostiles at [('shocking sphere', 1)]
+[s14004 t9835 d20 0:20 xl7 hp49/49] DIVE Elbereth before digging: ['shocking sphere']
+[s14023 t9836 d20 0:20 xl7 hp49/49] DIVE digging out, hostiles at [('shocking sphere', 2)]
+[s14023 t9836 d20 0:20 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14030 t9838 d20 0:20 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s14044 t9839 d20 0:20 xl7 hp49/49] DIVE Elbereth before digging in the pit: []
+[s14062 t9840 d20 0:20 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14068 t9842 d20 0:20 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14075 t9853 d21 0:21 xl7 hp49/49] DIVE fell through a trap door at (np.int64(12), np.int64(6)) on (np.int64(0), np.int64(20)); remembered
+[s14075 t9853 d21 0:21 xl7 hp49/49] DIVE level (np.int64(0), np.int64(21)) depth 21
+[s14075 t9853 d21 0:21 xl7 hp49/49] MINO kit d21 last_prayer=7337: $ - 40 gold pieces; A - a scroll labeled PRATYAVAYAH; B - a tin opener; C - 2 food rations; D - a steel ring; F - 3 darts; I - a potion of full healing; J - an empty bag named #0; K - a corroded crude dagger; L - a copper ring; a - an uncursed +2 pair of leather gloves (being worn); b - an uncursed +1 robe (being worn); d - an uncursed scroll of confuse monster; e - 2 uncursed potions of healing; f - a blessed potion of healing; g - 2 uncursed food rations; h - 5 uncursed apples; i - 6 uncursed oranges; j - 4 uncursed fortune cookies; k - a wooden ring; l - 2 tins; m - a +0 orcish helm (being worn); n - a scroll labeled READ ME; p - 4 crude daggers (at the ready); q - 2 cream pies; s - a tripe ration; t - a scroll labeled GARVEN DEH; u - a carrot; v - a scroll labeled TEMOV; w - a scroll labeled READ ME; x - 2 food rations; y - a +0 pair of iron shoes (being worn); z - a pick-axe (weapon in hand)
+[s14075 t9853 d21 0:21 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14094 t9861 d21 0:21 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14099 t9875 d22 0:22 xl7 hp49/49] DIVE fell through a trap door at (np.int64(16), np.int64(10)) on (np.int64(0), np.int64(21)); remembered
+[s14099 t9875 d22 0:22 xl7 hp49/49] DIVE level (np.int64(0), np.int64(22)) depth 22
+[s14099 t9875 d22 0:22 xl7 hp49/49] MINO kit d22 last_prayer=7337: $ - 40 gold pieces; A - a scroll labeled PRATYAVAYAH; B - a tin opener; C - a food ration; D - a steel ring; F - 3 darts; I - a potion of full healing; J - an empty bag named #0; K - a corroded crude dagger; L - a copper ring; a - an uncursed +2 pair of leather gloves (being worn); b - an uncursed +1 robe (being worn); d - an uncursed scroll of confuse monster; e - 2 uncursed potions of healing; f - a blessed potion of healing; g - 2 uncursed food rations; h - 5 uncursed apples; i - 6 uncursed oranges; j - 4 uncursed fortune cookies; k - a wooden ring; l - 2 tins; m - a +0 orcish helm (being worn); n - a scroll labeled READ ME; p - 4 crude daggers (at the ready); q - 2 cream pies; s - a tripe ration; t - a scroll labeled GARVEN DEH; u - a carrot; v - a scroll labeled TEMOV; w - a scroll labeled READ ME; x - 2 food rations; y - a +0 pair of iron shoes (being worn); z - a pick-axe (weapon in hand)
+[s14099 t9875 d22 0:22 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14102 t9877 d22 0:22 xl7 hp49/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 2)
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE Medusa level detected: (np.int64(0), np.int64(23)) depth 23
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE Medusa-3 (ravens)
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE MEDUSA_MAP: this is medusa-3 (0 of 680 seen squares disagree)
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE fell through a trap door at (np.int64(14), np.int64(27)) on (np.int64(0), np.int64(22)); remembered
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE level (np.int64(0), np.int64(23)) depth 23
+[s14110 t9893 d23 0:23 xl7 hp49/49] MINO kit d23 last_prayer=7337: $ - 40 gold pieces; A - a scroll labeled PRATYAVAYAH; B - a tin opener; C - a food ration; D - a steel ring; F - 3 darts; I - a potion of full healing; J - an empty bag named #0; K - a corroded crude dagger; L - a copper ring; a - an uncursed +2 pair of leather gloves (being worn); b - an uncursed +1 robe (being worn); d - an uncursed scroll of confuse monster; e - 2 uncursed potions of healing; f - a blessed potion of healing; g - 2 uncursed food rations; h - 5 uncursed apples; i - 6 uncursed oranges; j - 4 uncursed fortune cookies; k - a wooden ring; l - 2 tins; m - a +0 orcish helm (being worn); n - a scroll labeled READ ME; p - 4 crude daggers (at the ready); q - 2 cream pies; s - a tripe ration; t - a scroll labeled GARVEN DEH; u - a carrot; v - a scroll labeled TEMOV; w - a scroll labeled READ ME; x - 2 food rations; y - a +0 pair of iron shoes (being worn); z - a pick-axe (weapon in hand)
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE digging out, hostiles at [('raven', -1)]
+[s14110 t9893 d23 0:23 xl7 hp49/49] DIVE Elbereth before digging: ['raven']
+[s14125 t9893 d23 0:23 xl7 hp45/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1)]
+[s14125 t9893 d23 0:23 xl7 hp45/49] DIVE Elbereth before digging (blind): ['unknown', 'unknown']
+[s14137 t9894 d23 0:23 xl7 hp45/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1)]
+[s14137 t9894 d23 0:23 xl7 hp45/49] DIVE Elbereth before digging (blind): ['unknown', 'unknown']
+[s14152 t9894 d23 0:23 xl7 hp39/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1)]
+[s14152 t9894 d23 0:23 xl7 hp39/49] DIVE Elbereth before digging (blind): ['unknown', 'unknown']
+[s14167 t9895 d23 0:23 xl7 hp34/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1)]
+[s14167 t9895 d23 0:23 xl7 hp34/49] DIVE Elbereth before digging (blind): ['unknown', 'unknown']
+[s14183 t9896 d23 0:23 xl7 hp25/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1), ('unknown', 1)]
+[s14183 t9896 d23 0:23 xl7 hp25/49] DIVE Elbereth before digging (blind): ['unknown', 'unknown', 'unknown']
+[s14198 t9897 d23 0:23 xl7 hp12/49] KNOWN_ITEMS quaff (known healing potion): burst, hp 12/49, lost 22 in 2 turns, next to us ['unknown', 'unknown', 'unknown'], depth 23 (use 1)
+[s14202 t9898 d23 0:23 xl7 hp40/49] KNOWN_ITEMS quaff -> 'You feel completely healed.  You can see again.  The raven bites! The raven blinds you!  It misses!  It misses!  It misses!  It bites! It bites!'
+[s14202 t9898 d23 0:23 xl7 hp40/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1), ('unknown', 1)]
+[s14202 t9898 d23 0:23 xl7 hp40/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
+[s14206 t9899 d23 0:23 xl7 hp28/49] DIVE digging out, hostiles at [('unknown', -1), ('unknown', 1), ('unknown', 1)]
+[s14206 t9899 d23 0:23 xl7 hp28/49] DIVE digging down with 'a pick-axe (weapon in hand)' (try 1)
