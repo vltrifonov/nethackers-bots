@@ -1,0 +1,51 @@
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..6e22cfc 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -4111,7 +4111,11 @@ class DiveLogic:
+                 return None
+             ring = None if m3 else self._lift_ring()
+             if ring is None:
+-                return self._potion_lift_plan(max_wet) if MEDUSA_POTION_LIFT else None
++                if MEDUSA_POTION_LIFT:
++                    return self._potion_lift_plan(max_wet)
++                if agent.character.role == Character.CAVEMAN and self._medusa_variant_name() == 'medusa-4':
++                    return self._potion_lift_plan(max_wet, known_only=True)
++                return None
+             target = self._lift_target()
+             if target is None:
+                 return None
+@@ -4219,7 +4223,7 @@ class DiveLogic:
+         out.sort(key=lambda t: t[0])
+         return out
+ 
+-    def _potion_lift_plan(self, max_wet):
++    def _potion_lift_plan(self, max_wet, *, known_only=False):
+         """MEDUSA_POTION_LIFT (see there), stranded with no ring: ('potion_elbereth', spot) / ('potion_wait', spot) /
+         ('potion_lift', potion), or None: nothing to quaff, not now, or a flood reducer is still in hand. No agent step
+         here (also a condition check)."""
+@@ -4233,6 +4237,9 @@ class DiveLogic:
+         if self._medusa_reroll_stairs(max_wet) is not None:
+             return None   # the '<' reroll first, also free (pl1-m4-on jf14 s42 quaffed sleeping instead of climbing)
+         cands = self._potion_lift_candidates()
++        if known_only:
++            cands = [(rank, item) for rank, item in cands if rank == 0 and item.is_unambiguous()
++                     and item.status in (Item.UNCURSED, Item.BLESSED) and item.shop_status == Item.NOT_SHOP]
+         if not cands:
+             return None
+         bl = agent.blstats
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 7a8cff6..26b39e1 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9115838",
++  "name": "Caveman uses known levitation to cross to verified dry floor on Medusa",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@265500166ee5f1e6c44bb65ef416aaceecdfbfdf",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
