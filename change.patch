@@ -1,0 +1,30 @@
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -1072,6 +1072,27 @@
+         level = agent.current_level()
+         key = level.key()
+         turn = agent.blstats.time
++        gas_events = ('poison gas hits you', 'Something is burning your lungs',
++                      'cough and spit blood', 'gas cloud enveloping you dissipates')
++        if self.diving and agent.blstats.depth >= 20 and any(m in agent.message for m in gas_events):
++            py, px = int(agent.blstats.y), int(agent.blstats.x)
++            h, w = level.objects.shape
++            dis = agent.bfs(open_mask=np.zeros_like(level.walkable))
++            tiles, hostiles = [], []
++            for yy in range(max(0, py - 2), min(h, py + 3)):
++                for xx in range(max(0, px - 2), min(w, px + 3)):
++                    pos = (yy, xx)
++                    live = int(agent.glyphs[pos])
++                    known = int(level.objects[pos])
++                    if agent.monster_tracker.monster_mask[pos]:
++                        name = MON.permonst(live).mname if MON.is_monster(live) else 'unknown'
++                        hostiles.append((pos, name, live, bool(agent.monster_tracker.peaceful_monster_mask[pos])))
++                    if abs(yy - py) <= 1 and abs(xx - px) <= 1:
++                        tiles.append((pos, live, known, int(dis[pos]),
++                                      pos in level.stair_destination, live == SS.S_cloud or known == SS.S_cloud))
++            agent.log(f'PRIEST GAS TRACE xy={(py, px)} tiles={tiles!r} hostiles={hostiles!r}'
++                      f' blind={agent.character.prop.blind} in_pit={agent.in_pit()} own_pit={self._in_own_pit()}'
++                      f' prayer={agent.last_prayer_turn} prayer_failed={agent.prayer_failed} message={agent.message!r}')
+         if not self._hp_history or self._hp_history[-1][0] != turn:
+             if self._hp_history and agent.blstats.hitpoints < self._hp_history[-1][1] and \
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
