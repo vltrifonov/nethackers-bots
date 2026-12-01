@@ -1,0 +1,28 @@
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..32dace3 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -6229,6 +6229,23 @@ class DiveLogic:
+         return True
+ 
+     def _elbereth_before_digging_escape(self):
++        agent = self.agent
++        bl = agent.blstats
++        if bl.depth >= 20 and getattr(self, '_dig_danger_diag_turn', None) != bl.time:
++            self._dig_danger_diag_turn = bl.time
++            level = agent.current_level()
++            here = (int(bl.y), int(bl.x))
++            dis = agent.bfs()
++            nearby = [(int(y), int(x), int(dis[y, x]), int(agent.glyphs[y, x]), int(level.objects[y, x]),
++                       bool(agent.monster_tracker.monster_mask[y, x])) for y, x in agent.neighbors(*here, shuffle=False)]
++            boulders = [(int(y), int(x)) for y, x in zip(*utils.isin(agent.glyphs, G.BOULDER).nonzero())
++                        if max(abs(y - bl.y), abs(x - bl.x)) <= 6]
++            traps = [(int(y), int(x)) for y, x in zip(*(level.objects == SS.S_rolling_boulder_trap).nonzero())
++                     if max(abs(y - bl.y), abs(x - bl.x)) <= 6]
++            monsters = [(m[3].mname, int(m[1]), int(m[2]), self._melee_ignores_elbereth(m[3]))
++                        for m in self._near_hostiles()]
++            agent.log(f'DIG Danger pos={here}, pit={self._in_own_pit()}, ward={agent.inventory.engraving_below_me!r}, '
++                      f'nearby={nearby}, boulders={boulders}, known rolling traps={traps}, hostiles={monsters}')
+         """DIG_ESCAPE's engraving before a dig step: against every monster whose melee Elbereth stops (breathers
+         and casters included), always on Medusa's level, capped per square and dig phase (the pit erases it).
+         Blind (a raven's claw), the engraving can't be read back: engrave once per phase (a blind dust
