@@ -1,0 +1,40 @@
+diff --git a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+index b391b1c..8dc7434 100644
+--- a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
++++ b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+@@ -2524,8 +2524,35 @@ class DiveLogic:
+                     self._dig_walk_blocked_until = agent.blstats.time + 5
+             return
+         agent.log(f'DIVE digging out, hostiles at {[(m[3].mname, int(m[0])) for m in monsters[:3]]}')
++        if jf_log.enabled():
++            self._trace_wet_dig_alternatives()
+         self.dig_with_tool(arg)
+ 
++    def _trace_wet_dig_alternatives(self):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        here = (int(bl.y), int(bl.x))
++        if not self.on_medusa_level() or not self._wet_neighbours(*here):
++            return
++        marker = (level.key(), bl.time)
++        if getattr(self, '_trace_wet_dig_marker', None) == marker:
++            return
++        self._trace_wet_dig_marker = marker
++        distance = agent.bfs()
++        alternatives = []
++        for pos in zip(*((distance > 0) & (distance <= MEDUSA_WALK_RADIUS)).nonzero()):
++            if agent.monster_tracker.monster_mask[pos] or not self._diggable_spot(*pos, max_wet=8):
++                continue
++            alternatives.append((int(distance[pos]), tuple(map(int, pos)), int(self._wet_neighbours(*pos)),
++                                 self._crawl_exits(*pos)))
++        adj = [(int(y), int(x), bool(level.walkable[y, x]), int(level.objects[y, x]),
++                int(agent.glyphs[y, x]), bool(agent.monster_tracker.monster_mask[y, x]))
++               for y, x in agent.neighbors(*here, shuffle=False)]
++        agent.log(f'HEALER_WET_DIG_DIAG at={here} wet={self._wet_neighbours(*here)} '
++                  f'exits={self._crawl_exits(*here)} terrain_exits={self._crawl_exits(*here, count_monsters=False)} '
++                  f'alternatives={sorted(alternatives)[:12]} adj={adj}')
++
+     def _dig_escape_action(self):
+         """DIG_ESCAPE: what digging out would do right now -- ('dig', tool), ('step', (y, x)) onto a diggable
+         neighbour -- or None (no tool, level not diggable, or an adjacent monster that melees through
