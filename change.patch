@@ -1,0 +1,64 @@
+diff --git a/base/nhbot_v2/agent.py b/base/nhbot_v2/agent.py
+index b3c20a3..59fcfd6 100644
+--- a/base/nhbot_v2/agent.py
++++ b/base/nhbot_v2/agent.py
+@@ -2768,6 +2768,31 @@ class Agent:
+             return self.inventory.items.boots is None
+         return self.inventory.items.gloves is None and self.inventory.items.main_hand is None
+ 
++    def _mumak_retreat_square(self, dy, dx):
++        bl = self.blstats
++        prop = self.character.prop
++        dive = self.global_logic.dive
++        ward = self.inventory.engraving_below_me or ''
++        if (self.character.role != Character.CAVEMAN or not dive.diving or bl.hitpoints >= bl.max_hitpoints / 2
++                or prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph
++                or self.in_pit() or dive.levitating() or ward.lower() == 'elbereth'
++                or bl.time - getattr(self, '_mumak_retreat_turn', -1000) < 3):
++            return None
++        pos = (int(bl.y), int(bl.x))
++        target = (pos[0] + dy, pos[1] + dx)
++        monsters = [(m[3].mname, int(m[1]), int(m[2])) for m in self.get_visible_monsters()]
++        if ('mumak', *target) not in monsters:
++            return None
++        level = self.current_level()
++        distance = self.bfs()
++        floor = {SS.S_room, SS.S_darkroom, SS.S_corr, SS.S_litcorr}
++        for step in self.neighbors(*pos, shuffle=False):
++            if distance[step] != 1 or level.objects[step] not in floor or self.monster_tracker.monster_mask[step]:
++                continue
++            if all(max(abs(y - step[0]), abs(x - step[1])) > 1 for _, y, x in monsters):
++                return step
++        return None
++
+     def _fight2_perform_action(self, best_action, wait_counter):
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+@@ -2779,6 +2804,12 @@ class Agent:
+                 return wait_counter
+         elif best_action[0] == 'melee':
+             _, dy, dx = best_action
++            escape = self._mumak_retreat_square(dy, dx)
++            if escape is not None:
++                self._mumak_retreat_turn = self.blstats.time
++                self.log(f'MUMAK RETREAT moving to mapped floor {escape}')
++                self.move(*escape)
++                return 5
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index f2ab6c3..2a6b8ac 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zLeadersSeed357139",
++  "name": "Caveman steps out of a mumak melee when wounded and unsheltered",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7c48d836376ea0e73049257167040cfa6958453e",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
