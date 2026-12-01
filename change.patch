@@ -1,0 +1,128 @@
+diff --git a/e0_base_dee75b/pf_v36/dive_logic.py b/e0_base_dee75b/pf_v36/dive_logic.py
+index 792c5c4..6ffd54e 100644
+--- a/e0_base_dee75b/pf_v36/dive_logic.py
++++ b/e0_base_dee75b/pf_v36/dive_logic.py
+@@ -616,6 +616,8 @@ class DiveLogic:
+         self._fetch_given_up = set()       # (level key, (y, x)) of pick-axes not worth another trip
+         self._fetch_scan_turn = -10 ** 9   # last turn the levels were scanned for pick-axes
+         self._bad_dig_spots = set()        # (level key, (y, x)) where a boulder etc. blocks digging
++        self._boulder_blocked_pits = set()
++        self._boulder_climb_tries = {}
+         self._dead_traps = set()           # (level key, (y, x)) trap doors '>' didn't take us through
+         self.tool_spots = set()            # (level key, (y, x)) where a pick-axe was dropped or seen
+         self._dwarves_killed = 0
+@@ -1403,6 +1405,49 @@ class DiveLogic:
+         agent = self.agent
+         return self._pit_at == (agent.current_level().key(), (agent.blstats.y, agent.blstats.x))
+ 
++    def _blocked_own_boulder_pit(self):
++        if not self._in_own_pit():
++            return False
++        agent = self.agent
++        bl = agent.blstats
++        spot = (agent.current_level().key(), (bl.y, bl.x))
++        if spot in self._boulder_blocked_pits:
++            return True
++        if any(item.category == nh.ROCK_CLASS and item.is_unambiguous() and item.object.name == 'boulder'
++               for item in (agent.inventory.items_below_me or ())):
++            self._boulder_blocked_pits.add(spot)
++            self._bad_dig_spots.add(spot)
++            return True
++        return False
++
++    def _boulder_pit_exit(self):
++        """One visible, unoccupied dry step to try climbing toward from the blocked pit."""
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        level = agent.current_level()
++        spot = (level.key(), (bl.y, bl.x))
++        if self._boulder_climb_tries.get(spot, 0) >= 8 or prop.blind or prop.hallu or prop.stun or \
++                prop.confusion or prop.polymorph:
++            return None
++        dis = agent.bfs()
++        for y, x in ((bl.y - 1, bl.x), (bl.y + 1, bl.x), (bl.y, bl.x - 1), (bl.y, bl.x + 1)):
++            if 0 <= y < dis.shape[0] and 0 <= x < dis.shape[1] and dis[y, x] == 1 and \
++                    level.objects[y, x] in PLAIN_FLOOR and agent.glyphs[y, x] in PLAIN_FLOOR and \
++                    not level.shop[y, x] and not level.shop_interior[y, x] and \
++                    not agent.monster_tracker.monster_mask[y, x]:
++                return y, x
++        return None
++
++    def _climb_blocked_boulder_pit(self, target):
++        agent = self.agent
++        bl = agent.blstats
++        spot = (agent.current_level().key(), (bl.y, bl.x))
++        self._boulder_climb_tries[spot] = self._boulder_climb_tries.get(spot, 0) + 1
++        agent.log(f'BOULDER PIT: climbing toward {target}')
++        # A legal movement attempt can leave us in the pit for several turns. Keep the trap observation.
++        agent.direction(agent.calc_direction(bl.y, bl.x, *target))
++
+     def _dig_max_wet(self):
+         """Wet neighbours accepted for a dig square on this level: 0 if any reachable dry floor exists, else
+         the fewest any reachable floor square has (Medusa's islands: a hole floods with probability n/(n+1)
+@@ -2473,6 +2518,9 @@ class DiveLogic:
+                     if 'fills with' in agent.message and key == self.medusa_level:
+                         self._medusa_floods += 1
+             return
++        if what == 'boulder_climb':
++            self._climb_blocked_boulder_pit(arg)
++            return
+         if what == 'step':
+             agent.log(f'DIVE walking to dig at {arg}, hostiles at {[(m[3].mname, int(m[0])) for m in monsters[:3]]}')
+             start = (agent.blstats.y, agent.blstats.x)
+@@ -2536,6 +2584,9 @@ class DiveLogic:
+         tool = self.digging_tool()
+         if tool is None:
+             return None
++        if self._blocked_own_boulder_pit():
++            target = self._boulder_pit_exit()
++            return ('boulder_climb', target) if target is not None else None
+         max_wet = self._dig_max_wet()
+         up = self._medusa_reroll_stairs(max_wet)
+         if up is not None:
+@@ -3764,6 +3815,12 @@ class DiveLogic:
+             self._task('wait for levitation to end')
+             agent.search(5)
+             return True
++        if self._blocked_own_boulder_pit():
++            target = self._boulder_pit_exit()
++            if target is None:
++                return False
++            self._climb_blocked_boulder_pit(target)
++            return True
+         tool = self.digging_tool() if agent.blstats.time >= self._dig_blocked_until else None
+         wand = self.digging_wand() if tool is None else None
+         if WAND_WAITS and wand is not None and self.use_mines() and \
+@@ -3911,6 +3968,8 @@ class DiveLogic:
+         agent = self.agent
+         key = agent.current_level().key()
+         spot = (agent.blstats.y, agent.blstats.x)
++        if self._blocked_own_boulder_pit():
++            return
+         if self._elbereth_before_digging():
+             return
+         shield = agent.inventory.items.off_hand
+@@ -3969,6 +4028,8 @@ class DiveLogic:
+                 ('too hard to' in msg and 'here is too hard to dig' not in msg):
+             # a flooded hole (we crawled out elsewhere), a boulder, or stairs/altar/throne under objects
+             self._bad_dig_spots.add((key, spot))
++            if "isn't enough room to dig" in msg and self._pit_at == (key, spot):
++                self._boulder_blocked_pits.add((key, spot))
+             self._dig_tries[key] = tries - 1
+         elif 'here is too hard to dig' in msg or tries >= DIG_MAX_TRIES:
+             agent.log(f'DIVE floor here cannot be dug through ({msg!r})')
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 688066b..bafcfd5 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -42,7 +42,8 @@
+     "github.com/daglar-dragomirov/nethacker@a4c2c2f5d4a2ca3da7091ba0e439959c23ee4e47",
+     "github.com/DT6A/nethacker@cd7b27193f40efba24f74cc9125240a5c41ae50a",
+     "github.com/daglar-dragomirov/nethacker@96597c11db0a602f3e12b2ee6d03275d9c4bcddd",
+-    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
++    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0",
++    "github.com/daglar-dragomirov/nethacker@87e19f4e10b5274179cec3003afcefd39beb8a51"
+   ],
+   "influences": [
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
