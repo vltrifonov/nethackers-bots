@@ -1,0 +1,31 @@
+diff --git a/e0_base_dee75b/pf_v36/dive_logic.py b/e0_base_dee75b/pf_v36/dive_logic.py
+index 792c5c4..7ccaba5 100644
+--- a/e0_base_dee75b/pf_v36/dive_logic.py
++++ b/e0_base_dee75b/pf_v36/dive_logic.py
+@@ -696,6 +696,26 @@ class DiveLogic:
+         level = agent.current_level()
+         key = level.key()
+         turn = agent.blstats.time
++        if self.castle.castle_key == key:
++            try:
++                pos = (int(agent.blstats.y), int(agent.blstats.x))
++                if 'eel swings itself around you' in agent.message or 'eel loosens its grip' in agent.message:
++                    self._trace_castle_eel_at = (key, pos, turn)
++                anchor = getattr(self, '_trace_castle_eel_at', None)
++                if anchor is not None and anchor[:2] == (key, pos) and turn - anchor[2] <= 2:
++                    stamp = (turn, int(agent.blstats.hitpoints), agent.message)
++                    if stamp != getattr(self, '_trace_castle_eel_stamp', None):
++                        self._trace_castle_eel_stamp = stamp
++                        threats = [(int(m[1]), int(m[2]), m[3].mname) for m in self._near_hostiles(radius=2)]
++                        terrain = level.objects[pos]
++                        agent.log(f'CASTLE EEL TRACE pos={pos} terrain={terrain} dry={terrain in PLAIN_FLOOR} '
++                                  f'pit={agent.in_pit()} own_pit={self._in_own_pit()} levitating={self.levitating()} '
++                                  f'can_engrave={not agent.character.prop.hallu and agent.can_engrave()} '
++                                  f'known_ward={agent.inventory.engraving_below_me!r} '
++                                  f'dig_blocked={key in self.undiggable} existing_hold={self._eel_hold_turn} '
++                                  f'threats={threats} message={agent.message!r}')
++            except Exception as error:
++                agent.log(f'CASTLE EEL TRACE unavailable: {error}')
+         if not self._hp_history or self._hp_history[-1][0] != turn:
+             if self._hp_history and agent.blstats.hitpoints < self._hp_history[-1][1] and \
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
