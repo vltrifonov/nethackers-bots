@@ -1,0 +1,55 @@
+diff --git a/e0_base_dee75b/nhbot/combat/fight_heur.py b/e0_base_dee75b/nhbot/combat/fight_heur.py
+index d5c5beb..74f2d1f 100644
+--- a/e0_base_dee75b/nhbot/combat/fight_heur.py
++++ b/e0_base_dee75b/nhbot/combat/fight_heur.py
+@@ -335,7 +335,50 @@ def simulate_wand_path(agent, wand, monsters, dy, dx):
+ _WAN_COLD = None
+ 
+ 
++def _trace_kobold_missile_ray(agent, monsters, dy, dx):
++    bl = agent.blstats
++    if bl.hitpoints * 2 >= bl.max_hitpoints:
++        return
++    recent = agent._message_history[-8:] + [agent.message]
++    if not any('kobold' in msg.lower() for msg in recent):
++        return
++    source = next((m for m in monsters if m[3].mname == 'kobold' and
++                   max(abs(m[1] - bl.y), abs(m[2] - bl.x)) <= 7 and
++                   m[1] - bl.y == dy * max(abs(m[1] - bl.y), abs(m[2] - bl.x)) and
++                   m[2] - bl.x == dx * max(abs(m[1] - bl.y), abs(m[2] - bl.x))), None)
++    if source is None:
++        return
++    item = next((i for i in agent.inventory.items if i.is_wand() and i.is_unambiguous() and
++                 i.object.name == 'magic missile' and not agent.inventory.is_known_empty(i)), None)
++    if item is None:
++        return
++    stamp = (bl.time, int(bl.y), int(bl.x), dy, dx)
++    if stamp == getattr(agent, '_kobold_missile_trace', None):
++        return
++    agent._kobold_missile_trace = stamp
++    level = agent.current_level()
++    tiles = []
++    for step in range(1, 14):
++        pos = (int(bl.y) + step * dy, int(bl.x) + step * dx)
++        if not inside(agent, *pos):
++            break
++        glyph = agent.glyphs[pos]
++        tiles.append((*pos, int(glyph), int(level.objects[pos]), bool(level.walkable[pos]),
++                      bool(agent.monster_tracker.peaceful_monster_mask[pos]), glyph in G.PETS))
++    contacts = [(int(y), int(x), m if isinstance(m, str) else m[3].mname, float(p)) for y, x, m, p in
++                simulate_wand_path(agent, item, monsters, dy, dx) if m is not None]
++    agent.log(f'KOBOLD MISSILE TRACE pos={(int(bl.y), int(bl.x))} direction={(dy, dx)} '
++              f'shooter={(int(source[1]), int(source[2]))} item={item.text!r} '
++              f'watch={missiles_risk_the_watch(agent)} worn_cloak='
++              f'{[i.text for i in agent.inventory.items if i.equipped and "magic resistance" in i.text]} '
++              f'contacts={contacts} tiles[y,x,glyph,terrain,walkable,peaceful,pet]={tiles}')
++
++
+ def get_potential_wand_usages(agent, monsters, dy, dx):
++    try:
++        _trace_kobold_missile_ray(agent, monsters, dy, dx)
++    except Exception as error:
++        agent.log(f'KOBOLD MISSILE TRACE unavailable: {error}')
+     global _WAN_COLD
+     if _WAN_COLD is None:
+         from .. import objects as O
