@@ -1,0 +1,89 @@
+diff --git a/e0_base_dee75b/nhbot_orc_800e/dive_logic.py b/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
+index d2062d0..d9f1d7d 100644
+--- a/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
++++ b/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
+@@ -2773,7 +2773,7 @@ class DiveLogic:
+         race_ok = self.agent.character.race in (Character.DWARF, Character.GNOME) or \
+             (MINES_TOOL_TRIP and self.diving and not self.rescue)
+         return MINES_ROUTE and not self.mines_done and race_ok and \
+-            (not self.diving or self.digging_tool() is None)
++            (not self.diving or self.digging_tool() is None) and not self._rogue_digging_tool_welded()
+ 
+     def _stairs_down(self, level):
+         return list(zip(*utils.isin(level.objects, G.STAIR_DOWN).nonzero()))
+@@ -5046,6 +5046,12 @@ class DiveLogic:
+             return None
+         return tool
+ 
++    def _rogue_digging_tool_welded(self):
++        """An Orc Rogue with a pick in the pack needs to free the weapon hand before it can dig."""
++        char = self.agent.character
++        return self.diving and char.role == Character.ROGUE and char.race == Character.ORC and \
++            not char.prop.polymorph and self._tool_blocked() and self.digging_tool() is None
++
+     def _known_digging_tools(self):
+         """Pick-axes lying where we have seen them (the tour picks them up and drops them again)."""
+         found = []
+@@ -5070,7 +5076,7 @@ class DiveLogic:
+         # Gehennom has no way back up to the Dungeons of Doom except the Valley's '<' to the castle's east edge
+         if self.in_gehennom():
+             return False
+-        if self.digging_tool() is not None:
++        if self.digging_tool() is not None or self._rogue_digging_tool_welded():
+             self._fetch = None
+             return False
+         if self._fetch is not None:
+@@ -5674,7 +5680,7 @@ class DiveLogic:
+         agent = self.agent
+         if not DWARF_HUNT or not self._may_kill_dwarf():
+             return False
+-        if (DWARF_PILES or ALIGN_BUDGET) and self._tool_blocked():
++        if ((DWARF_PILES or ALIGN_BUDGET) and self._tool_blocked()) or self._rogue_digging_tool_welded():
+             return False
+         grind = self._grind_hunting()
+         if not self.diving and not self.pick_trip and not grind and \
+@@ -5722,7 +5728,7 @@ class DiveLogic:
+ 
+     def should_search_dwarves(self):
+         agent = self.agent
+-        if not DWARF_HUNT or not self.diving or not self._may_kill_dwarf():
++        if not DWARF_HUNT or not self.diving or not self._may_kill_dwarf() or self._rogue_digging_tool_welded():
+             return False
+         if self.digging_tool() is not None or self._fetch is not None:
+             return False
+@@ -5788,7 +5794,8 @@ class DiveLogic:
+ 
+     def should_search_home_digger(self):
+         agent = self.agent
+-        if not HOME_DIGGER_TURNS or not self.diving or self.rescue or self.digging_tool() is not None:
++        if not HOME_DIGGER_TURNS or not self.diving or self.rescue or self.digging_tool() is not None or \
++                self._rogue_digging_tool_welded():
+             return False
+         level = agent.current_level()
+         if level.dungeon_number != Level.DUNGEONS_OF_DOOM or not self._may_kill_dwarf():
+@@ -5987,6 +5994,10 @@ class DiveLogic:
+         agent = self.agent
+         if not DWARF_HUNT or self._quest_over or not self.diving:
+             return False
++        if self._rogue_digging_tool_welded():
++            self._quest_started = None
++            self._quest_early = False
++            return False
+         if self.digging_tool() is not None:
+             if self._quest_started is not None:
+                 agent.log('DIVE tool quest done: got a digging tool')
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..d18bf6b 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "orc-rogue-welded-pick-route",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
