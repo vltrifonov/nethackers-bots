@@ -1,0 +1,92 @@
+diff --git a/e0_base_dee75b/nhbot_v2/castle_cross.py b/e0_base_dee75b/nhbot_v2/castle_cross.py
+index 0e77295..66b2e0a 100644
+--- a/e0_base_dee75b/nhbot_v2/castle_cross.py
++++ b/e0_base_dee75b/nhbot_v2/castle_cross.py
+@@ -1311,7 +1311,7 @@ def _cl_note_sea(castle):
+                 seen[p] = agent.blstats.time
+ 
+ 
+-def cl_route_step(castle, on_foot=False, goals=None):
++def cl_route_step(castle, on_foot=False, goals=None, planned=None):
+     """CL_ROUTE: one step, dig or zap along cl_route. True: acted; None: no plan (the caller's old way); 'launch' (on
+     foot): the next step would be the water -- we stand on the launch square."""
+     agent = castle.agent
+@@ -1339,7 +1339,7 @@ def cl_route_step(castle, on_foot=False, goals=None):
+         _log(castle, f'cl route: no progress at {key}: off for 20 turns')
+         return None
+     _cl_note_sea(castle)
+-    plan = cl_route(castle, goals=goals)
++    plan = planned if planned is not None else cl_route(castle, goals=goals)
+     if plan is None and goals is not None:
+         plan = cl_route(castle)
+     if plan is None:
+@@ -1495,6 +1495,46 @@ def _adjacent_land_hostiles(castle):
+     return _land_hostiles_within(castle, 1)
+ 
+ 
++def _frozen_mino_route_step(castle, near):
++    """Use a short, observed sleep window to clear the next dry Castle route segment."""
++    from .character import Character
++
++    agent = castle.agent
++    bl = agent.blstats
++    prop = agent.character.prop
++    tries = castle._tries
++    if not jf_config.CL_ROUTE or agent.character.role != Character.MONK or castle._pos()[0] >= 0 or \
++            len(near) != 1 or near[0][3].mname != 'minotaur' or tries.get('sleep_passage_actions', 0) >= 3 or \
++            bl.hitpoints < bl.max_hitpoints or agent._hurt_recently(2) or \
++            prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph:
++        return False
++    guard = agent.global_logic.mino
++    level = agent.current_level()
++    sleeper = near[0]
++    asleep_since = guard._asleep.get((level.key(), (sleeper[1], sleeper[2])))
++    if not guard._frozen(sleeper) or asleep_since is None or not 0 <= bl.time - asleep_since <= 8 or \
++            len(_land_hostiles_within(castle, 2)) != 1:
++        return False
++    plan = cl_route(castle)
++    if plan is None:
++        return False
++    target = to_bot(*plan[0][0])
++    glyph = agent.glyphs[target]
++    if not level.seen[target] or level.objects[target] not in G.FLOOR or \
++            agent.monster_tracker.monster_mask[target] or glyph in G.PETS or glyph in G.INVISIBLE_MON:
++        return False
++    if glyph in G.BOULDER:
++        tool = castle.dive.digging_tool()
++        if tool is None or tool is not agent.inventory.items.main_hand or not _cl_can_dig(castle) or \
++                abs(target[0] - bl.y) + abs(target[1] - bl.x) != 1:
++            return False
++    elif glyph not in G.FLOOR or agent.bfs()[target] != 1:
++        return False
++    tries['sleep_passage_actions'] = tries.get('sleep_passage_actions', 0) + 1
++    _log(castle, f'SLEEP PASSAGE: native route toward {target} while minotaur is asleep')
++    return cl_route_step(castle, planned=plan) is True
++
++
+ def _melee_adjacent(castle):
+     """A hostile next to us on dry land (not the moat's eels and sharks): wield the real weapon (once after each dig)
+     and hit it. True: acted. (Only while floating: on foot the usual layers fight.)"""
+@@ -1505,6 +1545,8 @@ def _melee_adjacent(castle):
+     near = _adjacent_land_hostiles(castle)
+     if not near:
+         return False
++    if _frozen_mino_route_step(castle, near):
++        return True
+     if not castle._tries.get('wielded'):
+         castle._tries['wielded'] = 1
+         if agent.wield_best_melee_weapon():
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 4d36a31..6b26b7a 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -42,7 +42,8 @@
+     "github.com/daglar-dragomirov/nethacker@a4c2c2f5d4a2ca3da7091ba0e439959c23ee4e47",
+     "github.com/DT6A/nethacker@cd7b27193f40efba24f74cc9125240a5c41ae50a",
+     "github.com/daglar-dragomirov/nethacker@96597c11db0a602f3e12b2ee6d03275d9c4bcddd",
+-    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
++    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0",
++    "github.com/daglar-dragomirov/nethacker@dd6fad80a2881b82ef4f5d450dd9c99027e041a2"
+   ],
+   "influences": [
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
