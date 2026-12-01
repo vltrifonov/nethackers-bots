@@ -1,0 +1,20 @@
+diff --git a/e0_base_dee75b/pf_dtad7a/item/inventory.py b/e0_base_dee75b/pf_dtad7a/item/inventory.py
+index 1537140..377f56c 100644
+--- a/e0_base_dee75b/pf_dtad7a/item/inventory.py
++++ b/e0_base_dee75b/pf_dtad7a/item/inventory.py
+@@ -1433,6 +1433,15 @@ class Inventory:
+         nonzero_y, nonzero_x = (mask & (dis == dis[mask].min())).nonzero()
+         i = self.agent.rng.randint(len(nonzero_y))
+         target_y, target_x = nonzero_y[i], nonzero_x[i]
++        agent = self.agent
++        if (agent.blstats.depth <= 3 and not agent.global_logic.dive.diving
++                and agent.blstats.time - getattr(self, '_box_diag_time', -1000) >= 150):
++            self._box_diag_time = agent.blstats.time
++            level = agent.current_level()
++            t = (int(target_y), int(target_x))
++            known = (*level.key(), *t) in self.multi_container_squares
++            agent.log(f'TOURIST BOX DIAG arriving={t} distance={int(dis[t])} known_skip={known} '
++                      f'items={[(it.text, it.is_possible_container()) for it in level.items[t]]}')
+ 
+         with self.agent.env.debug_tiles(mask, color=(255, 0, 0, 128)):
+             self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
