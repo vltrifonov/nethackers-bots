@@ -1,0 +1,153 @@
+diff --git a/e2_hed_8e23ec/nhbot/dive_logic.py b/e2_hed_8e23ec/nhbot/dive_logic.py
+index 21e0650..54fd2fe 100644
+--- a/e2_hed_8e23ec/nhbot/dive_logic.py
++++ b/e2_hed_8e23ec/nhbot/dive_logic.py
+@@ -1146,7 +1146,10 @@ class DiveLogic:
+             if start > len(hist):
+                 start = 0
+             self._ranged_seen = len(hist)
+-            m = self._RANGED_HIT.search(' '.join(hist[start:] + [agent.message]))
++            messages = ' '.join(hist[start:] + [agent.message])
++            if self._SHORE_BITE.search(messages):
++                self._shore_bite = (key, (agent.blstats.y, agent.blstats.x), turn)
++            m = self._RANGED_HIT.search(messages)
+             if m:
+                 if turn - self._ranged_hit_turn > jf_config.RANGED_BREAK_TURNS:
+                     agent.log(f'RANGED hit: holds and Elbereth waits off for {jf_config.RANGED_BREAK_TURNS} turns')
+@@ -1780,6 +1783,8 @@ class DiveLogic:
+             self._task('rest')
+             if digger and self._rest_elbereth():
+                 return
++            if self._step_inland_to_rest():
++                return
+             agent.search(20)
+             return
+ 
+@@ -2089,6 +2094,7 @@ class DiveLogic:
+     # mthrowu.c thitu: 'You are hit by <missile>'; buzz()/mbhitm: 'The bolt of lightning hits you!', 'The wand
+     # hits you!'. Melee hits read 'The <monster> hits!' (no 'you').
+     _RANGED_HIT = re.compile(r"You are hit by |\bhits you[!.]")
++    _SHORE_BITE = re.compile(r"\bThe (?:shark|giant eel) bites!")
+ 
+     def shot_recently(self):
+         """RANGED_ON_ELB: a missile, wand or ray hit us within RANGED_BREAK_TURNS. Elbereth stops only melee
+@@ -3173,6 +3179,35 @@ class DiveLogic:
+         agent.search(1 if agent.get_visible_monsters() else 20)
+         return True
+ 
++    def _step_inland_to_rest(self):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        char = agent.character
++        prop = char.prop
++        if not self.diving or char.role != Character.BARBARIAN or char.race != Character.HUMAN or \
++                level.dungeon_number != Level.DUNGEONS_OF_DOOM or bl.depth < jf_config.CASTLE_SCARE_DEPTH or \
++                bl.hitpoints * 2 >= bl.max_hitpoints or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph or agent.in_pit() or self._in_own_pit() or self.levitating():
++            return False
++        bite = getattr(self, '_shore_bite', None)
++        here = (bl.y, bl.x)
++        if bite is None or bite[:2] != (level.key(), here) or bl.time - bite[2] > 3 or \
++                not self._wet_neighbours(*here):
++            return False
++
++        # No visible hostile is in range of the rest strategy, but the same shore
++        # can conceal the shark or eel that just struck us.
++        distance = agent.bfs()
++        for pos in agent.neighbors(*here, shuffle=False, diagonal=False):
++            if distance[pos] == 1 and level.objects[pos] in PLAIN_FLOOR and \
++                    not (level.shop[pos] or level.shop_interior[pos] or agent.monster_tracker.monster_mask[pos]) and \
++                    agent.glyphs[pos] not in G.PETS and not self._wet_neighbours(*pos):
++                agent.log(f'DIVE resting inland after an aquatic bite: {here} -> {pos}')
++                agent.move(*pos)
++                return True
++        return False
++
+     def _digger_here(self):
+         """Diving with a usable digging tool on a level we can still dig through."""
+         agent = self.agent
+diff --git a/e3_hed_e3ce2e/nhbot/dive_logic.py b/e3_hed_e3ce2e/nhbot/dive_logic.py
+index 21e0650..54fd2fe 100644
+--- a/e3_hed_e3ce2e/nhbot/dive_logic.py
++++ b/e3_hed_e3ce2e/nhbot/dive_logic.py
+@@ -1146,7 +1146,10 @@ class DiveLogic:
+             if start > len(hist):
+                 start = 0
+             self._ranged_seen = len(hist)
+-            m = self._RANGED_HIT.search(' '.join(hist[start:] + [agent.message]))
++            messages = ' '.join(hist[start:] + [agent.message])
++            if self._SHORE_BITE.search(messages):
++                self._shore_bite = (key, (agent.blstats.y, agent.blstats.x), turn)
++            m = self._RANGED_HIT.search(messages)
+             if m:
+                 if turn - self._ranged_hit_turn > jf_config.RANGED_BREAK_TURNS:
+                     agent.log(f'RANGED hit: holds and Elbereth waits off for {jf_config.RANGED_BREAK_TURNS} turns')
+@@ -1780,6 +1783,8 @@ class DiveLogic:
+             self._task('rest')
+             if digger and self._rest_elbereth():
+                 return
++            if self._step_inland_to_rest():
++                return
+             agent.search(20)
+             return
+ 
+@@ -2089,6 +2094,7 @@ class DiveLogic:
+     # mthrowu.c thitu: 'You are hit by <missile>'; buzz()/mbhitm: 'The bolt of lightning hits you!', 'The wand
+     # hits you!'. Melee hits read 'The <monster> hits!' (no 'you').
+     _RANGED_HIT = re.compile(r"You are hit by |\bhits you[!.]")
++    _SHORE_BITE = re.compile(r"\bThe (?:shark|giant eel) bites!")
+ 
+     def shot_recently(self):
+         """RANGED_ON_ELB: a missile, wand or ray hit us within RANGED_BREAK_TURNS. Elbereth stops only melee
+@@ -3173,6 +3179,35 @@ class DiveLogic:
+         agent.search(1 if agent.get_visible_monsters() else 20)
+         return True
+ 
++    def _step_inland_to_rest(self):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        char = agent.character
++        prop = char.prop
++        if not self.diving or char.role != Character.BARBARIAN or char.race != Character.HUMAN or \
++                level.dungeon_number != Level.DUNGEONS_OF_DOOM or bl.depth < jf_config.CASTLE_SCARE_DEPTH or \
++                bl.hitpoints * 2 >= bl.max_hitpoints or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph or agent.in_pit() or self._in_own_pit() or self.levitating():
++            return False
++        bite = getattr(self, '_shore_bite', None)
++        here = (bl.y, bl.x)
++        if bite is None or bite[:2] != (level.key(), here) or bl.time - bite[2] > 3 or \
++                not self._wet_neighbours(*here):
++            return False
++
++        # No visible hostile is in range of the rest strategy, but the same shore
++        # can conceal the shark or eel that just struck us.
++        distance = agent.bfs()
++        for pos in agent.neighbors(*here, shuffle=False, diagonal=False):
++            if distance[pos] == 1 and level.objects[pos] in PLAIN_FLOOR and \
++                    not (level.shop[pos] or level.shop_interior[pos] or agent.monster_tracker.monster_mask[pos]) and \
++                    agent.glyphs[pos] not in G.PETS and not self._wet_neighbours(*pos):
++                agent.log(f'DIVE resting inland after an aquatic bite: {here} -> {pos}')
++                agent.move(*pos)
++                return True
++        return False
++
+     def _digger_here(self):
+         """Diving with a usable digging tool on a level we can still dig through."""
+         agent = self.agent
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..1fa1334 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Barbarian inland recovery after an aquatic bite",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
