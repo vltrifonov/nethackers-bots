@@ -1,0 +1,42 @@
+diff --git a/e0_base_dee75b/nhbot_orc_800e/agent.py b/e0_base_dee75b/nhbot_orc_800e/agent.py
+index 07019d5..4f33a3d 100644
+--- a/e0_base_dee75b/nhbot_orc_800e/agent.py
++++ b/e0_base_dee75b/nhbot_orc_800e/agent.py
+@@ -1138,9 +1138,19 @@ class Agent:
+     def wield_best_melee_weapon(self):
+         # TODO: move to inventory
+         item = self.inventory.get_best_melee_weapon()
+-        if item != self.inventory.items.main_hand:
+-            return self.inventory.wield(item)
+-        return False
++        held = self.inventory.items.main_hand
++        if item == held:
++            return False
++        char = self.character
++        if char.role == Character.ROGUE and char.race == Character.ORC and item is not None and held is not None and \
++                held.status != Item.CURSED and held.is_weapon() and item.is_weapon() and \
++                held.is_unambiguous() and item.is_unambiguous() and held.object == item.object:
++            held_text = (held.text or '').removesuffix(' (weapon in hand)').removesuffix(' (weapon in hands)')
++            if item.text and item.text == held_text and all(
++                    char.get_melee_bonus(item, large_monster=large) == char.get_melee_bonus(held, large_monster=large)
++                    for large in (False, True)):
++                return False   # re-equipping an indistinguishable weapon spends a turn and can leave it welded
++        return self.inventory.wield(item)
+ 
+     def type_text(self, text):
+         with self.atom_operation():
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..83280c3 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "orc-rogue-keep-equivalent-weapon",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
