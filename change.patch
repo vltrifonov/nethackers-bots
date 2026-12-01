@@ -1,0 +1,19 @@
+diff --git a/e0_base_dee75b/pf_v37/exploration_logic.py b/e0_base_dee75b/pf_v37/exploration_logic.py
+index 91a6663..fa42882 100644
+--- a/e0_base_dee75b/pf_v37/exploration_logic.py
++++ b/e0_base_dee75b/pf_v37/exploration_logic.py
+@@ -570,6 +570,14 @@ class ExplorationLogic:
+ 
+         closest_y, closest_x = trap_mask.nonzero()
+         target_y, target_x = closest_y[0], closest_x[0]
++        turn = self.agent.blstats.time
++        if turn - getattr(self, '_trap_plan_diagnostic_turn', -1000) >= 500:
++            self._trap_plan_diagnostic_turn = turn
++            target = (int(target_y), int(target_x))
++            nearby = [(int(y), int(x), int(level.objects[y, x])) for y, x in trap_locations
++                      if utils.adjacent((y, x), target) and (y, x) != target]
++            self.agent.log(f'TRAP_PLAN_DIAG target={target} reachable={int(bfs[target])} '
++                           f'eligible_neighbors={nearby} eligible_all={trap_locations}')
+         assert target_y != self.agent.blstats.y or target_x != self.agent.blstats.x
+ 
+         self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 120, 0), is_path=True))
