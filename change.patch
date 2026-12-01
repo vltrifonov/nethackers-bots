@@ -1,0 +1,60 @@
+diff --git a/e0_base_dee75b/nhbot/agent.py b/e0_base_dee75b/nhbot/agent.py
+index 55b861b..875c37b 100644
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -1767,6 +1767,32 @@ class Agent:
+                 return False
+         return True
+ 
++    def _early_caveman_hunger_prayer_due(self):
++        bl = self.blstats
++        if self.character.role != Character.CAVEMAN or self.character.race != Character.GNOME or \
++                self.global_logic.dive.diving or bl.depth != 1 or bl.experience_level > 3 or \
++                bl.hunger_state != Hunger.WEAK or self.prayer_failed or not self._prayer_model_active() or \
++                getattr(self, '_used_pre_faint_prayer', False):
++            return False
++        remaining = self.uhunger_weak_estimate()
++        if remaining is None or remaining > 8 or not self.is_safe_to_pray(900) or \
++                self.inventory.carried_nutrition() > 0:
++            return False
++        here = (bl.y, bl.x)
++        if self.current_level().corpses_to_eat.get(here):
++            return False
++        # A prayer can finish while conscious. Once fainting begins, a whole turn of ranged fire can pass unopposed.
++        try:
++            probability = self.prayer_model.p_answered()
++        except Exception:
++            self._prayer_model_error()
++            return False
++        if probability < 0.92:
++            return False
++        self._used_pre_faint_prayer = True
++        self._pray_reason = f'before first hunger faint, estimated food={remaining}, p_ok={probability:.2f}'
++        return True
++
+     def _faint_doom_prayer_due(self):
+         """Fainting beside hostiles (PrayerModel.faint_decision): the fixed Fainting gap (1100) waited through
+         faints next to a goblin at a 979-turn gap and a little dog at 1087 (both died helpless, prayers
+@@ -3477,6 +3503,7 @@ class Agent:
+                 or self.threat_prayer_due()
+                 or (not self.prayer_failed and self.blstats.hunger_state >= Hunger.WEAK and
+                     self.is_safe_to_pray(self._hunger_prayer_gap()) and not self._eat_before_praying())
++                or self._early_caveman_hunger_prayer_due()
+         ):
+             yield True
+             self.pray()
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..84c750f 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "gnome-caveman-prayer-before-faint",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
