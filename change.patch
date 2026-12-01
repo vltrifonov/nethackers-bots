@@ -1,0 +1,65 @@
+diff --git a/e0_base_dee75b/pf_s25p8/dive_logic.py b/e0_base_dee75b/pf_s25p8/dive_logic.py
+index e6934c1..274c4a5 100644
+--- a/e0_base_dee75b/pf_s25p8/dive_logic.py
++++ b/e0_base_dee75b/pf_s25p8/dive_logic.py
+@@ -3497,10 +3497,9 @@ class DiveLogic:
+         radius = jf_config.AT_DIG_RADIUS if jf_config.AT_ELBERETH_FIX else 1
+         close = adjacent + [m for m in monsters if max(abs(m[1] - bl.y), abs(m[2] - bl.x)) == 2 and 0 < m[0] <= 2] \
+             if radius >= 2 else adjacent
+-        if any(self._melee_ignores_elbereth(m[3]) for m in close):
+-            # an @ next to us: fight it. Digging beside it is futile: any attack, hit or miss, stops the dig
+-            # occupation before its next turn (mhitu.c hitmsg/missmu -> stop_occupation; allmain.c runs the
+-            # occupation only after the monsters' move), so a monster attacking every turn blocks all progress.
++        if any(self._melee_ignores_elbereth(m[3]) for m in close) or self._couatl_blocks_dig(adjacent):
++            # A ward-ignoring threat interrupts the occupation even when it misses.
++            # mhitu.c hitmsg/missmu stops digging before allmain.c can resume the occupation.
+             # (dsafe-A jf16 s11 dug on in its pit beside a Grey-elf and a werewolf: 90 -> 12 HP, no hole.)
+             return self._wand_escape(wand)
+         blind_hold = self._blind_holding()
+@@ -4231,6 +4230,17 @@ class DiveLogic:
+         wand = self._dig_wand()
+         return self._wand_escape(wand) if wand is not None else None
+ 
++    def _couatl_blocks_dig(self, adjacent=None):
++        """An identified adjacent couatl is a lawful minion and ignores Elbereth (monmove.c: onscary)."""
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        if char.role != Character.RANGER or char.race != Character.ELF or prop.blind or prop.hallu or prop.polymorph:
++            return False
++        if adjacent is None:
++            adjacent = self._near_hostiles(radius=1)
++        return any(monster.mname == 'couatl' for _, _, _, monster, _ in adjacent)
++
+     def _wand_escape(self, wand):
+         """('zap', wand) when a known wand of digging can hole the floor right here, else None (fight)."""
+         if wand is None:
+@@ -5667,6 +5677,13 @@ class DiveLogic:
+             if not self._rest_elbereth():
+                 agent.search(10)
+             return True
++        if self._couatl_blocks_dig():
++            # The ordinary descent planner must also decline a slow dig while the couatl can interrupt it.
++            escape = self._wand_escape(self._dig_wand() if DIG_WAND_ESCAPE else None)
++            if escape is None:
++                return False
++            self._escape_act(escape)
++            return True
+         tool = self.digging_tool() if agent.blstats.time >= self._dig_blocked_until else None
+         wand = self.digging_wand() if tool is None else None
+         # WAND_RESERVE: on Medusa's level the kept wand holes the floor instead of the pick-axe (one flood roll and
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..c5edba9 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "elf-ranger-couatl-dig-guard",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
