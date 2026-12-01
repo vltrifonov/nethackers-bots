@@ -1,0 +1,32 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..85c3861 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -3519,6 +3519,12 @@ class DiveLogic:
+         if not DIG_FIRST or not self.diving:
+             yield False
+         level = agent.current_level()
++        if level.key() == self.castle.castle_key and self._EEL_GRAB.search(agent.message) and \
++                self._eel_hold_escape_due():
++            # The Castle floor blocks digging, but a ward can still release a fresh eel grip.
++            yield True
++            self._escape_act(('eel', None))
++            return
+         if level.key() in self.undiggable or level.dungeon_number not in MAIN_LINE or \
+                 agent.blstats.time < self._dig_blocked_until:
+             yield False
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..39d877e 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "barbarian-castle-eel-grip",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
