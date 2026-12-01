@@ -1,0 +1,27 @@
+diff --git a/base/nhbot/dive_logic.py b/base/nhbot/dive_logic.py
+index 19e4ceb..0f8977b 100644
+--- a/base/nhbot/dive_logic.py
++++ b/base/nhbot/dive_logic.py
+@@ -6504,6 +6504,22 @@ class DiveLogic:
+         agent = self.agent
+         key = agent.current_level().key()
+         spot = (agent.blstats.y, agent.blstats.x)
++        if self.on_medusa_level() and agent.character.prop.blind and \
++                getattr(self, '_blind_medusa_dry_context_turn', -1) != agent.blstats.time:
++            self._blind_medusa_dry_context_turn = agent.blstats.time
++            level = agent.current_level()
++            y, x = map(int, spot)
++            h, w = level.objects.shape
++            dis = agent.bfs()
++            occupants = agent.monster_tracker.monster_mask
++            local = [(yy - y, xx - x, int(agent.glyphs[yy, xx]), int(level.objects[yy, xx]), int(dis[yy, xx]),
++                      bool(occupants[yy, xx]), self._wet_neighbours(yy, xx))
++                     for yy in range(max(y - 1, 0), min(h, y + 2))
++                     for xx in range(max(x - 1, 0), min(w, x + 2))]
++            choices = [(self._wet_neighbours(yy, xx), int(dis[yy, xx]), int(yy), int(xx), self._crawl_exits(yy, xx))
++                       for yy, xx in zip(*(dis > 0).nonzero()) if self._diggable_spot(yy, xx, 8)]
++            agent.log(f'DWARF_BLIND_MEDUSA_DRY here={(y, x)} ownpit={self._in_own_pit()} wet={self._wet_neighbours(y, x)} '
++                      f'exits={self._crawl_exits(y, x)} local={local} choices={sorted(choices)[:8]}')
+         if DIG_BOULDER_FIX and self._boulder_blocks_dig(key, spot):
+             return
+         if self._elbereth_before_digging():
