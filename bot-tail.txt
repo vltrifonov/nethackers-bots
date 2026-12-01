@@ -1,0 +1,1486 @@
+[s22 t1 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(15), np.int64(60)) acts=[SPACE:6 ESC:3 AUTOPICKUP:2 ATTRIBUTES:1 ENHANCE:1] gotos=[]
+[s22 t1 d1 0:1 xl1 hp14/14] DIVE level (np.int64(0), np.int64(1)) depth 1
+[s339 t254 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (6, 27), got (7, 27)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (6, 27), got (7, 27)
+
+[s456 t319 d1 0:1 xl1 hp14/14] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s633 t449 d1 0:1 xl1 hp14/14] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s670 t468 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (5, 21), got (4, 21)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (5, 21), got (4, 21)
+
+[s716 t500 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(14), np.int64(40)) acts=[SEARCH:174 SPACE:48 W:48 S:45 N:44] gotos=[open_visit_search(8, 51):10 open_visit_search(15, 10):9 open_visit_search(14, 27):6]
+[s1176 t1004 d1 0:1 xl1 hp14/14] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(7), np.int64(54)) acts=[SEARCH:104 NUM_5:53 E:44 W:39 N:30] gotos=[open_visit_search(14, 63):3 check_items(7, 69):3 open_visit_search(11, 63):3]
+[s1177 t1005 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (7, 55), got (7, 54)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (7, 55), got (7, 54)
+
+[s1229 t1061 d1 0:1 xl1 hp14/14] PRAY hp=14/14 hunger=3 gap=None reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=13 p_answered=1.00]
+[s1233 t1064 d1 0:1 xl1 hp14/14] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=13] prayers=1 failures=0
+[s1318 t1206 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (7, 31), got (7, 30)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (7, 31), got (7, 30)
+
+[s1384 t1279 d1 0:1 xl1 hp14/14] PANIC AgentPanic: agent position do not match after "move": expected (11, 46), got (12, 46)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (11, 46), got (12, 46)
+
+[s1559 t1500 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(14), np.int64(34)) acts=[SEARCH:85 NUM_5:74 W:37 E:34 SW:21] gotos=[open_visit_search(7, 55):3 open_visit_search(7, 31):3 open_visit_search(7, 56):2]
+[s1756 t1684 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (14, 26), got (13, 26)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 26), got (13, 26)
+
+[s1895 t1887 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (3, 21), got (2, 21)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (3, 21), got (2, 21)
+
+[s1986 t2001 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(13), np.int64(13)) acts=[SEARCH:87 NUM_5:68 S:30 W:25 SW:24] gotos=[open_visit_search(16, 28):5 open_visit_search(14, 32):3 offer_corpses(14, 18):3]
+[s2140 t2149 d1 0:1 xl2 hp21/21] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s2425 t2468 d1 0:1 xl3 hp28/28] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s2459 t2503 d1 0:1 xl3 hp28/28] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(19)) acts=[SEARCH:93 NUM_5:63 SPACE:38 E:27 N:26] gotos=[open_visit_search(17, 11):3 open_visit_search(13, 12):2 open_visit_search(16, 11):2]
+[s2580 t2623 d1 0:1 xl3 hp24/28] RANGED hit: holds and Elbereth waits off for 8 turns
+[s2850 t2924 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (15, 48), got (15, 47)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (15, 48), got (15, 47)
+
+[s2913 t3000 d1 0:1 xl3 hp28/28] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(12), np.int64(39)) acts=[SEARCH:76 NUM_5:66 E:32 SPACE:31 SE:26] gotos=[open_visit_search(11, 15):2 open_visit_search(11, 14):2 open_visit_search(12, 40):2]
+[s3028 t3181 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (4, 21), got (4, 22)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (4, 21), got (4, 22)
+
+[s3127 t3298 d1 0:1 xl3 hp28/28] PRAY hp=28/28 hunger=3 gap=2234 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=24 p_answered=1.00]
+[s3131 t3301 d1 0:1 xl3 hp28/28] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=24] prayers=2 failures=0
+[s3180 t3367 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (14, 31), got (14, 32)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 31), got (14, 32)
+
+[s3218 t3405 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (10, 35), got (9, 34)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (10, 35), got (9, 34)
+
+[s3270 t3445 d1 0:1 xl3 hp28/28] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s3288 t3448 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (14, 46), got (15, 47)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 46), got (15, 47)
+
+[s3374 t3500 d1 0:1 xl3 hp25/28] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(17), np.int64(43)) acts=[NUM_5:67 SEARCH:67 W:37 SPACE:33 S:24] gotos=[open_visit_search(13, 46):3 open_visit_search(4, 21):2 open_visit_search(13, 28):2]
+[s3582 t3698 d1 0:1 xl3 hp28/28] PANIC AgentPanic: agent position do not match after "move": expected (10, 67), got (11, 66)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (10, 67), got (11, 66)
+
+[s3810 t3892 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s3921 t4000 d1 0:1 xl4 hp35/35] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(59)) acts=[SEARCH:62 N:56 NUM_5:43 SPACE:40 W:37] gotos=[eat_corpses_from_ground(15, 46):3 open_visit_search(7, 43):3 check_items(13, 46):2]
+[s4105 t4246 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (14, 63), got (15, 63)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 63), got (15, 63)
+
+[s4288 t4502 d1 0:1 xl4 hp35/35] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(7), np.int64(50)) acts=[SEARCH:73 NUM_5:72 N:32 S:28 SW:24] gotos=[open_visit_search(9, 68):3 open_visit_search(7, 70):3 open_visit_search(16, 59):2]
+[s4516 t4723 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (1, 53), got (2, 52)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (1, 53), got (2, 52)
+
+[s4705 t4870 d1 0:1 xl4 hp35/35] FIGHT stall of 22 turns ended (kill): ['gecko', 'hobbit']
+[s4795 t4927 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (15, 10), got (16, 11)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (15, 10), got (16, 11)
+
+[s4853 t5001 d1 0:1 xl4 hp35/35] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(8)) acts=[SEARCH:75 W:61 SPACE:49 NUM_5:47 SW:40] gotos=[open_visit_search(0, 53):3 _fight2_perform_action(6, 52):3 open_visit_search(9, 15):3]
+[s4954 t5136 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (3, 7), got (4, 6)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (3, 7), got (4, 6)
+
+[s5024 t5196 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s5132 t5299 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s5377 t5478 d1 0:1 xl4 hp35/35] PRAY hp=35/35 hunger=3 gap=2177 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=37 p_answered=1.00]
+[s5381 t5481 d1 0:1 xl4 hp35/35] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=37] prayers=3 failures=0
+[s5386 t5486 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s5420 t5496 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s5450 t5504 d1 0:1 xl4 hp35/35] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(14), np.int64(29)) acts=[SPACE:71 SEARCH:66 NUM_5:61 E:36 LOOK:36] gotos=[open_visit_search(3, 13):4 open_visit_search(4, 6):3 open_visit_search(14, 11):3]
+[s5489 t5564 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (13, 26), got (14, 27)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (13, 26), got (14, 27)
+
+[s5598 t5690 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (14, 41), got (14, 40)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 41), got (14, 40)
+
+[s5859 t5975 d1 0:1 xl4 hp35/35] PANIC AgentPanic: agent position do not match after "move": expected (7, 59), got (8, 59)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2659, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2804, in _fight2_perform_action
+    self.go_to(target_y, target_x, stop_one_before=True, max_steps=1,
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (7, 59), got (8, 59)
+
+[s5909 t6000 d1 0:1 xl4 hp35/35] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(16), np.int64(57)) acts=[SEARCH:88 NUM_5:68 SPACE:31 E:30 S:24] gotos=[open_visit_search(14, 41):2 _fight2_perform_action(4, 59):2 _fight2_perform_action(5, 59):2]
+[s5915 t6006 d1 0:1 xl4 hp35/35] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s6365 t6500 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(7), np.int64(34)) acts=[SEARCH:79 NUM_5:64 N:34 W:33 S:28] gotos=[open_visit_search(7, 52):2 open_visit_search(7, 50):2 open_visit_search(7, 48):2]
+[s6405 t6533 d1 0:1 xl5 hp40/40] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s6450 t6562 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (17, 45), got (16, 46)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (17, 45), got (16, 46)
+
+[s6713 t6808 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s6917 t7002 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(14), np.int64(9)) acts=[SEARCH:71 NUM_5:55 SPACE:51 E:40 W:39] gotos=[open_visit_search(17, 42):4 open_visit_search(8, 51):2 open_visit_search(9, 33):2]
+[s7022 t7096 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s7122 t7172 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s7248 t7282 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (15, 9), got (15, 10)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2659, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2730, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (15, 9), got (15, 10)
+
+[s7390 t7420 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s7462 t7501 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(13), np.int64(9)) acts=[SEARCH:65 SPACE:59 NUM_5:50 S:38 N:36] gotos=[open_visit_search(16, 11):2 open_visit_search(17, 12):2 open_visit_search(17, 11):2]
+[s7590 t7685 d1 0:1 xl5 hp40/40] PRAY hp=40/40 hunger=3 gap=2204 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=47 p_answered=1.00]
+[s7594 t7688 d1 0:1 xl5 hp40/40] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=47] prayers=4 failures=0
+[s7648 t7737 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (9, 16), got (9, 15)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (9, 16), got (9, 15)
+
+[s7683 t7745 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s7886 t7959 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (5, 17), got (4, 16)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (5, 17), got (4, 16)
+
+[s7937 t8000 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(20)) acts=[SEARCH:76 NUM_5:66 SPACE:43 N:29 E:29] gotos=[open_visit_search(14, 28):4 open_visit_search(13, 12):3 open_visit_search(8, 23):2]
+[s7938 t8000 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s8463 t8500 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(7), np.int64(48)) acts=[SEARCH:65 NUM_5:55 E:46 SPACE:45 W:35] gotos=[open_visit_search(7, 51):3 check_items(10, 28):2 open_visit_search(5, 20):1]
+[s8495 t8524 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (8, 49), got (7, 48)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3022, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (8, 49), got (7, 48)
+
+[s8545 t8544 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s8562 t8550 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (11, 49), got (11, 48)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (11, 49), got (11, 48)
+
+[s8814 t8800 d1 0:1 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (16, 63), got (16, 62)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (16, 63), got (16, 62)
+
+[s8957 t8896 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s9155 t8982 d1 0:1 xl5 hp40/40] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s9193 t9000 d1 0:1 xl5 hp40/40] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=0 pos=(np.int64(6), np.int64(18)) acts=[SPACE:103 SW:58 SEARCH:56 LOOK:44 NUM_5:41] gotos=[offer_corpses(14, 18):6 open_visit_search(11, 49):3 eat_corpses_from_ground(9, 49):2]
+[s9263 t9054 d2 0:2 xl5 hp40/40] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s9270 t9059 d2 0:2 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (13, 54), got (13, 53)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (13, 54), got (13, 53)
+
+[s9367 t9125 d2 0:2 xl5 hp40/40] PANIC AgentPanic: agent position do not match after "move": expected (6, 72), got (7, 73)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (6, 72), got (7, 73)
+
+[s9622 t9289 d2 0:2 xl5 hp40/40] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s9758 t9353 d2 0:2 xl6 hp48/48] INTRINSIC telepathy
+[s9760 t9354 d2 0:2 xl6 hp48/48] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s9922 t9476 d2 0:2 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (6, 21), got (7, 21)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (6, 21), got (7, 21)
+
+[s9951 t9500 d2 0:2 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(4), np.int64(15)) acts=[SEARCH:146 SPACE:72 W:67 E:49 SE:46] gotos=[check_items(7, 21):15 open_visit_search(13, 62):8 check_items(10, 37):6]
+[s9996 t9539 d2 0:2 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (9, 23), got (8, 22)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 294, in preempt
+    val = f.run()
+          ^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 48, in run
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (9, 23), got (8, 22)
+
+[s10090 t9611 d2 0:2 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (14, 16), got (15, 16)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (14, 16), got (15, 16)
+
+[s10206 t9695 d2 0:2 xl6 hp48/48] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s10401 t9803 d2 0:2 xl6 hp48/48] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s10426 t9807 d2 0:2 xl6 hp48/48] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 307, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 3038, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 857, in eat
+    raise AgentPanic('no such food is lying here')
+pf_s25p8.exceptions.AgentPanic: no such food is lying here
+
+[s10455 t9809 d2 0:2 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s10702 t10000 d2 0:2 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(6), np.int64(35)) acts=[SEARCH:138 E:76 SPACE:68 W:59 SW:43] gotos=[open_visit_search(18, 26):8 open_visit_search(7, 5):6 check_items(7, 21):5]
+[s10754 t10031 d2 0:2 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (3, 28), got (3, 27)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (3, 28), got (3, 27)
+
+[s10785 t10048 d2 0:2 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (3, 35), got (3, 34)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (3, 35), got (3, 34)
+
+[s10909 t10145 d3 0:3 xl6 hp48/48] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s10984 t10206 d3 0:3 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (12, 30), got (12, 31)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (12, 30), got (12, 31)
+
+[s11096 t10269 d3 0:3 xl6 hp48/48] PRAY hp=48/48 hunger=3 gap=2581 reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=61 p_answered=1.00]
+[s11100 t10272 d3 0:3 xl6 hp48/48] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=61] prayers=5 failures=0
+[s11181 t10336 d3 0:3 xl6 hp48/48] ALIGN estimate 47 (cap 61) after -12
+[s11248 t10376 d3 0:3 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (8, 55), got (9, 55)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (8, 55), got (9, 55)
+
+[s11352 t10457 d3 0:3 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (8, 64), got (8, 65)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (8, 64), got (8, 65)
+
+[s11400 t10500 d3 0:3 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(9), np.int64(52)) acts=[SEARCH:140 E:85 W:62 SPACE:45 SW:40] gotos=[check_items(5, 28):6 check_items(4, 38):5 check_items(8, 68):5]
+[s11484 t10567 d3 0:3 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s11623 t10730 d3 0:3 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s11877 t11004 d3 0:3 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(5), np.int64(65)) acts=[SEARCH:99 NUM_5:66 SPACE:40 E:33 W:22] gotos=[open_visit_search(9, 45):8 open_visit_search(5, 65):4 open_visit_search(9, 44):2]
+[s12324 t11410 d3 0:3 xl6 hp48/48] FEYE_TELE telepathic already: not meleeing the floating eye
+[s12468 t11500 d3 0:3 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=2 pos=(np.int64(17), np.int64(31)) acts=[SEARCH:85 SPACE:70 W:64 NUM_5:53 LOOK:44] gotos=[check_items(18, 37):5 check_items(17, 32):3 open_visit_search(7, 66):2]
+[s12632 t11669 d3 0:3 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (15, 26), got (14, 26)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 296, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/exploration_logic.py", line 520, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (15, 26), got (14, 26)
+
+[s12755 t11738 d3 0:3 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s12976 t12001 d3 0:3 xl6 hp48/48] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(18), np.int64(22)) acts=[SEARCH:92 NUM_5:58 SPACE:37 W:35 E:32] gotos=[check_items(18, 35):4 open_visit_search(16, 24):4 _fight2_perform_action(16, 36):4]
+[s13070 t12072 d3 0:3 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s13164 t12118 d3 0:3 xl6 hp48/48] PANIC AgentPanic: agent position do not match after "move": expected (6, 37), got (5, 36)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/pf_s25p8/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 1672, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2339, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 2008, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_s25p8.exceptions.AgentPanic: agent position do not match after "move": expected (6, 37), got (5, 36)
+
+[s13280 t12212 d3 0:3 xl6 hp48/48] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 602, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 186, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 694, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_s25p8/agent.py", line 705, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_s25p8/item/inventory.py", line 159, in f
+    raise AgentPanic('items below me changed')
+pf_s25p8.exceptions.AgentPanic: items below me changed
+
+[s13431 t12305 d3 0:3 xl7 hp54/54] ALIGN estimate 59 (cap 71) after -12
+[s13461 t12311 d3 0:3 xl7 hp54/54] DIVE phase starts (milestone BE_ON_FIRST_LEVEL)
+[s13461 t12311 d3 0:3 xl7 hp54/54] DIVE task descend
+[s13461 t12311 d3 0:3 xl7 hp54/54] DIVE stuck in task 'descend' on level (np.int64(0), np.int64(3)) for 2166 turns; up stairs (y,x,dist)=[(4, 33, 25)]
+S - a pair of hard shoes.  T - a looking glass.
+
+
+
+                         ----------------
+                         |.......<......-#
+                         |....[.........|##########              #
+                         ------------%---# # -----|----       ---|--------
+                                     #  ## # |........|#######...........|
+                                     #     # |........|#      |..........|
+                                     #     ##....{..)..)@#####-......P^..|
+                                   ###       ----------##     ------------
+                               ####[                 ##*
+                          ######
+                          #
+           ------         #
+           |.....###    --.-------------
+           |....|  #####...............|
+           |.....####   |..............|
+           |....|   ####...............|
+           ------       ------|---------
+                              #
+Agent the Trailblazer          St:14 Dx:12 Co:15 In:13 Wi:13 Ch:7 Chaotic S:294
+Dlvl:3 $:249 HP:54(54) Pw:45(45) AC:-1 Xp:7/650 T:12311
+[s13461 t12311 d3 0:3 xl7 hp54/54] DIVE digging down with 'a broad pick' (try 1)
+[s13471 t12317 d3 0:3 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13479 t12340 d4 0:4 xl7 hp54/54] DIVE fell through a trap door at (np.int64(9), np.int64(56)) on (np.int64(0), np.int64(3)); remembered
+[s13479 t12340 d4 0:4 xl7 hp54/54] DIVE level (np.int64(0), np.int64(4)) depth 4
+[s13479 t12340 d4 0:4 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13483 t12346 d4 0:4 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13489 t12358 d4 0:4 xl7 hp54/54] DIVE digging out, hostiles at [('yellow light', 1)]
+[s13489 t12358 d4 0:4 xl7 hp54/54] DIVE Elbereth before digging in the pit: ['yellow light']
+[s13507 t12359 d4 0:4 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 3)
+[s13523 t12370 d5 0:5 xl7 hp54/54] DIVE fell through a trap door at (np.int64(15), np.int64(55)) on (np.int64(0), np.int64(4)); remembered
+[s13523 t12370 d5 0:5 xl7 hp54/54] DIVE level (np.int64(0), np.int64(5)) depth 5
+[s13523 t12370 d5 0:5 xl7 hp54/54] DIVE digging out, hostiles at [('human zombie', 3)]
+[s13523 t12370 d5 0:5 xl7 hp54/54] DIVE Elbereth before digging: ['human zombie']
+[s13539 t12371 d5 0:5 xl7 hp54/54] DIVE digging out, hostiles at [('human zombie', 2)]
+[s13539 t12371 d5 0:5 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13544 t12377 d5 0:5 xl7 hp54/54] ENGRAVE re-test with text (the grind test said nothing): 'a silver wand'
+[s13545 t12377 d5 0:5 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13561 t12378 d5 0:5 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13568 t12393 d5 0:5 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13584 t12394 d5 0:5 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13602 t12395 d5 0:5 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13611 t12403 d6 0:6 xl7 hp54/54] DIVE fell through a trap door at (np.int64(11), np.int64(71)) on (np.int64(0), np.int64(5)); remembered
+[s13611 t12403 d6 0:6 xl7 hp54/54] DIVE level (np.int64(0), np.int64(6)) depth 6
+[s13611 t12403 d6 0:6 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13616 t12409 d6 0:6 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13627 t12431 d7 0:7 xl7 hp54/54] DIVE fell through a trap door at (np.int64(16), np.int64(62)) on (np.int64(0), np.int64(6)); remembered
+[s13627 t12431 d7 0:7 xl7 hp54/54] DIVE level (np.int64(0), np.int64(7)) depth 7
+[s13627 t12431 d7 0:7 xl7 hp54/54] ENGRAVE re-test with text (the grind test said nothing): 'a silver wand'
+[s13637 t12432 d7 0:7 xl7 hp54/54] DIVE digging out, hostiles at [('unknown', 1)]
+[s13637 t12432 d7 0:7 xl7 hp54/54] DIVE Elbereth before digging: ['unknown']
+[s13653 t12433 d7 0:7 xl7 hp54/54] DIVE digging out, hostiles at [('unknown', 1)]
+[s13653 t12433 d7 0:7 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13657 t12439 d7 0:7 xl7 hp54/54] DIVE digging out, hostiles at [('unknown', 1)]
+[s13657 t12439 d7 0:7 xl7 hp54/54] DIVE Elbereth before digging in the pit: ['unknown']
+[s13673 t12440 d7 0:7 xl7 hp54/54] DIVE digging out, hostiles at [('unknown', 1)]
+[s13673 t12440 d7 0:7 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13680 t12462 d8 0:8 xl7 hp54/54] DIVE fell through a trap door at (np.int64(12), np.int64(38)) on (np.int64(0), np.int64(7)); remembered
+[s13680 t12462 d8 0:8 xl7 hp54/54] DIVE level (np.int64(0), np.int64(8)) depth 8
+[s13680 t12462 d8 0:8 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13683 t12468 d8 0:8 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13694 t12491 d9 0:9 xl7 hp54/54] DIVE fell through a trap door at (np.int64(16), np.int64(13)) on (np.int64(0), np.int64(8)); remembered
+[s13694 t12491 d9 0:9 xl7 hp54/54] DIVE level (np.int64(0), np.int64(9)) depth 9
+[s13694 t12491 d9 0:9 xl7 hp54/54] ENGRAVE re-test with text (the grind test said nothing): 'a silver wand'
+[s13716 t12493 d9 0:9 xl7 hp54/54] ENGRAVE 'a silver wand': ['speed monster'] (text written: True)
+[s13718 t12493 d9 0:9 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13721 t12499 d9 0:9 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13730 t12521 d10 0:10 xl7 hp54/54] STATUS milestone=BE_ON_FIRST_LEVEL diving=True hunger=1 pos=(np.int64(16), np.int64(5)) acts=[SPACE:150 LOOK:60 E:48 SEARCH:48 EAT:30] gotos=[_fight2_perform_action(4, 41):4 open_visit_search(6, 37):3 check_items(9, 52):3]
+[s13730 t12521 d10 0:10 xl7 hp54/54] DIVE fell through a trap door at (np.int64(13), np.int64(48)) on (np.int64(0), np.int64(9)); remembered
+[s13730 t12521 d10 0:10 xl7 hp54/54] DIVE level (np.int64(0), np.int64(10)) depth 10
+[s13730 t12521 d10 0:10 xl7 hp54/54] POWER kit at depth 10 XL 7 AC -1: P(passage)=0.25 certain=0 steps=6 scare_known=0 P(scare among candidates)=0.10 door_tools=0
+[s13730 t12521 d10 0:10 xl7 hp54/54] DIVE digging out, hostiles at [('crocodile', 5)]
+[s13730 t12521 d10 0:10 xl7 hp54/54] DIVE Elbereth before digging: ['crocodile']
+[s13746 t12522 d10 0:10 xl7 hp54/54] DIVE digging out, hostiles at [('crocodile', 4)]
+[s13746 t12522 d10 0:10 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13751 t12528 d10 0:10 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13765 t12529 d10 0:10 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13783 t12530 d10 0:10 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13798 t12547 d10 0:10 xl7 hp54/54] DIVE digging out, hostiles at [('crocodile', 1)]
+[s13798 t12547 d10 0:10 xl7 hp54/54] DIVE Elbereth before digging in the pit: ['crocodile']
+[s13816 t12548 d10 0:10 xl7 hp54/54] DIVE digging out, hostiles at [('crocodile', 1)]
+[s13816 t12548 d10 0:10 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 3)
+[s13828 t12553 d11 0:11 xl7 hp54/54] DIVE fell through a trap door at (np.int64(16), np.int64(5)) on (np.int64(0), np.int64(10)); remembered
+[s13828 t12553 d11 0:11 xl7 hp54/54] DIVE level (np.int64(0), np.int64(11)) depth 11
+[s13828 t12553 d11 0:11 xl7 hp54/54] DIVE quest portal level detected: (np.int64(0), np.int64(11))
+[s13831 t12553 d11 0:11 xl7 hp54/54] DIVE digging out, hostiles at [('hobbit', 3)]
+[s13831 t12553 d11 0:11 xl7 hp54/54] DIVE Elbereth before digging: ['hobbit']
+[s13845 t12554 d11 0:11 xl7 hp49/54] RANGED hit: holds and Elbereth waits off for 8 turns
+[s13845 t12554 d11 0:11 xl7 hp49/54] DIVE digging out, hostiles at [('hobbit', 2)]
+[s13845 t12554 d11 0:11 xl7 hp49/54] DIVE Elbereth before digging: ['hobbit']
+[s13863 t12555 d11 0:11 xl7 hp50/54] DIVE digging out, hostiles at [('hobbit', 1)]
+[s13863 t12555 d11 0:11 xl7 hp50/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13868 t12560 d11 0:11 xl7 hp51/54] DIVE Elbereth before digging in the pit: []
+[s13884 t12561 d11 0:11 xl7 hp51/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13891 t12583 d12 0:12 xl7 hp54/54] DIVE fell through a trap door at (np.int64(9), np.int64(29)) on (np.int64(0), np.int64(11)); remembered
+[s13891 t12583 d12 0:12 xl7 hp54/54] DIVE level (np.int64(0), np.int64(12)) depth 12
+[s13891 t12583 d12 0:12 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13894 t12589 d12 0:12 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13906 t12611 d13 0:13 xl7 hp54/54] DIVE fell through a trap door at (np.int64(3), np.int64(35)) on (np.int64(0), np.int64(12)); remembered
+[s13906 t12611 d13 0:13 xl7 hp54/54] DIVE level (np.int64(0), np.int64(13)) depth 13
+[s13906 t12611 d13 0:13 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13909 t12617 d13 0:13 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13915 t12640 d14 0:14 xl7 hp54/54] DIVE fell through a trap door at (np.int64(6), np.int64(55)) on (np.int64(0), np.int64(13)); remembered
+[s13915 t12640 d14 0:14 xl7 hp54/54] DIVE level (np.int64(0), np.int64(14)) depth 14
+[s13915 t12640 d14 0:14 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13918 t12646 d14 0:14 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13931 t12669 d15 0:15 xl7 hp54/54] DIVE fell through a trap door at (np.int64(14), np.int64(67)) on (np.int64(0), np.int64(14)); remembered
+[s13931 t12669 d15 0:15 xl7 hp54/54] DIVE level (np.int64(0), np.int64(15)) depth 15
+[s13931 t12669 d15 0:15 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13934 t12674 d15 0:15 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13942 t12695 d16 0:16 xl7 hp54/54] DIVE fell through a trap door at (np.int64(16), np.int64(64)) on (np.int64(0), np.int64(15)); remembered
+[s13942 t12695 d16 0:16 xl7 hp54/54] DIVE level (np.int64(0), np.int64(16)) depth 16
+[s13942 t12695 d16 0:16 xl7 hp54/54] DIVE digging out, hostiles at [('sasquatch', 3)]
+[s13942 t12695 d16 0:16 xl7 hp54/54] DIVE Elbereth before digging: ['sasquatch']
+[s13958 t12696 d16 0:16 xl7 hp54/54] DIVE digging out, hostiles at [('sasquatch', 2)]
+[s13958 t12696 d16 0:16 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s13963 t12702 d16 0:16 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s13979 t12703 d16 0:16 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s13991 t12722 d16 0:16 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14000 t12726 d17 0:17 xl7 hp54/54] DIVE fell through a trap door at (np.int64(9), np.int64(11)) on (np.int64(0), np.int64(16)); remembered
+[s14000 t12726 d17 0:17 xl7 hp54/54] DIVE level (np.int64(0), np.int64(17)) depth 17
+[s14000 t12726 d17 0:17 xl7 hp54/54] DIVE digging out, hostiles at [('giant rat', 3)]
+[s14000 t12726 d17 0:17 xl7 hp54/54] DIVE Elbereth before digging: ['giant rat']
+[s14016 t12727 d17 0:17 xl7 hp54/54] DIVE digging out, hostiles at [('giant rat', 1)]
+[s14016 t12727 d17 0:17 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14023 t12734 d17 0:17 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s14039 t12735 d17 0:17 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14049 t12755 d17 0:17 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14072 t12763 d17 0:17 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 3)
+[s14078 t12766 d18 0:18 xl7 hp54/54] DIVE fell through a trap door at (np.int64(8), np.int64(60)) on (np.int64(0), np.int64(17)); remembered
+[s14078 t12766 d18 0:18 xl7 hp54/54] DIVE level (np.int64(0), np.int64(18)) depth 18
+[s14078 t12766 d18 0:18 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14085 t12768 d18 0:18 xl7 hp54/54] DIVE digging out, hostiles at [('cave spider', 6)]
+[s14085 t12768 d18 0:18 xl7 hp54/54] DIVE Elbereth before digging: ['cave spider']
+[s14101 t12769 d18 0:18 xl7 hp54/54] DIVE digging out, hostiles at [('cave spider', 5)]
+[s14101 t12769 d18 0:18 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14112 t12774 d18 0:18 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s14130 t12775 d18 0:18 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 3)
+[s14136 t12782 d18 0:18 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 3)
+[s14142 t12799 d19 0:19 xl7 hp54/54] DIVE fell through a trap door at (np.int64(15), np.int64(17)) on (np.int64(0), np.int64(18)); remembered
+[s14142 t12799 d19 0:19 xl7 hp54/54] DIVE level (np.int64(0), np.int64(19)) depth 19
+[s14142 t12799 d19 0:19 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14146 t12805 d19 0:19 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14157 t12828 d20 0:20 xl7 hp54/54] DIVE fell through a trap door at (np.int64(15), np.int64(74)) on (np.int64(0), np.int64(19)); remembered
+[s14157 t12828 d20 0:20 xl7 hp54/54] DIVE level (np.int64(0), np.int64(20)) depth 20
+[s14157 t12828 d20 0:20 xl7 hp54/54] POWER kit at depth 20 XL 7 AC -1: P(passage)=0.25 certain=0 steps=6 scare_known=0 P(scare among candidates)=0.10 door_tools=0
+[s14157 t12828 d20 0:20 xl7 hp54/54] MINO kit d20 last_prayer=10272: $ - 249 gold pieces; A - a yellow potion; B - a sling; E - a scroll labeled JUYED AWK YACC; G - a silver wand; H - a yellow potion; I - a sling; K - a scroll labeled ZLORFIK; L - a dark potion; Q - a broad pick (weapon in hands); R - a hard hat; S - a pair of hard shoes; T - a looking glass; a - a +1 elven dagger (alternate weapon; not wielded); b - a +1 elven bow; c - 9 +2 elven arrows (in quiver); d - 34 blessed +0 elven arrows; e - an uncursed +2 elven cloak (being worn); g - a sling; j - 4 crude daggers; l - 4 daggers; m - a cloudy potion; q - a sling; r - a +0 iron skull cap (being worn); s - a bubbly potion; t - a food ration; v - an elven dagger; w - a +2 elven mithril-coat (being worn); x - a black potion; y - a slime mold; z - a scroll labeled ABRA KA DABRA
+[s14162 t12830 d20 0:20 xl7 hp54/54] DIVE digging out, hostiles at [('gargoyle', 1)]
+[s14162 t12830 d20 0:20 xl7 hp54/54] DIVE Elbereth before digging: ['gargoyle']
+[s14178 t12831 d20 0:20 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14182 t12837 d20 0:20 xl7 hp54/54] DIVE Elbereth before digging in the pit: []
+[s14201 t12838 d20 0:20 xl7 hp54/54] DIVE digging out, hostiles at [('gargoyle', 1)]
+[s14201 t12838 d20 0:20 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14207 t12854 d20 0:20 xl7 hp54/54] DIVE digging out, hostiles at [('gargoyle', 1)]
+[s14207 t12854 d20 0:20 xl7 hp54/54] DIVE Elbereth before digging in the pit: ['gargoyle']
+[s14225 t12855 d20 0:20 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14231 t12863 d21 0:21 xl7 hp54/54] DIVE fell through a trap door at (np.int64(13), np.int64(12)) on (np.int64(0), np.int64(20)); remembered
+[s14231 t12863 d21 0:21 xl7 hp54/54] DIVE level (np.int64(0), np.int64(21)) depth 21
+[s14231 t12863 d21 0:21 xl7 hp54/54] MINO kit d21 last_prayer=10272: $ - 249 gold pieces; A - a yellow potion; B - a sling; E - a scroll labeled JUYED AWK YACC; G - a silver wand; H - a yellow potion; I - a sling; K - a scroll labeled ZLORFIK; L - a dark potion; Q - a broad pick (weapon in hands); R - a hard hat; S - a pair of hard shoes; T - a looking glass; a - a +1 elven dagger (alternate weapon; not wielded); b - a +1 elven bow; c - 9 +2 elven arrows (in quiver); d - 34 blessed +0 elven arrows; e - an uncursed +2 elven cloak (being worn); g - a sling; j - 4 crude daggers; l - 4 daggers; m - a cloudy potion; q - a sling; r - a +0 iron skull cap (being worn); s - a bubbly potion; t - a partly eaten food ration; v - an elven dagger; w - a +2 elven mithril-coat (being worn); x - a black potion; y - a slime mold; z - a scroll labeled ABRA KA DABRA
+[s14231 t12863 d21 0:21 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14234 t12868 d21 0:21 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14249 t12890 d22 0:22 xl7 hp54/54] DIVE fell through a trap door at (np.int64(7), np.int64(34)) on (np.int64(0), np.int64(21)); remembered
+[s14249 t12890 d22 0:22 xl7 hp54/54] DIVE level (np.int64(0), np.int64(22)) depth 22
+[s14249 t12890 d22 0:22 xl7 hp54/54] MINO kit d22 last_prayer=10272: $ - 249 gold pieces; A - a yellow potion; B - a sling; E - a scroll labeled JUYED AWK YACC; G - a silver wand; H - a yellow potion; I - a sling; K - a scroll labeled ZLORFIK; L - a dark potion; Q - a broad pick (weapon in hands); R - a hard hat; S - a pair of hard shoes; T - a looking glass; a - a +1 elven dagger (alternate weapon; not wielded); b - a +1 elven bow; c - 9 +2 elven arrows (in quiver); d - 34 blessed +0 elven arrows; e - an uncursed +2 elven cloak (being worn); g - a sling; j - 4 crude daggers; l - 4 daggers; m - a cloudy potion; q - a sling; r - a +0 iron skull cap (being worn); s - a bubbly potion; t - a partly eaten food ration; v - an elven dagger; w - a +2 elven mithril-coat (being worn); x - a black potion; y - a slime mold; z - a scroll labeled ABRA KA DABRA
+[s14249 t12890 d22 0:22 xl7 hp54/54] DIVE digging out, hostiles at [('goblin', 1), ('orc shaman', 1), ('ogre king', 2)]
+[s14249 t12890 d22 0:22 xl7 hp54/54] DIVE Elbereth before digging: ['goblin', 'orc shaman', 'ogre king', 'bugbear', 'hobgoblin', 'orc-captain', 'gnome lord', 'hobgoblin', 'hobgoblin', 'bugbear', 'bugbear', 'orc-captain', 'bugbear', 'mountain centaur', 'forest centaur', 'mountain centaur', 'gnome', 'bugbear', 'Uruk-hai', 'gnome lord', 'forest centaur', 'bugbear', 'bugbear']
+[s14265 t12891 d22 0:22 xl7 hp54/54] DIVE digging out, hostiles at [('goblin', 1), ('orc shaman', 1), ('ogre king', 2)]
+[s14265 t12891 d22 0:22 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14271 t12897 d22 0:22 xl7 hp54/54] DIVE digging out, hostiles at [('goblin', 1), ('orc shaman', 1)]
+[s14271 t12897 d22 0:22 xl7 hp54/54] DIVE Elbereth before digging in the pit: ['goblin', 'orc shaman']
+[s14287 t12898 d22 0:22 xl7 hp54/54] DIVE digging out, hostiles at [('goblin', 1), ('orc shaman', 1)]
+[s14287 t12898 d22 0:22 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14296 t12920 d23 0:23 xl7 hp54/54] DIVE Medusa level detected: (np.int64(0), np.int64(23)) depth 23 (Medusa-2: titan)
+[s14296 t12920 d23 0:23 xl7 hp54/54] DIVE fell through a trap door at (np.int64(2), np.int64(14)) on (np.int64(0), np.int64(22)); remembered
+[s14296 t12920 d23 0:23 xl7 hp54/54] DIVE level (np.int64(0), np.int64(23)) depth 23
+[s14296 t12920 d23 0:23 xl7 hp54/54] MINO kit d23 last_prayer=10272: $ - 249 gold pieces; A - a yellow potion; B - a sling; E - a scroll labeled JUYED AWK YACC; G - a silver wand; H - a yellow potion; I - a sling; K - a scroll labeled ZLORFIK; L - a dark potion; Q - a broad pick (weapon in hands); R - a hard hat; S - a pair of hard shoes; T - a looking glass; a - a +1 elven dagger (alternate weapon; not wielded); b - a +1 elven bow; c - 9 +2 elven arrows (in quiver); d - 34 blessed +0 elven arrows; e - an uncursed +2 elven cloak (being worn); g - a sling; j - 4 crude daggers; l - 4 daggers; m - a cloudy potion; q - a sling; r - a +0 iron skull cap (being worn); s - a bubbly potion; t - a partly eaten food ration; v - an elven dagger; w - a +2 elven mithril-coat (being worn); x - a black potion; y - a slime mold; z - a scroll labeled ABRA KA DABRA
+[s14299 t12920 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('titan', 3)]
+[s14299 t12920 d23 0:23 xl7 hp54/54] DIVE Elbereth before digging: ['titan']
+[s14316 t12921 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('titan', 2)]
+[s14316 t12921 d23 0:23 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14323 t12923 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('titan', 3)]
+[s14323 t12923 d23 0:23 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14332 t12925 d23 0:23 xl7 hp54/54] DIVE walking to dig at (6, 6), hostiles at [('titan', 3)]
+[s14336 t12926 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('titan', 3)]
+[s14336 t12926 d23 0:23 xl7 hp54/54] DIVE Elbereth before digging: ['titan']
+[s14352 t12927 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('titan', -1)]
+[s14352 t12927 d23 0:23 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14363 t12929 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('owlbear', -1), ('couatl', 1), ('ogre king', 3)]
+[s14363 t12929 d23 0:23 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14370 t12930 d23 0:23 xl7 hp47/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 2), ('ogre king', 4)]
+[s14370 t12930 d23 0:23 xl7 hp47/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14380 t12931 d23 0:23 xl7 hp40/54] DIVE digging out, hostiles at [('couatl', 1), ('titan', 1), ('owlbear', 2)]
+[s14380 t12931 d23 0:23 xl7 hp40/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14389 t12932 d23 0:23 xl7 hp38/54] DIVE digging out, hostiles at [('ogre king', -1), ('couatl', 1), ('owlbear', 2)]
+[s14389 t12932 d23 0:23 xl7 hp38/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14396 t12933 d23 0:23 xl7 hp33/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 3), ('ogre king', 3)]
+[s14396 t12933 d23 0:23 xl7 hp33/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14402 t12934 d23 0:23 xl7 hp28/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 3), ('ogre king', 4)]
+[s14402 t12934 d23 0:23 xl7 hp28/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14408 t12935 d23 0:23 xl7 hp21/54] DIVE digging out, hostiles at [('couatl', 1), ('ogre king', 3), ('owlbear', 4)]
+[s14408 t12935 d23 0:23 xl7 hp21/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14414 t12936 d23 0:23 xl7 hp14/54] DIVE digging out, hostiles at [('couatl', 1), ('ogre king', 4), ('owlbear', 5)]
+[s14414 t12936 d23 0:23 xl7 hp14/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 1)
+[s14420 t12937 d23 0:23 xl7 hp7/54] PRAY hp=7/54 hunger=1 gap=2665 reason=hp model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=71 p_answered=1.00]
+[s14428 t12940 d23 0:23 xl7 hp54/54] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=71] prayers=6 failures=0
+[s14428 t12940 d23 0:23 xl7 hp54/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 2), ('ogre king', 3)]
+[s14428 t12940 d23 0:23 xl7 hp54/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14440 t12941 d23 0:23 xl7 hp44/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 3), ('ogre king', 4)]
+[s14440 t12941 d23 0:23 xl7 hp44/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14446 t12942 d23 0:23 xl7 hp32/54] DIVE digging out, hostiles at [('couatl', 1), ('ogre king', 3), ('owlbear', 4)]
+[s14446 t12942 d23 0:23 xl7 hp32/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14453 t12943 d23 0:23 xl7 hp25/54] RANGED hit: holds and Elbereth waits off for 8 turns
+[s14453 t12943 d23 0:23 xl7 hp25/54] DIVE digging out, hostiles at [('couatl', 1), ('owlbear', 3), ('ogre king', 4)]
+[s14453 t12943 d23 0:23 xl7 hp25/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14463 t12944 d23 0:23 xl7 hp16/54] DIVE digging out, hostiles at [('ettin', 1), ('couatl', 1), ('storm giant', 1)]
+[s14463 t12944 d23 0:23 xl7 hp16/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14470 t12945 d23 0:23 xl7 hp11/54] LOWHP_CRIT no prayer at 11/54 XL 7 (pray.c sees no HP trouble)
+[s14470 t12945 d23 0:23 xl7 hp11/54] DIVE digging out, hostiles at [('couatl', 1), ('storm giant', 1), ('ogre king', 2)]
+[s14470 t12945 d23 0:23 xl7 hp11/54] DIVE digging down with 'a broad pick (weapon in hands)' (try 2)
+[s14477 t12946 d23 0:23 xl7 hp1/54] LAST RESORT: quaffing unknown 'a yellow potion'
