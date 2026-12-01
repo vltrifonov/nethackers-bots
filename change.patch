@@ -1,0 +1,40 @@
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..ef58e92 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -1072,6 +1072,8 @@ class DiveLogic:
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
+                 # hurt while standing on an intact Elbereth: whatever did it ignores the engraving
+                 self._hurt_on_elbereth = turn
++                if 'The couatl bites!' in agent.message:
++                    self._couatl_bites_through_ward = (key, agent.blstats.y, agent.blstats.x)
+             self._hp_history.append((turn, agent.blstats.hitpoints))
+             self._hp_history = self._hp_history[-12:]
+         if self._pit_at is not None and self._pit_at != (key, (agent.blstats.y, agent.blstats.x)):
+@@ -3675,7 +3677,10 @@ class DiveLogic:
+         radius = jf_config.AT_DIG_RADIUS if jf_config.AT_ELBERETH_FIX else 1
+         close = adjacent + [m for m in monsters if max(abs(m[1] - bl.y), abs(m[2] - bl.x)) == 2 and 0 < m[0] <= 2] \
+             if radius >= 2 else adjacent
+-        if any(self._melee_ignores_elbereth(m[3]) for m in close):
++        couatl_holds_pit = self._in_own_pit() and \
++            getattr(self, '_couatl_bites_through_ward', None) == (level.key(), bl.y, bl.x) and \
++            any(m[3].mname == 'couatl' for m in adjacent)
++        if couatl_holds_pit or any(self._melee_ignores_elbereth(m[3]) for m in close):
+             # an @ next to us: fight it. Digging beside it is futile: any attack, hit or miss, stops the dig
+             # occupation before its next turn (mhitu.c hitmsg/missmu -> stop_occupation; allmain.c runs the
+             # occupation only after the monsters' move), so a monster attacking every turn blocks all progress.
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 7a8cff6..6f58239 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9115838",
++  "name": "archaeologist-couatl-interrupted-dig",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@265500166ee5f1e6c44bb65ef416aaceecdfbfdf",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
