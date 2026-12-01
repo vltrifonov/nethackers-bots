@@ -1,0 +1,122 @@
+diff --git a/e0_base_dee75b/nhbot/agent.py b/e0_base_dee75b/nhbot/agent.py
+index fe9f249..aa45271 100644
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -2192,7 +2192,7 @@ class Agent:
+ 
+     # DURABLE_ELBERETH (jf_config): engrave.c ENGRAVE text has no 1-in-25 letter typos and loses a letter to a wipe only
+     # ~1 time in 13-26 (wipe_engr_at), where a dust Elbereth garbles 28% of writes and smudges every ~85 turns
+-    _DURABLE_PROMPT = re.compile(r'What do you want to (engrave|add to the engraving)')
++    _DURABLE_PROMPT = re.compile(r'What do you want to (engrave|add to the engraving|burn into|melt into)')
+ 
+     def durable_engrave_tool(self):
+         """DURABLE_ELBERETH: the item to engrave a lasting Elbereth with, or None: an athame (not known cursed: one
+@@ -2226,7 +2226,7 @@ class Agent:
+         return None if best is None else best[1]
+ 
+     def _engrave_piece(self, letter, text, add):
+-        """One engraving with the item at `letter`: 'ok', 'dust' (it only writes in the dust), 'dull' or 'fail'."""
++        """One engraving with the item at `letter`: 'ok', 'dust', 'dull', 'empty' or 'fail'."""
+         result = 'fail'
+ 
+         def gen():
+@@ -2243,6 +2243,9 @@ class Agent:
+                 if 'too dull for engraving' in msg:
+                     result = 'dull'
+                     return
++                if 'too worn out to engrave' in msg:
++                    result = 'empty'
++                    return
+                 if 'write in the dust' in msg:
+                     result = 'dust'
+                     break
+@@ -2269,6 +2272,14 @@ class Agent:
+             self.step(A.Command.ENGRAVE, gen())
+         return result
+ 
++    def engrave_with_lightning(self, wand):
++        """Burn a ward in one piece. A blind writer cannot verify the result by looking."""
++        letter = self.inventory.items.get_letter(wand)
++        self.log(f'DURABLE Elbereth with {wand.text!r} while blind')
++        result = self._engrave_piece(letter, 'Elbereth', 'n')
++        if result == 'empty':
++            self.inventory.empty_wands.add(wand.text)
++
+     def engrave_durable(self, item):
+         """DURABLE_ELBERETH: engrave Elbereth with `item` (see durable_engrave_tool) -- an athame in one piece, any
+         other blade in three ('Elb', 'ere', 'th'): engrave.c dulls a weapon by len/2 per engraving and allows
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..ac9ba1d 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -3643,7 +3643,11 @@ class DiveLogic:
+             tries[arg] = tries.get(arg, 0) + 1
+             self.__dict__.setdefault('_engrave_turn', {})[arg] = agent.blstats.time
+             agent.log(f"DIVE blind on Medusa's level: Elbereth ({tries[arg]}), holding here until sight returns")
+-            agent.engrave('Elbereth')
++            wand = self._blind_ward_wand(arg)
++            if wand is None:
++                agent.engrave('Elbereth')
++            else:
++                agent.engrave_with_lightning(wand)
+             return
+         if what == 'wait_sight':
+             agent.search(1)
+@@ -4094,6 +4098,34 @@ class DiveLogic:
+             return ('blind_engrave', spot)
+         return ('wait_sight', None)
+ 
++    def _blind_ward_wand(self, spot):
++        """Try one charged burn after repeated injury through blind dust wards."""
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        if char.role != Character.RANGER or char.race != Character.GNOME or not prop.blind or \
++                prop.stun or prop.confusion or prop.hallu or prop.polymorph or self.levitating() or \
++                not agent.can_engrave() or self._elbereth_tries.get(spot, 0) < 2:
++            return None
++        recent = [hp for t, hp in self._hp_history if t >= bl.time - 3] + [bl.hitpoints]
++        if sum(after < before for before, after in zip(recent, recent[1:])) < 2:
++            return None
++        tried = self.__dict__.setdefault('_blind_ward_wand_spots', set())
++        if spot in tried:
++            return None
++        for wand in agent.inventory.items:
++            if wand.category != nh.WAND_CLASS or not wand.is_unambiguous() or wand.object.name != 'lightning' or \
++                    wand.status == Item.CURSED or wand.shop_status != Item.NOT_SHOP or \
++                    wand.comment == 'EMPT' or agent.inventory.is_known_empty(wand):
++                continue
++            _, _, charges = (wand.uses or '').partition(':')
++            if charges.lstrip('-').isdigit() and int(charges) <= 0:
++                continue
++            tried.add(spot)
++            return wand
++        return None
++
+     # ------------------------------------------------------------------ MEDUSA_LIFT
+ 
+     def _lift_ring(self, glyph=None):
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..2163588 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "gnome-ranger-blind-lightning-ward",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
+@@ -45,6 +46,7 @@
+     "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
+   ],
+   "influences": [
++    "github.com/vltrifonov/nethackers-bots@03017c79d51a722cf2d630763b4969799337e3bf",
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
+     "github.com/CleverShovel/nethacker@29ab0a7a56c47bcdc90548d726aa305ff3491023",
+     "github.com/CleverShovel/nethacker@9dc0822a3c90a39dad16684bd2014f611d0bebee",
