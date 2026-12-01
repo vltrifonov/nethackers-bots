@@ -1,0 +1,87 @@
+diff --git a/base/nhbot_dt448_main/global_logic.py b/base/nhbot_dt448_main/global_logic.py
+index 8a1ce5f..8f33f7d 100644
+--- a/base/nhbot_dt448_main/global_logic.py
++++ b/base/nhbot_dt448_main/global_logic.py
+@@ -19,7 +19,7 @@ from . import opp_items
+ from . import tele_route
+ from . import power_route
+ from .character import Character
+-from .dive_logic import DiveLogic
++from .dive_logic import DiveLogic, PLAIN_FLOOR
+ from .kni_steed import SteedKeeper
+ from .exceptions import AgentPanic
+ from .glyph import Hunger, G, MON
+@@ -482,11 +482,57 @@ class GlobalLogic:
+                 yield True
+                 yielded = True
+ 
+-            self.agent.direction('.')
++            if not self._follow_nearby_mines_stairs_while_blind():
++                self.agent.direction('.')
+ 
+         if not yielded:
+             yield False
+ 
++    def _follow_nearby_mines_stairs_while_blind(self):
++        """Follow the intended escape stairs a few mapped steps when waiting blind is costing HP."""
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        if (agent.character.role != Character.CAVEMAN or not self.dive.diving
++                or self.dive._last_task != 'go to mines branch' or not prop.blind
++                or prop.confusion or prop.stun or prop.hallu or prop.polymorph or self.dive.levitating()
++                or bl.hitpoints >= 0.65 * bl.max_hitpoints or not agent._hurt_recently(8)
++                or agent.get_visible_monsters() or utils.any_in(agent.glyphs, G.SWALLOW)):
++            return False
++        level = agent.current_level()
++        key = level.key()
++        pos = (int(bl.y), int(bl.x))
++        refusal = getattr(self, '_blind_mines_refused', None)
++        if refusal is not None and refusal[:2] == (key, pos) and bl.time < refusal[2]:
++            return False
++        target = self.dive._mines_branch_target()
++        if target is None or target[0] != key or level.objects[target[1]] not in G.STAIR_DOWN:
++            return False
++        goal = target[1]
++        distance = agent.bfs()
++        steps = int(distance[goal])
++        if not 0 <= steps <= 4:
++            return False
++        turn = bl.time
++        if pos == goal:
++            agent.log('BLIND MINES taking the nearby remembered downstairs')
++            agent.move('>')
++            if agent.current_level().key() == key:
++                self._blind_mines_refused = (key, pos, turn + 6)
++            return True
++        remaining = agent.bfs(*goal)
++        for step in agent.neighbors(*pos, shuffle=False):
++            if distance[step] != 1 or remaining[step] != steps - 1 or agent.monster_tracker.monster_mask[step]:
++                continue
++            if step != goal and level.objects[step] not in PLAIN_FLOOR:
++                continue
++            agent.log(f'BLIND MINES following mapped floor to {step}')
++            agent.direction(agent.calc_direction(*pos, *step))
++            if agent.current_level().key() == key and (agent.blstats.y, agent.blstats.x) == pos:
++                self._blind_mines_refused = (key, pos, turn + 6)
++            return True
++        return False
++
+     @utils.debug_log('identify_items_on_altar')
+     @Strategy.wrap
+     def identify_items_on_altar(self):
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 9e671e9..48121d9 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zLeadersBest3225967",
++  "name": "Caveman reaches nearby mapped branch stairs when hurt and blind",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@c6dd15b4057d75e559c5fbb93b9ab953bb538f01",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
