@@ -1,0 +1,37 @@
+--- a/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py
++++ b/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py
+@@ -211,6 +211,34 @@
+         critical = why == 'critical'
+         level = agent.current_level()
+         stalker = any(getattr(m[3], 'mflags2', 0) & MON.M2_STALK for m in adjacent)
++        if (critical and adjacent and level.dungeon_number == Level.GNOMISH_MINES
++                and level.level_number in (1, 2)):
++            spot = (bl.y, bl.x)
++            wand = dive._dig_wand()
++            wands = [
++                (i.text, i.uses, agent.inventory.is_known_empty(i), i.shop_status)
++                for i in agent.inventory.items
++                if i.is_wand() and i.is_unambiguous()
++                and i.object == O.from_name('digging', nh.WAND_CLASS)
++            ]
++            below = agent.inventory.items_below_me
++            from .dive_logic import WET
++            nearby_wet = [
++                (dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)
++                if (dy or dx) and 0 <= spot[0] + dy < level.objects.shape[0]
++                and 0 <= spot[1] + dx < level.objects.shape[1]
++                and level.objects[spot[0] + dy, spot[1] + dx] in WET
++            ]
++            agent.log(f'PRIEST MINES HOLE TRACE {level.key()} xy={spot} loss={loss}'
++                      f' type={why} floor={level.objects[spot]} live={agent.glyphs[spot]}'
++                      f' dry_neighbors={not nearby_wet} stairs={spot in level.stair_destination}'
++                      f' town={agent.global_logic.minetown_level} shop={bool(level.shop[spot])}'
++                      f' interior={bool(level.shop_interior[spot])}'
++                      f' pit={agent.in_pit()} blind={agent.character.prop.blind}'
++                      f' below={None if below is None else [i.text for i in below]}'
++                      f' mino_dig={mino._diggable()} stock_escape={wand is not None and dive._wand_escape(wand) is not None}'
++                      f' wand_rows={wands!r} adjacent={[m[3].mname for m in adjacent]!r}'
++                      f' stalker={bool(stalker)}')
+         # 1. the up staircase under us
+         if not stalker and level.dungeon_number != Level.SOKOBAN:
+             ups = mino._ups()
