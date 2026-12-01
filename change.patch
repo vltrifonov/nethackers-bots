@@ -1,0 +1,27 @@
+diff --git a/e0_base_dee75b/nhbot_knight_c48_abi/agent.py b/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
+index f7636af..1a9f3b1 100644
+--- a/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
++++ b/e0_base_dee75b/nhbot_knight_c48_abi/agent.py
+@@ -1963,6 +1963,22 @@ class Agent:
+ 
+     def search(self, max_count=1):
+         assert max_count >= 1
++        bl = self.blstats
++        dive = self.global_logic.dive
++        if max_count > 1 and bl.depth >= 25 and 3 * bl.hitpoints <= 2 * bl.max_hitpoints and dive.shot_recently() and \
++                getattr(self, '_search_ranged_context_turn', -1) != bl.time:
++            self._search_ranged_context_turn = bl.time
++            level = self.current_level()
++            y, x = int(bl.y), int(bl.x)
++            h, w = level.objects.shape
++            dis = self.bfs()
++            local = [(yy - y, xx - x, int(self.glyphs[yy, xx]), int(level.objects[yy, xx]), int(dis[yy, xx]))
++                     for yy in range(max(y - 2, 0), min(y + 3, h))
++                     for xx in range(max(x - 2, 0), min(x + 3, w))]
++            hostiles = [(m.mname, int(my) - y, int(mx) - x, int(d))
++                        for d, my, mx, m, _ in self.get_visible_monsters()]
++            self.log(f'KNIGHT_SEARCH_RANGED turns={max_count} origin={(y, x)} last={dive._ranged_hit_turn} '
++                     f'hostiles={hostiles[:8]} local={local}')
+         with self.panic_if_position_changes():
+             with self.atom_operation():
+                 if max_count > 1:
