@@ -1,0 +1,47 @@
+diff --git a/e1_hed_b81587/nhbot/known_items.py b/e1_hed_b81587/nhbot/known_items.py
+index cbb712b..9d51520 100644
+--- a/e1_hed_b81587/nhbot/known_items.py
++++ b/e1_hed_b81587/nhbot/known_items.py
+@@ -46,7 +46,7 @@ wand was empty); jf50 s14 unchanged (its wand of fire was known empty).
+ """
+ import nle.nethack as nh
+ 
+-from . import castle_power, jf_config, utils
++from . import castle_power, jf_config, jf_log, utils
+ from . import objects as O
+ from .combat.monster_utils import WEAK_MONSTERS
+ from .glyph import G, MON
+@@ -240,6 +240,8 @@ class KnownItemsGuard:
+         if fight_heur.missiles_risk_the_watch(agent):
+             return
+         target = max(adjacent, key=lambda m: getattr(m[3], 'mlevel', 0))
++        if jf_log.enabled() and dive.in_valley():
++            self._trace_valley_target(adjacent)
+         if self._on_elbereth() and not dive._melee_ignores_elbereth(target[3]):
+             return   # a zap at a monster our Elbereth scares deletes the engraving (mon.c setmangry: 'hypocrite', -5 align)
+         pos = (int(bl.y), int(bl.x))
+@@ -313,6 +315,24 @@ class KnownItemsGuard:
+             if wand is not None:
+                 yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+ 
++    def _trace_valley_target(self, adjacent):
++        if not any(m[3].mname == 'vampire bat' for m in adjacent):
++            return
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        marker = (level.key(), bl.time)
++        if getattr(self, '_valley_target_trace', None) == marker:
++            return
++        self._valley_target_trace = marker
++        rows = [(m[3].mname, int(m[1]), int(m[2]), int(level.objects[m[1], m[2]]),
++                 int(getattr(m[3], 'mmove', -1)), int(getattr(m[3], 'mlevel', -1)),
++                 self._line_hits_peaceful(int(m[1]) - bl.y, int(m[2]) - bl.x),
++                 castle_power.zap_effect(m[3], 'striking')) for m in adjacent]
++        wand, _ = self.mino._wand(('striking',))
++        agent.log(f'VALLEY_TARGET_DIAG at={(int(bl.y), int(bl.x))} choices={rows} '
++                  f'striking={None if wand is None else wand.text!r} message={(agent.message or "")[:250]!r}')
++
+     @staticmethod
+     def _block_key(plan):
+         kind, arg, _ = plan
