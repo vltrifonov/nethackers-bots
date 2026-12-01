@@ -1,0 +1,70 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..b758f2d 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -8816,6 +8816,8 @@ class DiveLogic:
+                  if self._stairs_ok(level, y, x)]
+         if downs:
+             return self._stall_unblock(downs, 'stairs >')
++        if self._break_boxed_castle_boulder(level):
++            return True
+         # shallow levels only: below Dlvl 10 the maze levels, Medusa's and the castle (no '>' at all) have their own logic
+         # (ga-b1 jf43 s1 fired on Dlvl 28)
+         if not jf_config.STALL_DOWNSEARCH_TURNS or level.dungeon_number != Level.DUNGEONS_OF_DOOM or \
+@@ -8831,6 +8833,41 @@ class DiveLogic:
+                       f'the unseen part of the level')
+         return self._search_toward_void(lambda: bool(self.down_targets()), since, 0)
+ 
++    def _break_boxed_castle_boulder(self, level):
++        """Reopen mapped floor if a boulder boxes us into a Castle landing pocket."""
++        agent = self.agent
++        bl = agent.blstats
++        key = level.key()
++        prop = agent.character.prop
++        if (agent.character.role != Character.SAMURAI or self.castle.castle_key != key or not self.castle.given_up
++                or self.turns_on_level() < 300 or bl.hitpoints < 0.6 * bl.max_hitpoints
++                or prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph
++                or self.levitating() or self._in_own_pit() or bl.time < self._dig_blocked_until
++                or agent._hurt_recently(5) or agent.get_visible_monsters()):
++            return False
++        reachable = int((agent.bfs() >= 0).sum())
++        if reachable > 2:
++            return False
++        tool = self.digging_tool()
++        if tool is None:
++            return False
++        for y, x in agent.neighbors(bl.y, bl.x, shuffle=False, diagonal=False):
++            spot = (int(y), int(x))
++            if agent.glyphs[spot] not in G.BOULDER or level.objects[spot] not in PLAIN_FLOOR:
++                continue
++            attempt = (key, 'castle boulder', spot)
++            if self._stall_tries.get(attempt, 0) >= jf_config.STALL_MAX_TRIES:
++                continue
++            opened = np.zeros_like(level.walkable)
++            opened[spot] = True
++            if int((agent.bfs(open_mask=opened) >= 0).sum()) < reachable + 2:
++                continue
++            self._stall_tries[attempt] = self._stall_tries.get(attempt, 0) + 1
++            agent.log(f'CASTLE opening a boxed landing at {spot}')
++            self._dig_at_boulder(tool, spot)
++            return True
++        return False
++
+     _BOULDER_STUCK = ('in vain', 'Perhaps that', 'monster behind', 'You try to move', 'carrying too much to get through',
+                       'will not fit')
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..cd9a5c7 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "Samurai clears a boulder when boxed into a Castle landing",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
