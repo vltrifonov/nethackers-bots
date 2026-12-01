@@ -1,0 +1,60 @@
+diff --git a/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py b/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
+index 58db082..775c01b 100644
+--- a/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
++++ b/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
+@@ -586,9 +586,19 @@ class ExplorationLogic:
+             yield False
+             return
+ 
++        char = self.agent.character
++        dry_approach = char.role == char.RANGER and char.race == char.HUMAN and char.alignment == char.CHAOTIC
++        if dry_approach:
++            trap_mask.fill(False)
++            for trap_y, trap_x in trap_locations:
++                trap_mask[trap_y, trap_x] = True
+         trap_mask = cv2.dilate(trap_mask.astype(np.uint8), kernel=np.ones((3, 3))).astype(bool)
+         bfs = self.agent.bfs()
+-        trap_mask[self.agent.blstats.y, self.agent.blstats.x] = 0  # don't try to untrap when standing on it
++        position = (self.agent.blstats.y, self.agent.blstats.x)
++        if dry_approach:
++            trap_mask &= ~utils.isin(level.objects, G.TRAPS)
++        if not dry_approach or level.objects[position] not in G.FLOOR:
++            trap_mask[position] = False
+         trap_mask &= (bfs >= 0)
+         if not trap_mask.any():
+             yield False
+@@ -603,9 +613,8 @@ class ExplorationLogic:
+ 
+         closest_y, closest_x = trap_mask.nonzero()
+         target_y, target_x = closest_y[0], closest_x[0]
+-        assert target_y != self.agent.blstats.y or target_x != self.agent.blstats.x
+-
+-        self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 120, 0), is_path=True))
++        if (target_y, target_x) != position:
++            self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 120, 0), is_path=True))
+         for trap_y, trap_x in trap_locations:
+             if utils.adjacent((self.agent.blstats.y, self.agent.blstats.x), (trap_y, trap_x)):
+                 trap_glyph = level.objects[trap_y, trap_x]
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 4d36a31..e628c83 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9187109",
++  "name": "human-ranger-disarm-from-safe-floor",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dd6fad80a2881b82ef4f5d450dd9c99027e041a2",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
+@@ -45,6 +46,7 @@
+     "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
+   ],
+   "influences": [
++    "github.com/vltrifonov/nethackers-bots@475c8ecc92b35755f1944ba29412f12ccbf73c26",
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
+     "github.com/CleverShovel/nethacker@29ab0a7a56c47bcdc90548d726aa305ff3491023",
+     "github.com/CleverShovel/nethacker@9dc0822a3c90a39dad16684bd2014f611d0bebee",
