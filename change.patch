@@ -1,0 +1,118 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..a1be77a 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -908,6 +908,7 @@ class DiveLogic:
+         self._guard_weak_since = None      # turn the current Weak spell began (FAINT_GUARD_IDLE)
+         self._guard_hold_until = -1        # keep holding the faint guard's Elbereth until this turn (IDLE)
+         self._ranged_hit_turn = -10 ** 9   # last turn a missile, wand or ray hit us (RANGED_ON_ELB)
++        self._fire_breath_hit = self._fire_breath_cover_for = None
+         self._hold_squares = set()         # (level key, y, x) where a hold (faint guard, Elbereth rest) stood
+         self._durable_sq = {}              # DURABLE_ELBERETH: level key -> (y, x) of our engraved Elbereth there
+         self._durable_walk_blocked_until = -1
+@@ -1141,7 +1142,10 @@ class DiveLogic:
+             if start > len(hist):
+                 start = 0
+             self._ranged_seen = len(hist)
+-            m = self._RANGED_HIT.search(' '.join(hist[start:] + [agent.message]))
++            messages = ' '.join(hist[start:] + [agent.message])
++            m = self._RANGED_HIT.search(messages)
++            if 'blast of fire hits you!' in messages:
++                self._fire_breath_hit = (key, turn)
+             if m:
+                 if turn - self._ranged_hit_turn > jf_config.RANGED_BREAK_TURNS:
+                     agent.log(f'RANGED hit: holds and Elbereth waits off for {jf_config.RANGED_BREAK_TURNS} turns')
+@@ -3736,6 +3740,11 @@ class DiveLogic:
+                     if level.dungeon_number == Level.DUNGEONS_OF_DOOM and agent.blstats.depth >= 25:
+                         self.castle.on_bottom(key)
+             return
++        if what == 'breath_cover':
++            self._fire_breath_cover_for = self._fire_breath_hit
++            agent.log(f'DIVE stepping out of the fire breath line to {arg}')
++            agent.move(*arg)
++            return
+         if what == 'step':
+             agent.log(f'DIVE walking to dig at {arg}, hostiles at {[(m[3].mname, int(m[0])) for m in monsters[:3]]}')
+             start = (agent.blstats.y, agent.blstats.x)
+@@ -3875,6 +3884,9 @@ class DiveLogic:
+             gap = self._raven_gap_wait()
+             if gap is not None:
+                 return gap   # RAVEN_GAP: the ravens scatter from our Elbereth first
++            cover = self._fire_breath_cover(level, monsters)
++            if cover is not None:
++                return ('breath_cover', cover)
+             return ('dig', tool)
+         # standing on stairs, in a doorway, on a wetter square (Medusa-3's island): walk to the nearest
+         # square we can dig, a few steps at most
+@@ -3897,6 +3909,56 @@ class DiveLogic:
+                 return ('scare', spot)   # (counted when done: this also runs as a mere condition check)
+         return ('step', target)
+ 
++    # Native fire breath (and the Chromatic Dragon's random breath) uses linedup() in mthrowu.c.
++    _FIRE_BREATHERS = frozenset({'red naga', 'red dragon', 'hell hound pup', 'hell hound', 'Chromatic Dragon'})
++
++    def _fire_breath_cover(self, level, monsters):
++        """When fire has just interrupted the dive, dig from a safe square outside the next ray's line."""
++        agent = self.agent
++        bl = agent.blstats
++        hit = self._fire_breath_hit
++        char = agent.character
++        prop = char.prop
++        if char.role != Character.RANGER or char.race != Character.GNOME or hit is None or \
++                hit == self._fire_breath_cover_for or hit[0] != level.key() or \
++                not 0 <= bl.time - hit[1] <= jf_config.RANGED_BREAK_TURNS or \
++                3 * bl.hitpoints > bl.max_hitpoints or not agent._hurt_recently(2) or \
++                self.on_medusa_level() or self.below_medusa() or self._in_own_pit() or agent.in_pit() or \
++                prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph:
++            return None
++        here = int(bl.y), int(bl.x)
++        if getattr(agent, '_beartrap_at', None) == (*level.key(), *here):
++            return None
++        if (agent.inventory.engraving_below_me or '').lower() != 'elbereth' and \
++                any(utils.adjacent(here, (y, x)) for _, y, x, _, _ in monsters):
++            return None   # let the ordinary pick-axe strategy ward off the adjacent enemies first
++
++        def in_line(pos, monster):
++            dy, dx = abs(pos[0] - monster[0]), abs(pos[1] - monster[1])
++            return max(dy, dx) < 8 and (dy == 0 or dx == 0 or dy == dx)  # mthrowu.c: BOLT_LIM
++
++        def open_line(monster):
++            if not in_line(here, monster):
++                return False
++            dy, dx = monster[0] - here[0], monster[1] - here[1]
++            distance = max(abs(dy), abs(dx))
++            return all(level.objects[here[0] + dy * n // distance, here[1] + dx * n // distance] in PLAIN_FLOOR
++                       for n in range(1, distance))
++
++        breathers = [(int(y), int(x)) for _, y, x, mon, _ in monsters if mon.mname in self._FIRE_BREATHERS]
++        if not any(open_line(pos) for pos in breathers):
++            return None
++        candidates = []
++        for y, x in zip(*(agent.bfs() == 1).nonzero()):
++            pos = int(y), int(x)
++            if agent.glyphs[pos] not in PLAIN_FLOOR or agent.monster_tracker.monster_mask[pos] or \
++                    not self._diggable_spot(*pos) or any(in_line(pos, m) for m in breathers):
++                continue
++            nearest = min(max(abs(y - my), abs(x - mx)) for _, my, mx, _, _ in monsters)
++            if nearest > 1:
++                candidates.append((-nearest, pos))
++        return min(candidates)[1] if candidates else None
++
+     _EEL_GRAB = re.compile(r'(eel|kraken) swings itself around you|You cannot escape from the [a-z ]*(eel|kraken)')
+     _PYTHON_GRAB = re.compile(r'python swings itself around you|You cannot escape from the [a-z ]*python')   # PYTHON_HOLD
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..92b093b 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "gnome-ranger-fire-breath-cover",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
