@@ -1,0 +1,69 @@
+diff --git a/e1_hed_b81587/nhbot/agent.py b/e1_hed_b81587/nhbot/agent.py
+index eb05de8..a1c97c1 100644
+--- a/e1_hed_b81587/nhbot/agent.py
++++ b/e1_hed_b81587/nhbot/agent.py
+@@ -3339,7 +3339,21 @@ class Agent:
+             return False
+         hp_ratio = self.blstats.hitpoints / self.blstats.max_hitpoints
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+-        return self.blstats.energy >= 15 and low_hp
++        return self.blstats.energy >= 15 and (low_hp or self._needs_raven_sight_heal())
++
++    def _needs_raven_sight_heal(self):
++        # Extra healing restores sight as well as HP. A blind digger losing health
++        # quickly to the flock may have no turn left at the ordinary HP deficit.
++        bl = self.blstats
++        char = self.character
++        prop = char.prop
++        if char.role != Character.HEALER or char.race != Character.GNOME or \
++                not prop.blind or prop.confusion or prop.stun or prop.hallu or prop.polymorph or \
++                bl.hitpoints * 2 > bl.max_hitpoints:
++            return False
++        dive = self.global_logic.dive
++        return dive.on_medusa_level() and self.current_level().key() in dive._raven_levels and \
++            dive._fast_hp_loss() and bool(dive._near_hostiles(radius=1))
+ 
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+diff --git a/e2_hed_8e23ec/nhbot/agent.py b/e2_hed_8e23ec/nhbot/agent.py
+index eb05de8..a1c97c1 100644
+--- a/e2_hed_8e23ec/nhbot/agent.py
++++ b/e2_hed_8e23ec/nhbot/agent.py
+@@ -3339,7 +3339,21 @@ class Agent:
+             return False
+         hp_ratio = self.blstats.hitpoints / self.blstats.max_hitpoints
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+-        return self.blstats.energy >= 15 and low_hp
++        return self.blstats.energy >= 15 and (low_hp or self._needs_raven_sight_heal())
++
++    def _needs_raven_sight_heal(self):
++        # Extra healing restores sight as well as HP. A blind digger losing health
++        # quickly to the flock may have no turn left at the ordinary HP deficit.
++        bl = self.blstats
++        char = self.character
++        prop = char.prop
++        if char.role != Character.HEALER or char.race != Character.GNOME or \
++                not prop.blind or prop.confusion or prop.stun or prop.hallu or prop.polymorph or \
++                bl.hitpoints * 2 > bl.max_hitpoints:
++            return False
++        dive = self.global_logic.dive
++        return dive.on_medusa_level() and self.current_level().key() in dive._raven_levels and \
++            dive._fast_hp_loss() and bool(dive._near_hostiles(radius=1))
+ 
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..c34d4b4 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Healer extra healing against raven blindness",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
