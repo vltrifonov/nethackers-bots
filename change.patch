@@ -1,0 +1,40 @@
+diff --git a/e0_base_dee75b/pf_pa_5c1186c/agent.py b/e0_base_dee75b/pf_pa_5c1186c/agent.py
+index 77e71a5..d270e64 100644
+--- a/e0_base_dee75b/pf_pa_5c1186c/agent.py
++++ b/e0_base_dee75b/pf_pa_5c1186c/agent.py
+@@ -1858,6 +1858,18 @@ class Agent:
+         return (self.blstats.y, self.blstats.x) != self._forbidden_engrave_position
+ 
+     def engrave(self, text):
++        bl = self.blstats
++        if text == 'Elbereth' and self.character.role == Character.ROGUE and bl.hitpoints < 0.6 * bl.max_hitpoints:
++            pos = (int(bl.y), int(bl.x))
++            visible = [(m[3].mname,int(m[1]),int(m[2])) for m in self.get_visible_monsters()]
++            if any(name == 'giant mimic' and max(abs(y-pos[0]),abs(x-pos[1])) <= 1 for name,y,x in visible):
++                level = self.current_level()
++                dis = self.bfs()
++                near = [(int(y),int(x),int(dis[y,x]),int(level.objects[y,x]),int(self.glyphs[y,x]),
++                         bool(self.monster_tracker.monster_mask[y,x])) for y,x in self.neighbors(*pos,shuffle=False)]
++                self.log(f'ROGUE MIMIC DIAG pos={pos} options={near} threats={visible} pit={self.in_pit()} '
++                         f'shop={bool(level.shop[pos])} ward={self.inventory.engraving_below_me!r} '
++                         f'msg={(self.message or "")[:150]!r}')
+         assert '\r' not in text
+         ret = False
+ 
+@@ -2444,6 +2456,16 @@ class Agent:
+         self.inventory.unreachable_items_until[self.inventory._here()] = self.blstats.time + 5000
+ 
+     def _fight2_perform_action(self, best_action, wait_counter):
++        if best_action[0] == 'melee' and self.character.role == Character.ROGUE:
++            bl = self.blstats
++            pos = (int(bl.y),int(bl.x))
++            visible = [(m[3].mname,int(m[1]),int(m[2])) for m in self.get_visible_monsters()]
++            if any(name == 'earth elemental' and max(abs(y-pos[0]),abs(x-pos[1])) == 1 for name,y,x in visible):
++                markers=[(i.text,i.uses,i.status,i.shop_status) for i in self.inventory.items
++                         if i.is_unambiguous() and i.object.name == 'magic marker']
++                self.log(f'ROGUE MARKER DIAG pos={pos} targets={visible} markers={markers!r} '
++                         f'pit={self.in_pit()} ward={self.inventory.engraving_below_me!r} '
++                         f'msg={(self.message or "")[:100]!r}')
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+             target_y, target_x = self.blstats.y + dy, self.blstats.x + dx
