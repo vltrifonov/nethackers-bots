@@ -1,0 +1,25 @@
+diff --git a/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py b/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
+index 58db082..541a217 100644
+--- a/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
++++ b/e0_base_dee75b/nhbot_ranger_a687_enchant/exploration_logic.py
+@@ -605,6 +605,20 @@ class ExplorationLogic:
+         target_y, target_x = closest_y[0], closest_x[0]
+         assert target_y != self.agent.blstats.y or target_x != self.agent.blstats.x
+ 
++        char = self.agent.character
++        if char.role == char.RANGER and char.race == char.HUMAN and char.alignment == char.CHAOTIC and \
++                self.agent.blstats.depth >= 20:
++            position = (int(self.agent.blstats.y), int(self.agent.blstats.x))
++            target = (int(target_y), int(target_x))
++            eligible = tuple((int(y), int(x)) for y, x in trap_locations)
++            nearby = [p for p in eligible if utils.adjacent(target, p)]
++            key = (level.key(), position, target, eligible)
++            seen = self.__dict__.setdefault('_untrap_diagnostic_seen', set())
++            if key not in seen and len(seen) < 30:
++                seen.add(key)
++                self.agent.log(f'UNTRAP_ELIGIBILITY_CONTEXT pos={position} target={target} eligible={eligible} '
++                               f'eligible_adjacent={nearby} target_terrain={level.objects[target]} '
++                               f'walkable={level.walkable[target]} distance={bfs[target]}')
+         self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 120, 0), is_path=True))
+         for trap_y, trap_x in trap_locations:
+             if utils.adjacent((self.agent.blstats.y, self.agent.blstats.x), (trap_y, trap_x)):
