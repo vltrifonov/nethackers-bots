@@ -1,0 +1,466 @@
+[s38 t1 d1 0:1 xl1 hp12/12] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(13), np.int64(73)) acts=[SPACE:10 ESC:3 W:3 LOOK:3 AUTOPICKUP:2] gotos=[]
+[s38 t1 d1 0:1 xl1 hp12/12] DIVE level (np.int64(0), np.int64(1)) depth 1
+[s397 t196 d1 0:1 xl1 hp12/12] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2683, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 788, in eat
+    raise AgentPanic('no such food is lying here')
+pf_v36.exceptions.AgentPanic: no such food is lying here
+
+[s547 t276 d1 0:1 xl1 hp10/12] PANIC AgentPanic: no such food is lying here
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2683, in eat_corpses_from_ground
+    self.inventory.eat(item)
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 788, in eat
+    raise AgentPanic('no such food is lying here')
+pf_v36.exceptions.AgentPanic: no such food is lying here
+
+[s879 t503 d1 0:1 xl1 hp12/12] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(8), np.int64(30)) acts=[SEARCH:240 W:111 E:62 SPACE:59 SW:43] gotos=[open_visit_search(3, 30):15 open_visit_search(4, 51):8 open_visit_search(12, 21):6]
+[s896 t527 d1 0:1 xl1 hp12/12] PANIC AgentPanic: agent position do not match after "move": expected (3, 34), got (4, 34)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 290, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_v36/exploration_logic.py", line 490, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (3, 34), got (4, 34)
+
+[s1247 t869 d1 0:1 xl1 hp12/12] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 537, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 180, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 613, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 624, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 150, in f
+    raise AgentPanic('items below me changed')
+pf_v36.exceptions.AgentPanic: items below me changed
+
+[s1367 t933 d1 0:1 xl1 hp12/12] PANIC AgentPanic: agent position do not match after "move": expected (17, 24), got (16, 24)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2667, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (17, 24), got (16, 24)
+
+[s1422 t937 d1 0:1 xl1 hp9/12] RANGED hit: holds and Elbereth waits off for 8 turns
+[s1437 t942 d1 0:1 xl1 hp8/12] PANIC AgentPanic: agent position do not match after "move": expected (17, 27), got (17, 28)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2336, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2407, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (17, 27), got (17, 28)
+
+[s1574 t1000 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(12), np.int64(36)) acts=[SEARCH:115 NUM_5:91 SPACE:88 W:63 LOOK:42] gotos=[_fight2_perform_action(17, 25):3 open_visit_search(3, 26):2 open_visit_search(3, 25):2]
+[s1575 t1001 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (12, 37), got (12, 36)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 290, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_v36/exploration_logic.py", line 490, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (12, 37), got (12, 36)
+
+[s1669 t1056 d1 0:1 xl2 hp20/21] PANIC AgentPanic: agent position do not match after "move": expected (7, 43), got (8, 44)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 68, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2667, in eat_corpses_from_ground
+    self.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 255, 0), is_path=True))
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (7, 43), got (8, 44)
+
+[s1883 t1259 d1 0:1 xl2 hp21/21] PRAY hp=21/21 hunger=3 gap=None reason=None model[ok200=1.00 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14 p_answered=1.00]
+[s1888 t1262 d1 0:1 xl2 hp21/21] PRAY result ok model[ok200=0.22 naughty=0.00 ugangr=0.00 luck>=0=1.00 record=14] prayers=1 failures=0
+[s2064 t1414 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (18, 22), got (18, 21)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2336, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2481, in _fight2_perform_action
+    self.go_to(target_y, target_x, stop_one_before=True, max_steps=1,
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (18, 22), got (18, 21)
+
+[s2179 t1503 d1 0:1 xl2 hp21/21] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(3), np.int64(43)) acts=[SEARCH:138 NUM_5:90 W:51 SPACE:49 E:43] gotos=[open_visit_search(14, 48):3 _fight2_perform_action(11, 44):3 open_visit_search(18, 22):3]
+[s2271 t1593 d1 0:1 xl2 hp21/21] PANIC AgentPanic: agent position do not match after "move": expected (7, 52), got (7, 53)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 301, in preempt
+    next(iterator)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2336, in fight2
+    wait_counter = self._fight2_perform_action(best_action, wait_counter)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2407, in _fight2_perform_action
+    self.move(target_y, target_x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (7, 52), got (7, 53)
+
+[s2298 t1594 d1 0:1 xl2 hp20/21] RANGED hit: holds and Elbereth waits off for 8 turns
+[s2383 t1643 d1 0:1 xl3 hp23/23] DIVE_PRAYER_GAP waiting: 381 turns since the last prayer, hunger 1, food 2450
+[s2724 t2000 d1 0:1 xl3 hp23/23] STATUS milestone=BE_ON_FIRST_LEVEL diving=False hunger=1 pos=(np.int64(8), np.int64(66)) acts=[SEARCH:120 NUM_5:90 E:44 SPACE:44 W:36] gotos=[open_visit_search(1, 50):4 open_visit_search(2, 50):3 open_visit_search(7, 54):3]
+[s2757 t2012 d1 0:1 xl3 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (9, 67), got (9, 66)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 144, in f
+    return agent.preempt(strategies, self, first_func=f2, continue_after_preemption=continue_after_preemption)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 290, in preempt
+    val = f()
+          ^^^
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 139, in f2
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_v36/exploration_logic.py", line 490, in open_visit_search
+    self.agent.go_to(target_y, target_x, fast=fast_go_to, debug_tiles_args=dict(
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (9, 67), got (9, 66)
+
+[s2793 t2028 d1 0:1 xl3 hp23/23] PANIC AgentPanic: items below me changed
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 537, in get_items_below_me
+    with self.agent.atom_operation():
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 180, in atom_operation
+    self.update_state()
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 613, in update_state
+    self.call_update_functions()
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 624, in call_update_functions
+    func()
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 150, in f
+    raise AgentPanic('items below me changed')
+pf_v36.exceptions.AgentPanic: items below me changed
+
+[s2852 t2062 d1 0:1 xl3 hp23/23] DIVE_PRAYER_GAP waited 419 turns (gap 800, hunger 1)
+[s2852 t2062 d1 0:1 xl3 hp23/23] DIVE phase starts (milestone BE_ON_FIRST_LEVEL)
+[s2852 t2062 d1 0:1 xl3 hp23/23] DIVE task descend
+[s2852 t2062 d1 0:1 xl3 hp23/23] DIVE stuck in task 'descend' on level (np.int64(0), np.int64(1)) for 2061 turns; up stairs (y,x,dist)=[(13, 73, 10)]
+
+
+                                                  #            -----------
+               ----------------            -------|--          |.........|
+              #................############......[..|   #######..........|
+              #|..............| ###`####  #|........-####      |.........|
+             ##|..............|##         #|....[...|  ########..%.......|
+ -------- #### --.-------------#          #-----.--.- ##       ---------.-
+ |......| #      ###          ##          ##############                #
+ |.......##        #         ##           #####[#      ########d#@#     #
+ |......|          #         #           ##   #                   ##### #
+ |.....%|          ###       #         ###  ###                       ####
+ |......-###         #      ##         #----|-----                    -*-.-
+ --------         ---.----         #####-........|                    |...|
+                  |......-####`#########|........|                    |..<|
+                  |......|        ##    |........|                    |...|
+                  |......|      ###     |........|                    |...|
+                  |......|      #       |.......>|                    |...|
+                  |......-#######       |........|                    -----
+                  |......|              ----------
+                  --------
+
+Agent the Field Worker         St:13 Dx:11 Co:11 In:14 Wi:18 Ch:9 Neutral S:177
+Dlvl:1 $:5 HP:23(23) Pw:14(14) AC:8 Xp:3/43 T:2062
+[s2852 t2062 d1 0:1 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (alternate weapon; not wielded)' (try 1)
+[s2862 t2066 d1 0:1 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s2876 t2083 d2 0:2 xl3 hp23/23] DIVE fell through a trap door at (np.int64(8), np.int64(65)) on (np.int64(0), np.int64(1)); remembered
+[s2876 t2083 d2 0:2 xl3 hp23/23] DIVE level (np.int64(0), np.int64(2)) depth 2
+[s2876 t2083 d2 0:2 xl3 hp23/23] DIVE digging out, hostiles at [('jackal', 2)]
+[s2876 t2083 d2 0:2 xl3 hp23/23] DIVE Elbereth before digging: ['jackal']
+[s2892 t2084 d2 0:2 xl3 hp23/23] DIVE digging out, hostiles at [('jackal', 1)]
+[s2892 t2084 d2 0:2 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s2897 t2087 d2 0:2 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s2913 t2088 d2 0:2 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s2923 t2106 d3 0:3 xl3 hp23/23] DIVE fell through a trap door at (np.int64(7), np.int64(59)) on (np.int64(0), np.int64(2)); remembered
+[s2923 t2106 d3 0:3 xl3 hp23/23] DIVE level (np.int64(0), np.int64(3)) depth 3
+[s2923 t2106 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 4)]
+[s2923 t2106 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging: ['iguana']
+[s2937 t2107 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 3)]
+[s2937 t2107 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging: ['iguana']
+[s2953 t2107 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 3)]
+[s2953 t2107 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging: ['iguana']
+[s2971 t2108 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 3)]
+[s2971 t2108 d3 0:3 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s2976 t2112 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 1)]
+[s2976 t2112 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['iguana']
+[s2990 t2112 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 1)]
+[s2990 t2112 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['iguana']
+[s3008 t2113 d3 0:3 xl3 hp23/23] DIVE digging out, hostiles at [('iguana', 1)]
+[s3008 t2113 d3 0:3 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['iguana']
+[s3026 t2113 d3 0:3 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3033 t2130 d4 0:4 xl3 hp23/23] DIVE fell through a trap door at (np.int64(8), np.int64(30)) on (np.int64(0), np.int64(3)); remembered
+[s3033 t2130 d4 0:4 xl3 hp23/23] DIVE level (np.int64(0), np.int64(4)) depth 4
+[s3033 t2130 d4 0:4 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3036 t2133 d4 0:4 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3048 t2145 d4 0:4 xl3 hp23/23] DIVE digging out, hostiles at [('cave spider', 1)]
+[s3048 t2145 d4 0:4 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['cave spider']
+[s3064 t2146 d4 0:4 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3070 t2149 d5 0:5 xl3 hp23/23] DIVE fell through a trap door at (np.int64(4), np.int64(32)) on (np.int64(0), np.int64(4)); remembered
+[s3070 t2149 d5 0:5 xl3 hp23/23] DIVE level (np.int64(0), np.int64(5)) depth 5
+[s3070 t2149 d5 0:5 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3073 t2153 d5 0:5 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3081 t2169 d6 0:6 xl3 hp23/23] DIVE fell through a trap door at (np.int64(7), np.int64(55)) on (np.int64(0), np.int64(5)); remembered
+[s3081 t2169 d6 0:6 xl3 hp23/23] DIVE level (np.int64(0), np.int64(6)) depth 6
+[s3081 t2169 d6 0:6 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3084 t2173 d6 0:6 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3090 t2180 d6 0:6 xl3 hp23/23] DIVE digging out, hostiles at [('jackal', 1)]
+[s3090 t2180 d6 0:6 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['jackal']
+[s3106 t2181 d6 0:6 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3113 t2193 d7 0:7 xl3 hp23/23] DIVE fell through a trap door at (np.int64(5), np.int64(19)) on (np.int64(0), np.int64(6)); remembered
+[s3113 t2193 d7 0:7 xl3 hp23/23] DIVE level (np.int64(0), np.int64(7)) depth 7
+[s3113 t2193 d7 0:7 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3122 t2196 d7 0:7 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3127 t2213 d8 0:8 xl3 hp23/23] DIVE fell through a trap door at (np.int64(13), np.int64(26)) on (np.int64(0), np.int64(7)); remembered
+[s3127 t2213 d8 0:8 xl3 hp23/23] DIVE level (np.int64(0), np.int64(8)) depth 8
+[s3127 t2213 d8 0:8 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3130 t2217 d8 0:8 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3135 t2233 d9 0:9 xl3 hp23/23] DIVE fell through a trap door at (np.int64(16), np.int64(75)) on (np.int64(0), np.int64(8)); remembered
+[s3135 t2233 d9 0:9 xl3 hp23/23] DIVE level (np.int64(0), np.int64(9)) depth 9
+[s3135 t2233 d9 0:9 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3138 t2237 d9 0:9 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3149 t2253 d10 0:10 xl3 hp23/23] DIVE fell through a trap door at (np.int64(8), np.int64(15)) on (np.int64(0), np.int64(9)); remembered
+[s3149 t2253 d10 0:10 xl3 hp23/23] DIVE level (np.int64(0), np.int64(10)) depth 10
+[s3149 t2253 d10 0:10 xl3 hp23/23] POWER kit at depth 10 XL 3 AC 8: P(passage)=0.00 certain=0 steps=0 scare_known=0 P(scare among candidates)=0.00 door_tools=0
+[s3149 t2253 d10 0:10 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3152 t2256 d10 0:10 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3161 t2273 d11 0:11 xl3 hp23/23] DIVE fell through a trap door at (np.int64(15), np.int64(32)) on (np.int64(0), np.int64(10)); remembered
+[s3161 t2273 d11 0:11 xl3 hp23/23] DIVE level (np.int64(0), np.int64(11)) depth 11
+[s3161 t2273 d11 0:11 xl3 hp23/23] DIVE digging out, hostiles at [('killer bee', 1), ('killer bee', 2), ('killer bee', 2)]
+[s3161 t2273 d11 0:11 xl3 hp23/23] DIVE Elbereth before digging: ['killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'killer bee', 'queen bee', 'killer bee']
+[s3177 t2274 d11 0:11 xl3 hp23/23] DIVE digging out, hostiles at [('killer bee', 1), ('killer bee', 2), ('killer bee', 2)]
+[s3177 t2274 d11 0:11 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3181 t2279 d11 0:11 xl3 hp23/23] DIVE digging out, hostiles at [('killer bee', 1), ('killer bee', 2), ('killer bee', 2)]
+[s3181 t2279 d11 0:11 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['killer bee', 'killer bee', 'killer bee']
+[s3197 t2279 d11 0:11 xl3 hp23/23] DIVE digging out, hostiles at [('killer bee', 1), ('killer bee', 2), ('killer bee', 2)]
+[s3197 t2279 d11 0:11 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3208 t2295 d12 0:12 xl3 hp23/23] DIVE fell through a trap door at (np.int64(18), np.int64(46)) on (np.int64(0), np.int64(11)); remembered
+[s3208 t2295 d12 0:12 xl3 hp23/23] DIVE level (np.int64(0), np.int64(12)) depth 12
+[s3208 t2295 d12 0:12 xl3 hp23/23] DIVE quest portal level detected: (np.int64(0), np.int64(12))
+[s3208 t2295 d12 0:12 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3226 t2305 d12 0:12 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3234 t2322 d13 0:13 xl3 hp23/23] DIVE fell through a trap door at (np.int64(6), np.int64(37)) on (np.int64(0), np.int64(12)); remembered
+[s3234 t2322 d13 0:13 xl3 hp23/23] DIVE level (np.int64(0), np.int64(13)) depth 13
+[s3234 t2322 d13 0:13 xl3 hp23/23] DIVE digging out, hostiles at [('lizard', 1)]
+[s3234 t2322 d13 0:13 xl3 hp23/23] DIVE Elbereth before digging: ['lizard']
+[s3250 t2323 d13 0:13 xl3 hp23/23] DIVE digging out, hostiles at [('lizard', 2)]
+[s3250 t2323 d13 0:13 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3254 t2328 d13 0:13 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3270 t2328 d13 0:13 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3281 t2347 d14 0:14 xl3 hp23/23] DIVE fell through a trap door at (np.int64(15), np.int64(9)) on (np.int64(0), np.int64(13)); remembered
+[s3281 t2347 d14 0:14 xl3 hp23/23] DIVE level (np.int64(0), np.int64(14)) depth 14
+[s3281 t2347 d14 0:14 xl3 hp23/23] DIVE digging out, hostiles at [('hill orc', -1)]
+[s3281 t2347 d14 0:14 xl3 hp23/23] DIVE Elbereth before digging: ['hill orc']
+[s3297 t2348 d14 0:14 xl3 hp23/23] DIVE digging out, hostiles at [('hill orc', 2)]
+[s3297 t2348 d14 0:14 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3301 t2351 d14 0:14 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3317 t2351 d14 0:14 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3333 t2366 d15 0:15 xl3 hp23/23] DIVE fell through a trap door at (np.int64(3), np.int64(45)) on (np.int64(0), np.int64(14)); remembered
+[s3333 t2366 d15 0:15 xl3 hp23/23] DIVE level (np.int64(0), np.int64(15)) depth 15
+[s3333 t2366 d15 0:15 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3339 t2371 d15 0:15 xl3 hp23/23] DIVE digging out, hostiles at [('rust monster', 1)]
+[s3339 t2371 d15 0:15 xl3 hp23/23] DIVE Elbereth before digging: ['rust monster']
+[s3354 t2371 d15 0:15 xl3 hp23/23] DIVE digging out, hostiles at [('rust monster', 1)]
+[s3354 t2371 d15 0:15 xl3 hp23/23] DIVE Elbereth before digging: ['rust monster']
+[s3372 t2372 d15 0:15 xl3 hp23/23] DIVE digging out, hostiles at [('rust monster', 1)]
+[s3372 t2372 d15 0:15 xl3 hp23/23] DIVE Elbereth before digging: ['rust monster']
+[s3390 t2373 d15 0:15 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3397 t2389 d16 0:16 xl3 hp23/23] DIVE fell through a trap door at (np.int64(10), np.int64(12)) on (np.int64(0), np.int64(15)); remembered
+[s3397 t2389 d16 0:16 xl3 hp23/23] DIVE level (np.int64(0), np.int64(16)) depth 16
+[s3397 t2389 d16 0:16 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3400 t2395 d16 0:16 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3406 t2406 d16 0:16 xl3 hp23/23] DIVE digging out, hostiles at [('giant zombie', 1)]
+[s3406 t2406 d16 0:16 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['giant zombie']
+[s3424 t2407 d16 0:16 xl3 hp23/23] DIVE digging out, hostiles at [('giant zombie', 1)]
+[s3424 t2407 d16 0:16 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3430 t2415 d17 0:17 xl3 hp23/23] DIVE fell through a trap door at (np.int64(10), np.int64(46)) on (np.int64(0), np.int64(16)); remembered
+[s3430 t2415 d17 0:17 xl3 hp23/23] DIVE level (np.int64(0), np.int64(17)) depth 17
+[s3430 t2415 d17 0:17 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3439 t2418 d17 0:17 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3444 t2433 d18 0:18 xl3 hp23/23] DIVE fell through a trap door at (np.int64(5), np.int64(27)) on (np.int64(0), np.int64(17)); remembered
+[s3444 t2433 d18 0:18 xl3 hp23/23] DIVE level (np.int64(0), np.int64(18)) depth 18
+[s3444 t2433 d18 0:18 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3447 t2437 d18 0:18 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3453 t2444 d18 0:18 xl3 hp23/23] DIVE digging out, hostiles at [('tiger', 1)]
+[s3453 t2444 d18 0:18 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['tiger']
+[s3469 t2445 d18 0:18 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3475 t2455 d19 0:19 xl3 hp23/23] DIVE fell through a trap door at (np.int64(3), np.int64(24)) on (np.int64(0), np.int64(18)); remembered
+[s3475 t2455 d19 0:19 xl3 hp23/23] DIVE level (np.int64(0), np.int64(19)) depth 19
+[s3475 t2455 d19 0:19 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3478 t2459 d19 0:19 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3489 t2476 d20 0:20 xl3 hp23/23] DIVE fell through a trap door at (np.int64(13), np.int64(2)) on (np.int64(0), np.int64(19)); remembered
+[s3489 t2476 d20 0:20 xl3 hp23/23] DIVE level (np.int64(0), np.int64(20)) depth 20
+[s3489 t2476 d20 0:20 xl3 hp23/23] POWER kit at depth 20 XL 3 AC 9: P(passage)=0.00 certain=0 steps=0 scare_known=0 P(scare among candidates)=0.00 door_tools=0
+[s3489 t2476 d20 0:20 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3492 t2480 d20 0:20 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3497 t2494 d21 0:21 xl3 hp23/23] DIVE fell through a trap door at (np.int64(13), np.int64(14)) on (np.int64(0), np.int64(20)); remembered
+[s3497 t2494 d21 0:21 xl3 hp23/23] DIVE level (np.int64(0), np.int64(21)) depth 21
+[s3497 t2494 d21 0:21 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3500 t2500 d21 0:21 xl3 hp23/23] STATUS milestone=BE_ON_FIRST_LEVEL diving=True hunger=1 pos=(np.int64(8), np.int64(29)) acts=[SPACE:164 EAT:99 LOOK:67 APPLY:53 DOWN:45] gotos=[open_visit_search(9, 67):2 open_visit_search(8, 64):2 eat_corpses_from_ground(8, 65):1]
+[s3500 t2500 d21 0:21 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3506 t2512 d21 0:21 xl3 hp23/23] DIVE digging out, hostiles at [('shocking sphere', 1)]
+[s3506 t2512 d21 0:21 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['shocking sphere']
+[s3522 t2512 d21 0:21 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3531 t2518 d22 0:22 xl3 hp23/23] DIVE fell through a trap door at (np.int64(8), np.int64(29)) on (np.int64(0), np.int64(21)); remembered
+[s3531 t2518 d22 0:22 xl3 hp23/23] DIVE level (np.int64(0), np.int64(22)) depth 22
+[s3531 t2518 d22 0:22 xl3 hp23/23] DIVE digging out, hostiles at [('chickatrice', 4)]
+[s3531 t2518 d22 0:22 xl3 hp23/23] DIVE Elbereth before digging: ['chickatrice']
+[s3545 t2519 d22 0:22 xl3 hp23/23] DIVE digging out, hostiles at [('chickatrice', 4)]
+[s3545 t2519 d22 0:22 xl3 hp23/23] DIVE Elbereth before digging: ['chickatrice']
+[s3561 t2520 d22 0:22 xl3 hp23/23] DIVE digging out, hostiles at [('chickatrice', 4)]
+[s3561 t2520 d22 0:22 xl3 hp23/23] DIVE Elbereth before digging: ['chickatrice']
+[s3579 t2521 d22 0:22 xl3 hp23/23] DIVE digging out, hostiles at [('chickatrice', 4)]
+[s3579 t2521 d22 0:22 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3584 t2525 d22 0:22 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3600 t2526 d22 0:22 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3615 t2542 d23 0:23 xl3 hp23/23] DIVE Medusa level detected: (np.int64(0), np.int64(23)) depth 23
+[s3615 t2542 d23 0:23 xl3 hp23/23] DIVE fell through a trap door at (np.int64(12), np.int64(20)) on (np.int64(0), np.int64(22)); remembered
+[s3615 t2542 d23 0:23 xl3 hp23/23] DIVE level (np.int64(0), np.int64(23)) depth 23
+[s3615 t2542 d23 0:23 xl3 hp23/23] DIVE walking to dig at (16, 6), hostiles at [('quasit', 3), ('baby blue dragon', 7), ('ogre lord', 12)]
+[s3616 t2543 d23 0:23 xl3 hp23/23] DIVE digging out, hostiles at [('quasit', 1), ('baby blue dragon', 5), ('ogre lord', 10)]
+[s3616 t2543 d23 0:23 xl3 hp23/23] DIVE Elbereth before digging: ['quasit', 'baby blue dragon']
+[s3634 t2543 d23 0:23 xl3 hp23/23] DIVE digging out, hostiles at [('quasit', 2), ('baby blue dragon', 4), ('ogre lord', 9)]
+[s3634 t2543 d23 0:23 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3639 t2547 d23 0:23 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3653 t2548 d23 0:23 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3671 t2548 d23 0:23 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3679 t2565 d24 0:24 xl3 hp23/23] DIVE fell through a trap door at (np.int64(16), np.int64(6)) on (np.int64(0), np.int64(23)); remembered
+[s3679 t2565 d24 0:24 xl3 hp23/23] DIVE level (np.int64(0), np.int64(24)) depth 24
+[s3679 t2565 d24 0:24 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3682 t2569 d24 0:24 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3688 t2573 d24 0:24 xl3 hp23/23] DIVE digging out, hostiles at [('rock mole', 1)]
+[s3688 t2573 d24 0:24 xl3 hp23/23] DIVE Elbereth before digging in the pit: ['rock mole']
+[s3704 t2574 d24 0:24 xl3 hp23/23] DIVE digging out, hostiles at [('rock mole', 1)]
+[s3704 t2574 d24 0:24 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3711 t2587 d25 0:25 xl3 hp23/23] DIVE fell through a trap door at (np.int64(3), np.int64(2)) on (np.int64(0), np.int64(24)); remembered
+[s3711 t2587 d25 0:25 xl3 hp23/23] DIVE level (np.int64(0), np.int64(25)) depth 25
+[s3711 t2587 d25 0:25 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 1)
+[s3717 t2588 d25 0:25 xl3 hp23/23] DIVE digging out, hostiles at [('black pudding', 2)]
+[s3717 t2588 d25 0:25 xl3 hp23/23] DIVE Elbereth before digging: ['black pudding']
+[s3733 t2589 d25 0:25 xl3 hp23/23] DIVE digging out, hostiles at [('black pudding', 2)]
+[s3733 t2589 d25 0:25 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 2)
+[s3739 t2592 d25 0:25 xl3 hp23/23] DIVE Elbereth before digging in the pit: []
+[s3755 t2592 d25 0:25 xl3 hp23/23] DIVE digging down with 'a +0 pick-axe (weapon in hand)' (try 3)
+[s3767 t2593 d25 0:25 xl3 hp23/23] DIVE floor here cannot be dug through ('You start digging downward.  The floor here is too hard to dig in. You hear a door crash open.')
+[s3767 t2593 d25 0:25 xl3 hp23/23] DIVE bottom reached at depth 25; inventory: $ - 5 gold pieces; a - a +2 bullwhip (alternate weapon; not wielded); b - an uncursed +0 leather jacket (being worn); d - 2 uncursed food rations; e - a +0 pick-axe (weapon in hand); f - a tinning kit (0:54); h - an empty uncursed sack named #0; i - an uncursed tin opener; j - a carrot; l - a thoroughly rusty +0 iron skull cap (being worn); m - 3 crude daggers (at the ready)
+[s3767 t2593 d25 0:25 xl3 hp23/23] POWER passage plan at depth 25 AC 9: nothing
+[s3767 t2593 d25 0:25 xl3 hp23/23] CASTLE level detected: (np.int64(0), np.int64(25)) (depth 25)
+[s3767 t2593 d25 0:25 xl3 hp23/23] DIVE task castle passage
+[s3767 t2593 d25 0:25 xl3 hp23/23] CASTLE arrival pos=(np.int64(-2), np.int64(1)) plan=[] cold=False inv: 5 gold pieces; a +2 bullwhip (alternate weapon; not wielded); an uncursed +0 leather jacket (being worn); 2 uncursed food rations; a +0 pick-axe (weapon in hand); a tinning kit (0:54); an empty uncursed sack named #0; an uncursed tin opener; a carrot; a thoroughly rusty +0 iron skull cap (being worn); 3 crude daggers (at the ready)
+[s3767 t2593 d25 0:25 xl3 hp23/23] CASTLE giving up: nothing that crosses water
+[s3767 t2593 d25 0:25 xl3 hp23/23] DIVE task descend
+[s3773 t2595 d25 0:25 xl3 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (5, 6), got (4, 6)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 1401, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (5, 6), got (4, 6)
+
+[s3804 t2596 d25 0:25 xl3 hp23/23] PANIC AgentPanic: agent position do not match after "move": expected (5, 6), got (4, 6)
+Traceback (most recent call last):
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 165, in f
+    next(gen)
+  File "/sol/e0_base_dee75b/pf_v36/strategy.py", line 100, in f
+    next(v1)
+  File "/sol/e0_base_dee75b/pf_v36/utils.py", line 134, in f
+    next(it)
+  File "/sol/e0_base_dee75b/pf_v36/item/inventory.py", line 1401, in check_items
+    self.agent.go_to(target_y, target_x, debug_tiles_args=dict(color=(255, 0, 255), is_path=True))
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 2072, in go_to
+    self.move(y, x)
+  File "/sol/e0_base_dee75b/pf_v36/agent.py", line 1781, in move
+    raise AgentPanic(f'agent position do not match after "move": '
+pf_v36.exceptions.AgentPanic: agent position do not match after "move": expected (5, 6), got (4, 6)
+
+[s3900 t2644 d25 0:25 xl3 hp11/23] ELBERETH rest start: ['black pudding']
+[s3931 t2647 d25 0:25 xl3 hp12/23] DIVE task rest
+[s3946 t2692 d25 0:25 xl3 hp17/23] DIVE task descend
