@@ -1,0 +1,35 @@
+diff --git a/e0_base_dee75b/nhbot_v2/castle_cross.py b/e0_base_dee75b/nhbot_v2/castle_cross.py
+index 0e77295..267ea96 100644
+--- a/e0_base_dee75b/nhbot_v2/castle_cross.py
++++ b/e0_base_dee75b/nhbot_v2/castle_cross.py
+@@ -1505,6 +1505,30 @@ def _melee_adjacent(castle):
+     near = _adjacent_land_hostiles(castle)
+     if not near:
+         return False
++    try:
++        guard = agent.global_logic.mino
++        if len(near) == 1 and near[0][3].mname == 'minotaur' and guard._frozen(near[0]) and \
++                not castle._tries.get('traced_frozen_mino_route'):
++            castle._tries['traced_frozen_mino_route'] = True
++            native_tries = castle._tries
++            try:
++                castle._tries = native_tries.copy()
++                planned = cl_route(castle)
++            finally:
++                castle._tries = native_tries
++            level = agent.current_level()
++            dis = agent.bfs()
++            tiles = []
++            for y, x in agent.neighbors(bl.y, bl.x, shuffle=False):
++                glyph = int(agent.glyphs[y, x])
++                tiles.append((int(y), int(x), glyph, int(level.objects[y, x]), bool(level.seen[y, x]),
++                              bool(level.walkable[y, x]), int(dis[y, x]),
++                              bool(agent.monster_tracker.monster_mask[y, x])))
++            _log(castle, f'FROZEN MINO ROUTE TRACE pos={castle._pos()} '
++                 f'sleeper={(int(near[0][1]), int(near[0][2]))} native={planned} '
++                 f'neighbors[y,x,glyph,terrain,seen,walkable,bfs,occupied]={tiles}')
++    except Exception as error:
++        _log(castle, f'FROZEN MINO ROUTE TRACE unavailable: {error}')
+     if not castle._tries.get('wielded'):
+         castle._tries['wielded'] = 1
+         if agent.wield_best_melee_weapon():
