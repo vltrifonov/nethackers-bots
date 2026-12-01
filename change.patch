@@ -1,0 +1,45 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index f8855dc..7bb4799 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -2800,6 +2800,18 @@ class Agent:
+         return self.inventory.items.gloves is None and self.inventory.items.main_hand is None
+ 
+     def _fight2_perform_action(self, best_action, wait_counter):
++        if best_action[0] == 'melee' and self.character.role == Character.CAVEMAN:
++            bl = self.blstats
++            pos = (int(bl.y),int(bl.x))
++            visible = [(m[3].mname,int(m[1]),int(m[2])) for m in self.get_visible_monsters()]
++            if any(name == 'elf-lord' and max(abs(y-pos[0]),abs(x-pos[1])) <= 4 for name,y,x in visible):
++                level = self.current_level()
++                dis = self.bfs()
++                near = [(int(y),int(x),int(dis[y,x]),int(level.objects[y,x]),int(self.glyphs[y,x]),
++                         bool(self.monster_tracker.monster_mask[y,x])) for y,x in self.neighbors(*pos,shuffle=False)]
++                self.log(f'CAV ELF DIAG at={pos} planned={best_action[:3]} near={near} threats={visible} '
++                         f'pit={self.in_pit()} main={getattr(self.inventory.items.main_hand,"text",None)!r} '
++                         f'msg={(self.message or "")[:140]!r}')
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+             target_y, target_x = self.blstats.y + dy, self.blstats.x + dx
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..7e7e0db 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -3484,6 +3484,17 @@ class DiveLogic:
+         level = agent.current_level()
+         what, arg = action
+         monsters = agent.get_visible_monsters()
++        bl = agent.blstats
++        if (what == 'dig' and agent.character.role == Character.CAVEMAN and self.on_medusa_level()
++                and bl.time != getattr(self, '_cav_flood_route_diag', None)):
++            self._cav_flood_route_diag = bl.time
++            y,x = int(bl.y), int(bl.x)
++            dis = agent.bfs()
++            near = [(int(py),int(px),int(dis[py,px]),int(level.objects[py,px]),int(agent.glyphs[py,px]),
++                     self._wet_neighbours(py,px),self._crawl_exits(py,px))
++                    for py,px in agent.neighbors(y,x,shuffle=False)]
++            agent.log(f'CAV FLOOD DIAG at={(y,x)} wet={self._wet_neighbours(y,x)} exits={self._crawl_exits(y,x)} '
++                      f'near={near} threats={[(m[3].mname,int(m[1]),int(m[2])) for m in monsters]}')
+         if what == 'eel':
+             agent.log('DIVE held by an eel: Elbereth to make it let go')
+             self._eel_engraved = agent.blstats.time
