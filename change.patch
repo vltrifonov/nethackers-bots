@@ -1,0 +1,71 @@
+diff --git a/base/nhbot_v3/dive_logic.py b/base/nhbot_v3/dive_logic.py
+index ec01d32..eb77012 100644
+--- a/base/nhbot_v3/dive_logic.py
++++ b/base/nhbot_v3/dive_logic.py
+@@ -3477,13 +3477,51 @@ class DiveLogic:
+         # the portal level is the plan's business
+         if action is None or self.should_sweep_portal():
+             return None
++        if action[0] == 'dig':
++            step = self._cobra_escape_step()
++            if step is not None:
++                return ('cobra_step', step)
+         return action
+ 
++    def _cobra_escape_step(self):
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        level = agent.current_level()
++        if (agent.character.role != Character.ARCHEOLOGIST or not self.diving
++                or level.dungeon_number != Level.DUNGEONS_OF_DOOM or bl.hitpoints >= 0.6 * bl.max_hitpoints
++                or prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph
++                or agent.in_pit() or self.levitating()):
++            return None
++        last_level, last_turn = getattr(self, '_cobra_step_when', (None, -1000))
++        if last_level == level.key() and bl.time - last_turn < 8:
++            return None
++        previous = [hp for turn, hp in self._hp_history if turn >= bl.time - 6]
++        if not previous or max(previous) - bl.hitpoints < 0.25 * bl.max_hitpoints:
++            return None
++        pos = (int(bl.y), int(bl.x))
++        monsters = [(m[3].mname, int(m[1]), int(m[2])) for m in agent.get_visible_monsters()]
++        if not any(name == 'cobra' and max(abs(y - pos[0]), abs(x - pos[1])) == 1 for name, y, x in monsters):
++            return None
++        distance = agent.bfs()
++        for step in agent.neighbors(*pos, shuffle=False):
++            if (distance[step] != 1 or level.objects[step] not in PLAIN_FLOOR
++                    or agent.monster_tracker.monster_mask[step] or self._wet_neighbours(*step) != 0):
++                continue
++            if all(max(abs(y - step[0]), abs(x - step[1])) > 1 for _, y, x in monsters):
++                return step
++        return None
++
+     def _escape_act(self, action):
+         agent = self.agent
+         level = agent.current_level()
+         what, arg = action
+         monsters = agent.get_visible_monsters()
++        if what == 'cobra_step':
++            self._cobra_step_when = (level.key(), agent.blstats.time)
++            agent.log(f'COBRA RETREAT leaving melee before digging at {arg}')
++            agent.move(*arg)
++            return
+         if what == 'eel':
+             agent.log('DIVE held by an eel: Elbereth to make it let go')
+             self._eel_engraved = agent.blstats.time
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d9e4ddb..74a8873 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zLeadersBest7568451",
++  "name": "Archaeologist steps clear of cobra melee before digging when wounded",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@e697810437986a1d1bd6d3fb99c3fba611b390f5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
