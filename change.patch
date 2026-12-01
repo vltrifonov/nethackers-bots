@@ -1,0 +1,79 @@
+diff --git a/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py b/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py
+index 3b33212..6b5bd1c 100644
+--- a/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py
++++ b/e0_base_dee75b/nhbot_priest6ce_v3_enchant/known_items.py
+@@ -73,6 +73,7 @@ class KnownItemsGuard:
+         self._attempts = {}   # (kind, item glyph) -> (turn, tries in that turn)
+         self._blocked = {}    # (kind, item glyph) -> turn until which that action isn't planned
+         self.uses = 0         # actions taken (logged)
++        self._early_mines_holes_tried = set()
+ 
+     # ------------------------------------------------------------------ state
+ 
+@@ -201,6 +202,31 @@ class KnownItemsGuard:
+             n += 1
+         return n
+ 
++    def _early_mines_escape_wand(self):
++        """The first two Mines levels are ordinary filler before Minetown."""
++        agent = self.agent
++        dive = self.dive
++        level = agent.current_level()
++        key = level.key()
++        if level.dungeon_number != Level.GNOMISH_MINES or level.level_number not in (1, 2):
++            return None
++        if key in self._early_mines_holes_tried or key in dive.undiggable or self._unpaid():
++            return None
++        from .dive_logic import PLAIN_FLOOR
++        spot = (agent.blstats.y, agent.blstats.x)
++        prop = agent.character.prop
++        if (prop.blind or prop.confusion or prop.stun or prop.hallu or agent.in_pit() or dive._in_own_pit()
++                or getattr(agent, '_beartrap_at', None) == (*key, *spot)):
++            return None
++        below = agent.inventory.items_below_me
++        if below is None or below or level.objects[spot] not in PLAIN_FLOOR or dive._wet_neighbours(*spot):
++            return None
++        wand = dive._dig_wand()
++        if (wand is None or wand.shop_status != Item.NOT_SHOP or wand.status == Item.CURSED
++                or (wand.uses or '').endswith(':0')):
++            return None
++        return wand if dive._wand_escape(wand) is not None else None
++
+     # ------------------------------------------------------------------ the plan
+ 
+     def _candidates(self, adjacent, why, loss):
+@@ -233,6 +259,11 @@ class KnownItemsGuard:
+         potion = self._heal_potion(critical)
+         if potion is not None:
+             yield ('quaff', potion, 'known healing potion')
++        # An attack that costs as much HP again would be lethal. A known hole leaves a lone pursuer behind.
++        if critical and loss >= bl.hitpoints and len(adjacent) == 1 and not stalker:
++            wand = self._early_mines_escape_wand()
++            if wand is not None:
++                yield ('mines_zapdown', wand, 'known wand of digging on a dry early Mines floor')
+         # 6. at the strongest attacker next to us (never in Minetown or with a peaceful on the line)
+         if not adjacent:
+             return
+@@ -337,7 +368,9 @@ class KnownItemsGuard:
+                 self.mino._noteleport.add(key)
+             agent.inventory.items.update(force=True)
+             return
+-        if kind == 'zapdown':
++        if kind in ('zapdown', 'mines_zapdown'):
++            if kind == 'mines_zapdown':
++                self._early_mines_holes_tried.add(key)
+             dive._escape_act(('zap', arg))
+             return
+         if kind == 'quaff':
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..8ac623d 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -3,6 +3,7 @@
+   "name": "daglar-zPublicPick9163352",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
