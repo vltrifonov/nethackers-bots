@@ -1,0 +1,29 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..a636dee 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -8058,6 +8058,24 @@ class DiveLogic:
+                 elif self._castle_scare() and self._scare_throw():
+                     pass
+                 else:
++                    if bl.hitpoints >= GEHENNOM_SCARE_UNTIL * bl.max_hitpoints and self._castle_scare() and \
++                            self._in_own_pit() and getattr(self, '_scare_recovered_context_turn', -1) != bl.time:
++                        self._scare_recovered_context_turn = bl.time
++                        level = agent.current_level()
++                        y, x = int(bl.y), int(bl.x)
++                        h, w = level.objects.shape
++                        dis = agent.bfs()
++                        nearby = [(yy - y, xx - x, int(agent.glyphs[yy, xx]), int(level.objects[yy, xx]),
++                                   int(dis[yy, xx]), bool(agent.monster_tracker.monster_mask[yy, xx]))
++                                  for yy in range(max(y - 2, 0), min(y + 3, h))
++                                  for xx in range(max(x - 2, 0), min(x + 3, w))]
++                        screen_minos = [(m[0], m[1], m[2]) for m in agent.global_logic.mino._minos()]
++                        known = any(power.is_known_scare(agent, item)
++                                    for item in (agent.inventory.items_below_me or ()))
++                        other = [(m[3].mname, int(m[1]), int(m[2])) for m in agent.get_visible_monsters()]
++                        agent.log(f'ELF_SCARE_RECOVERED origin={(y, x)} key={level.key()} held={self._scare_drop_turn} '
++                                  f'threat={getattr(self, "_scare_threat_turn", None)} known={known} '
++                                  f'minos={screen_minos} other={other[:6]} local={nearby}')
+                     agent.search(1 if adjacent else 10)
+             if agent.step_count == steps:
+                 return   # nothing happened (a refused action): never spin
