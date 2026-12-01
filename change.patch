@@ -1,0 +1,96 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..393b93e 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -8004,6 +8004,10 @@ class DiveLogic:
+         agent = self.agent
+         bl = agent.blstats
+         level = agent.current_level()
++        climb = getattr(self, '_scare_pit_climb', None)
++        here = (level.key(), (bl.y, bl.x))
++        if climb is not None and climb[:2] == (here, self._scare_drop_turn) and not agent.in_pit():
++            return None
+         tool = self.digging_tool()
+         if self._castle_scare() and any(self._ignores_elbereth(m[3]) for m in agent.get_visible_monsters()):
+             self._scare_threat_turn = bl.time
+@@ -8029,6 +8033,56 @@ class DiveLogic:
+             return None
+         return 'rest'
+ 
++    def _climb_recovered_scare_pit(self):
++        """Climb a Castle dig pit in place while a real ward covers an uncertain scroll."""
++        agent = self.agent
++        bl = agent.blstats
++        if not self._castle_scare() or not self._in_own_pit() or not agent.in_pit() or \
++                bl.hitpoints < GEHENNOM_SCARE_UNTIL * bl.max_hitpoints or agent._hurt_recently(2):
++            return False
++        prop = agent.character.prop
++        if prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or self.levitating():
++            return False
++        below = agent.inventory.items_below_me or ()
++        if (agent.inventory.engraving_below_me or '').lower() != 'elbereth' or \
++                not any(power.is_scare_candidate(item) for item in below) or \
++                any(power.is_known_scare(agent, item) for item in below):
++            return False
++
++        level = agent.current_level()
++        y, x = int(bl.y), int(bl.x)
++        here = (level.key(), (y, x))
++        climb = getattr(self, '_scare_pit_climb', None)
++        attempts = 0
++        if climb is not None and climb[:2] == (here, self._scare_drop_turn):
++            attempts = climb[2]
++            if attempts >= 5 or climb[3] == bl.time:
++                return False
++        minos = [m for m in agent.global_logic.mino._minos() if m[0] <= 3]
++        if not minos or any(d != 2 for d, _, _, _ in minos):
++            return False
++        # At distance two, all possible intervening squares must be observed walls.
++        for _, my, mx, _ in minos:
++            middle_y = range(max(y, my) - 1, min(y, my) + 2)
++            middle_x = range(max(x, mx) - 1, min(x, mx) + 2)
++            if any(level.objects[py, px] not in G.WALL for py in middle_y for px in middle_x):
++                return False
++        h, w = level.objects.shape
++        nearby = [(py, px) for py in range(max(y - 1, 0), min(y + 2, h))
++                  for px in range(max(x - 1, 0), min(x + 2, w)) if (py, px) != (y, x)]
++        if any(agent.glyphs[p] in G.INVISIBLE_MON or
++               (agent.glyphs[p] in G.MONS and self._melee_ignores_elbereth(MON.permonst(agent.glyphs[p])))
++               for p in nearby):
++            return False
++        dis = agent.bfs()
++        if not any(dis[p] == 1 and agent.glyphs[p] in G.VISIBLE_FLOOR and level.objects[p] in G.VISIBLE_FLOOR
++                   for p in nearby):
++            return False
++        self._scare_pit_climb = (here, self._scare_drop_turn, attempts + 1, bl.time)
++        agent.log(f'DIVE climbing recovered Castle pit under Elbereth (try {attempts + 1})')
++        agent.direction('<')
++        return True
++
+     def _scare_hold_loop(self):
+         """The hold repeats inside this strategy while it lasts: agent.preempt re-runs the lower stack after a
+         preempting body returns, and a lower strategy (the Valley retreat, fight2's moves) then acted once before
+@@ -8057,7 +8111,7 @@ class DiveLogic:
+                     pass
+                 elif self._castle_scare() and self._scare_throw():
+                     pass
+-                else:
++                elif not self._climb_recovered_scare_pit():
+                     agent.search(1 if adjacent else 10)
+             if agent.step_count == steps:
+                 return   # nothing happened (a refused action): never spin
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 688066b..28962a5 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9171271",
++  "name": "Elven Priestess recovered Castle pit climb",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@87e19f4e10b5274179cec3003afcefd39beb8a51",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
