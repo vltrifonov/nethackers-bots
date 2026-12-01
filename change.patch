@@ -1,0 +1,66 @@
+diff --git a/e0_base_dee75b/nhbot_v2/known_items.py b/e0_base_dee75b/nhbot_v2/known_items.py
+index 4d9e4c0..2e1f553 100644
+--- a/e0_base_dee75b/nhbot_v2/known_items.py
++++ b/e0_base_dee75b/nhbot_v2/known_items.py
+@@ -48,6 +48,7 @@ import nle.nethack as nh
+ 
+ from . import castle_power, jf_config, utils
+ from . import objects as O
++from .character import Character
+ from .combat.monster_utils import WEAK_MONSTERS
+ from .glyph import G, MON
+ from .item import Item
+@@ -286,13 +287,36 @@ class KnownItemsGuard:
+         if not jf_config.KNOWN_ITEMS or not self._in_scope():
+             return None
+         danger = self._danger()
+-        if danger is None or self.mino._prayer_first():
++        if danger is None:
++            retreat = self._ranged_pit_retreat()
++            return retreat if retreat is not None and not self.mino._prayer_first() else None
++        if self.mino._prayer_first():
+             return None
+         turn = self.agent.blstats.time
+         for plan in self._candidates(*danger):
+             if self._blocked.get(self._block_key(plan), -1) < turn:
+                 return plan + (danger,)
+-        return None
++        return self._ranged_pit_retreat()
++
++    def _ranged_pit_retreat(self):
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        if (agent.character.role != Character.BARBARIAN or not self.dive._in_own_pit()
++                or not self.dive.shot_recently() or bl.hitpoints >= bl.max_hitpoints / 2
++                or prop.blind or prop.hallu or prop.confusion or prop.stun):
++            return None
++        previous = [hp for turn, hp in self.dive._hp_history if turn >= bl.time - 6]
++        loss = int(max(previous) - bl.hitpoints) if previous else 0
++        if loss < max(bl.hitpoints, 0.4 * bl.max_hitpoints) or not self._teleport_ok() or self._unpaid():
++            return None
++        scroll = self._tele_scroll()
++        if scroll is None:
++            return None
++        plan = ('read', scroll, 'known teleport from sustained ranged hits in a pit')
++        if self._blocked.get(self._block_key(plan), -1) >= bl.time:
++            return None
++        return plan + (([], 'sustained ranged hits', loss),)
+ 
+     # ------------------------------------------------------------------ acting
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..9109d3c 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Barbarian uses known teleportation when sustained ranged damage makes digging unsafe",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
