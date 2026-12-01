@@ -1,0 +1,63 @@
+diff --git a/e0_base_dee75b/nhbot/castle_power.py b/e0_base_dee75b/nhbot/castle_power.py
+index f642446..a1b48fb 100644
+--- a/e0_base_dee75b/nhbot/castle_power.py
++++ b/e0_base_dee75b/nhbot/castle_power.py
+@@ -562,6 +562,13 @@ def deep_poly_escape_strategy(dive):
+             if not ignorers or hp >= 0.9 * hpmax:
+                 yield False
+                 return
++            if dive._can_keep_digging_under_ward(adjacent):
++                # Attacking from the ward erases the protection on our open dig.
++                if getattr(dive, '_power_deferred_dig_turn', None) != bl.time:
++                    dive._power_deferred_dig_turn = bl.time
++                    agent.log('POWER keeping the ward for the prepared dig')
++                yield False
++                return
+             zapped = agent._last_resort_zapped
+             unknown = [i for i in agent.inventory.items if i.is_wand() and not i.is_unambiguous() and
+                        i.glyphs[0] not in zapped and not agent.inventory.is_known_empty(i) and i.comment != 'EMPT']
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..8ec4033 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -7863,6 +7863,16 @@ class DiveLogic:
+         self._scare_spot = None
+         return False
+ 
++    def _can_keep_digging_under_ward(self, adjacent):
++        agent = self.agent
++        bl = agent.blstats
++        if bl.hitpoints < 0.75 * bl.max_hitpoints or self.shot_recently() or \
++                (agent.inventory.engraving_below_me or '').lower() != 'elbereth' or \
++                any(self._melee_ignores_elbereth(m[3]) for m in adjacent):
++            return False
++        plan = self._dig_escape_action()
++        return plan is not None and plan[0] == 'dig' and plan[1].equipped
++
+     @Strategy.wrap
+     def gehennom_scare(self):
+         """GEHENNOM_SCARE: drop a scroll of scare monster when a Gehennom fight goes badly, then hold on it: dig
+@@ -7900,6 +7910,8 @@ class DiveLogic:
+         if not trouble or level.objects[pos] in G.STAIR_UP or level.objects[pos] in G.STAIR_DOWN:
+             yield False   # (on stairs the retreat/descent is the better answer)
+         known, candidates = power.scare_scrolls(agent)
++        if castle and not known and self._can_keep_digging_under_ward(adjacent):
++            yield False
+         drop = known[:1]
+         if not drop and (GEHENNOM_SCARE_GAMBLE or castle):
+             drop = [it for it, p in candidates if p > 0 and agent.inventory._scroll_key(it) not in self._not_scare_keys]
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..254f1bf 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "barbarian-dig-from-intact-ward",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
