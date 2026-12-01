@@ -1,0 +1,72 @@
+diff --git a/base/nhbot/agent.py b/base/nhbot/agent.py
+index b8a49fd..31f02b2 100644
+--- a/base/nhbot/agent.py
++++ b/base/nhbot/agent.py
+@@ -2860,7 +2860,8 @@ class Agent:
+                 self.search()
+                 continue
+ 
+-            priority, best_action = max(actions, key=lambda x: x[0]) if actions else None
++            actions = self._avoid_fatal_fire_contact(actions)
++            priority, best_action = max(actions, key=lambda x: x[0])
+ 
+             with self.env.debug_tiles(move_priority_heatmap, color='turbo', is_heatmap=True):
+                 actions_str = '|'.join([combat.utils.action_str(self, a) for a in sorted(actions, key=lambda x: x[0])])
+@@ -2869,6 +2870,42 @@ class Agent:
+             if self._fight_stall_turns():
+                 self._note_fight_stall(best_action, monsters)
+ 
++    def _avoid_fatal_fire_contact(self, actions):
++        """Keep stock options that avoid a fire elemental's potentially lethal passive attack."""
++        prop = self.character.prop
++        if not self.global_logic.dive.diving or prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph:
++            return actions
++        bl = self.blstats
++        contact = set()
++        for _, action in actions:
++            if action[0] not in ('melee', 'kick'):
++                continue
++            _, dy, dx = action
++            glyph = self.glyphs[bl.y + dy, bl.x + dx]
++            if glyph in G.MONS:
++                mon = MON.permonst(glyph)
++                # uhitm.c: an adjacent fire elemental can roll (level + 1)d4 damage on contact.
++                if mon.mname == 'fire elemental' and bl.hitpoints <= 4 * (mon.mlevel + 1):
++                    contact.add((dy, dx))
++        if not contact or any(i.equipped and i.is_unambiguous() and i.object.name in
++                              ('fire resistance', 'red dragon scales', 'red dragon scale mail')
++                              for i in self.inventory.items):
++            return actions
++        escape_step = any(action[0] == 'move' and
++                          all(max(abs(action[1] - dy), abs(action[2] - dx)) > 1 for dy, dx in contact)
++                          for _, action in actions)
++        if escape_step:
++            avoid = contact
++        else:
++            launcher, ammo = self.inventory.get_best_ranged_set()
++            if launcher is not None or ammo is None:
++                return actions
++            avoid = {action[1:] for _, action in actions if action[0] == 'ranged'} & contact
++        if not avoid:
++            return actions
++        self.log(f'FIGHT avoiding fire elemental contact at {bl.hitpoints} HP')
++        return [entry for entry in actions if entry[1][0] not in ('melee', 'kick') or entry[1][1:] not in avoid]
++
+     _GAS_SPORE = None
+ 
+     def _spore_unsafe_at(self, y, x):
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index c604f6a..696ce1b 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zLeadersBest7265487",
++  "name": "Dwarf Archaeologist fire elemental contact avoidance",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@c2f10ec03662487de04aae817d9dcc835f8e5354",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
