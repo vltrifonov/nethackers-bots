@@ -1,0 +1,88 @@
+diff --git a/e0_base_dee75b/nhbot/agent.py b/e0_base_dee75b/nhbot/agent.py
+index 278e63a..5acbec1 100644
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -3055,9 +3055,14 @@ class Agent:
+     @utils.debug_log('engulfed_fight')
+     @Strategy.wrap
+     def engulfed_fight(self):
+-        if not utils.any_in(self.glyphs, G.SWALLOW):
++        mask = utils.isin(self.glyphs, G.SWALLOW)
++        if not mask.any():
++            if getattr(self, '_energy_vortex_scroll_attempt', None) is not None:
++                self._energy_vortex_scroll_attempt = None
+             yield False
+         yield True
++        if self._energy_vortex_scroll_escape(mask):
++            return
+         if jf_config.ENGULF_WIELD:
+             # a dig-diver is swallowed with the pick-axe in hand (base-jf25 s13: 'You begin bashing monsters
+             # with your pick-axe' inside a fire vortex, dead 2 turns later): every blow from inside hits, so
+@@ -3073,6 +3078,44 @@ class Agent:
+                 break
+             assert self.melee_attack(*list(zip(*mask.nonzero()))[0])
+ 
++    def _energy_vortex_scroll_escape(self, mask):
++        """Use a known teleport scroll before a digging tool's melee triggers passive shocks."""
++        char = self.character
++        prop = char.prop
++        dive = self.global_logic.dive
++        bl = self.blstats
++        if not jf_config.KNOWN_ITEMS or char.role != Character.RANGER or char.race != Character.ORC or \
++                not dive.diving or prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or \
++                bl.carrying_capacity >= 4:
++            return False
++        # Native swallow glyphs contain eight tile images for each species.
++        species = (int(self.glyphs[mask][0]) - nh.GLYPH_SWALLOW_OFF) // 8
++        if nh.permonst(species).mname != 'energy vortex':
++            return False
++        held = self.inventory.items.main_hand
++        if held is None or not held.is_unambiguous() or held.object.name not in ('pick-axe', 'dwarvish mattock'):
++            return False
++        level = self.current_level()
++        square = (bl.y, bl.x)
++        attempt = (level.key(), square)
++        if level.dungeon_number != Level.DUNGEONS_OF_DOOM or level.shop[square] or level.shop_interior[square] or \
++                getattr(self, '_energy_vortex_scroll_attempt', None) == attempt:
++            return False
++        recent = [hp for turn, hp in dive._hp_history if bl.time - 2 <= turn <= bl.time] + [bl.hitpoints]
++        loss = int(max(recent) - bl.hitpoints)
++        known = self.global_logic.known
++        if loss <= 0 or not known._teleport_ok() or known._unpaid():
++            return False
++        scroll = known._tele_scroll()
++        if scroll is None or scroll.shop_status != Item.NOT_SHOP:
++            return False
++        plan = ('read', scroll, 'known teleport out of an energy vortex')
++        if known._blocked.get(known._block_key(plan), -1) >= bl.time:
++            return False
++        self._energy_vortex_scroll_attempt = attempt
++        known._act(plan + (([], 'engulfed', loss),))
++        return True
++
+     def _is_corpse_editable(self, monster_id, age_turn):
+         permonst = MON.permonst(monster_id)
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 4d36a31..96c0afd 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9187109",
++  "name": "orc-ranger-energy-vortex-teleport",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dd6fad80a2881b82ef4f5d450dd9c99027e041a2",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
+@@ -45,6 +46,7 @@
+     "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
+   ],
+   "influences": [
++    "github.com/vltrifonov/nethackers-bots@6bd408f8a925e2f6723e9ab0ca0e1fd4c957f6c9",
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
+     "github.com/CleverShovel/nethacker@29ab0a7a56c47bcdc90548d726aa305ff3491023",
+     "github.com/CleverShovel/nethacker@9dc0822a3c90a39dad16684bd2014f611d0bebee",
