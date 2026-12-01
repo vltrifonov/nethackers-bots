@@ -1,0 +1,37 @@
+diff --git a/e2_hed_e3ce2e/nhbot/castle_logic.py b/e2_hed_e3ce2e/nhbot/castle_logic.py
+index ceef8dc..e90cb0d 100644
+--- a/e2_hed_e3ce2e/nhbot/castle_logic.py
++++ b/e2_hed_e3ce2e/nhbot/castle_logic.py
+@@ -1455,6 +1455,8 @@ class CastlePassage:
+             self._door_step(pos)
+             return
+         if self._floating():
++            if not self._tries.get('wielded') and self.levitating() and self._timed_levitation():
++                self._trace_moat_weapon_step(pos)
+             if self._wield_weapon():
+                 return
+             bl = agent.blstats
+@@ -1535,6 +1537,23 @@ class CastlePassage:
+         self._give_up(f'stranded at {pos}')
+         agent.search()
+ 
++    def _trace_moat_weapon_step(self, pos):
++        agent = self.agent
++        marker = (agent.current_level().key(), agent.blstats.time)
++        if getattr(self, '_trace_moat_weapon', None) == marker:
++            return
++        self._trace_moat_weapon = marker
++        half = SOUTH if jf_config.CASTLE_SEA_SWITCH and self._half == 'south' else NORTH
++        distance = _bfs(GOAL, half)
++        if pos not in distance:
++            distance = _bfs(GOAL, OUTSIDE)
++        nexts = _downhill(distance, pos)
++        rows = [(p, map_char(*p), self._dry(*p), self._monster_at(*p), self._boulder_at(*p)) for p in nexts]
++        wielded = agent.inventory.items.main_hand
++        agent.log(f'MOAT_WIELD_DIAG at={pos} terrain={map_char(*pos)!r} dry={self._dry(*pos)} '
++                  f'half={self._half} sea_retreat={self._sea_retreat} next={rows} '
++                  f'wielded={None if wielded is None else wielded.text!r}')
++
+     # the west channels' mouths: the corner (dry), the two water squares off it, and the first square of the
+     # one-square-wide column that both of them lead into
+     MOUTHS = {'north': ((0, 6), ((0, 5), (1, 5)), (0, 4)), 'south': ((0, 10), ((0, 11), (1, 11)), (0, 12))}
