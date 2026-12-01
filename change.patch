@@ -1,0 +1,85 @@
+diff --git a/e0_base_dee75b/nhbot_dt736_abi/agent.py b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+index 9086964..bee5458 100644
+--- a/e0_base_dee75b/nhbot_dt736_abi/agent.py
++++ b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+@@ -72,6 +72,7 @@ class Agent:
+         self.last_bfs_dis = None
+         self.last_bfs_step = None
+         self.last_prayer_turn = None
++        self._last_air_expulsion = None
+         self.prayer_hold_until = -1
+         self._fainting_since = None   # turn Fainting was first seen (jf_config.STARVE_CLOCK)
+         self._weak_since = None       # turn Weak was first seen (jf_config.THREAT_PRAYER_GAP)
+@@ -630,6 +631,8 @@ class Agent:
+ 
+         self.blstats = BLStats(*self.last_observation['blstats'])
+         self.glyphs = self.last_observation['glyphs']
++        if 'You get expelled!' in self.message:
++            self._note_air_elemental_expulsion()
+ 
+         if self._prayer_model_active():
+             try:
+@@ -3341,6 +3344,34 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _note_air_elemental_expulsion(self):
++        previous = self._previous_glyphs
++        if previous is None:
++            return
++        swallowed = previous[utils.isin(previous, G.SWALLOW)]
++        if swallowed.size and nh.permonst((int(swallowed[0]) - nh.GLYPH_SWALLOW_OFF) // 8).mname == 'air elemental':
++            self._last_air_expulsion = (self.current_level().key(), self.blstats.time)
++
++    def _air_expulsion_heal(self):
++        """Use the stronger sight-restoring potion for the existing healing turn after an air-elemental ejection."""
++        event = self._last_air_expulsion
++        prop = self.character.prop
++        if event is None or self.character.role != Character.MONK or not self.global_logic.dive.diving or \
++                not prop.blind or prop.polymorph or event[0] != self.current_level().key() or \
++                not 0 <= self.blstats.time - event[1] <= 1 or utils.any_in(self.glyphs, G.SWALLOW):
++            return None
++        condition = int(self.last_observation['blstats'][nh.NLE_BL_CONDITION])
++        if condition & (nh.BL_MASK_STONE | nh.BL_MASK_SLIME | nh.BL_MASK_STRNGL |
++                        nh.BL_MASK_FOODPOIS | nh.BL_MASK_TERMILL):
++            return None
++        items = self.inventory.items
++        if any(item.category == nh.TOOL_CLASS and item.equipped and item.is_unambiguous() and
++               item.object.name in ('blindfold', 'towel') for item in items):
++            return None
++        return next((item for item in items if item.category == nh.POTION_CLASS and item.is_unambiguous() and
++                     item.object.name == 'healing' and item.status == Item.BLESSED and
++                     item.shop_status != Item.UNPAID), None)
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self):
+@@ -3375,7 +3406,13 @@ class Agent:
+ 
+         if self.should_cast_heal():
+             yield True
+-            self.cast('healing', direction=(0, 0))
++            potion = self._air_expulsion_heal()
++            if potion is None:
++                self.cast('healing', direction=(0, 0))
++            else:
++                self._last_air_expulsion = None
++                self.log('AIR ELEMENTAL RECOVERY: quaffing blessed healing to restore sight')
++                self.inventory.quaff(potion)
+             self._deep_pray_after_heal()
+             return
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 4d36a31..6b26b7a 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -42,7 +42,8 @@
+     "github.com/daglar-dragomirov/nethacker@a4c2c2f5d4a2ca3da7091ba0e439959c23ee4e47",
+     "github.com/DT6A/nethacker@cd7b27193f40efba24f74cc9125240a5c41ae50a",
+     "github.com/daglar-dragomirov/nethacker@96597c11db0a602f3e12b2ee6d03275d9c4bcddd",
+-    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
++    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0",
++    "github.com/daglar-dragomirov/nethacker@dd6fad80a2881b82ef4f5d450dd9c99027e041a2"
+   ],
+   "influences": [
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
