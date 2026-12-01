@@ -1,0 +1,42 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index 9f089e4..0de548b 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -3416,6 +3416,17 @@ class Agent:
+                 for item in items:
+                     if item.category == nh.POTION_CLASS and not item.is_unambiguous():
+                         yield True
++                        if self.character.role == Character.CAVEMAN:
++                            bl = self.blstats
++                            pos = (int(bl.y), int(bl.x))
++                            visible = [(m[3].mname, int(m[1]), int(m[2])) for m in self.get_visible_monsters()]
++                            level = self.current_level()
++                            dis = self.bfs()
++                            near = [(int(y), int(x), int(dis[y,x]), int(level.objects[y,x]), int(self.glyphs[y,x]),
++                                     bool(self.monster_tracker.monster_mask[y,x]))
++                                    for y,x in self.neighbors(*pos,shuffle=False)]
++                            self.log(f'LAST POTION DIAG before={pos} candidates={near} threats={visible} '
++                                     f'pit={self.in_pit()} hunger={bl.hunger_state} msg={(self.message or "")[:100]!r}')
+                         self.log(f'LAST RESORT: quaffing unknown {item.text!r}')
+                         self.inventory.quaff(item)
+                         return
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..5c012fa 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -4111,6 +4111,15 @@ class DiveLogic:
+                 return None
+             ring = None if m3 else self._lift_ring()
+             if ring is None:
++                if agent.character.role == Character.CAVEMAN and not MEDUSA_POTION_LIFT and not m3:
++                    cands = [(rank, item.text) for rank, item in self._potion_lift_candidates()]
++                    if cands and cands[0][0] == 0 and bl.time != getattr(self, '_known_lift_diag_t', None):
++                        self._known_lift_diag_t = bl.time
++                        plan = self._potion_lift_plan(max_wet)
++                        planned = None if plan is None else (plan[0], getattr(plan[1], 'text', plan[1]))
++                        agent.log(f'KNOWN LIFT DIAG at={pos} maxwet={max_wet} nearest={self._lift_target()} '
++                                  f'plan={planned!r} nearby={[(d, m[3].mname) for d,m in self._deep_threats()]}, '
++                                  f'hp={bl.hitpoints}/{bl.max_hitpoints}')
+                 return self._potion_lift_plan(max_wet) if MEDUSA_POTION_LIFT else None
+             target = self._lift_target()
+             if target is None:
