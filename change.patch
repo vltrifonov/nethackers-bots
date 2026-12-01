@@ -1,0 +1,151 @@
+diff --git a/e1_hed_b81587/nhbot/castle_cross.py b/e1_hed_b81587/nhbot/castle_cross.py
+index 286872a..ed0560c 100644
+--- a/e1_hed_b81587/nhbot/castle_cross.py
++++ b/e1_hed_b81587/nhbot/castle_cross.py
+@@ -46,7 +46,7 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from . import jf_config
+-from .castle_logic import OUTSIDE, WEST_COURTYARD, map_char, to_bot
++from .castle_logic import OUTSIDE, WEST_COURTYARD, map_char, to_bot, west_zone
+ from .exceptions import AgentChangeStrategy, AgentFinished, AgentPanic
+ from .glyph import G, SS
+ from .strategy import Strategy
+@@ -1170,6 +1170,7 @@ def cl_route(castle, goals=None):
+     now = agent.blstats.time
+     seen = castle._tries.setdefault('cl_sea_seen', {})
+     blocked = castle._tries.setdefault('cl_blocked', {})
++    shark_entry = castle._tries.get('shark_blocked_entry')
+     # CL_FLEE: an Elbereth-ignorer on land close by (a minotaur: 3d10/3d10/2d8 a turn, it can't follow into the water) --
+     # the nearest water wins over the far channel entry (a mouth entry's waiting shark is the lesser evil)
+     flee = jf_config.CL_FLEE and castle._floating() and _cl_threat(castle)
+@@ -1213,7 +1214,10 @@ def cl_route(castle, goals=None):
+         for p, t in seen.items():
+             if now - t <= 30 and max(abs(p[0] - w[0]), abs(p[1] - w[1])) <= 1:
+                 c += CL_SEA
+-        if blocked.get(w, 0) >= 2:
++        # Either launch square can feed the same narrow column. Penalize the proven blocked approach briefly.
++        shark_lane = shark_entry is not None and now < shark_entry[1] and west_zone(w) == west_zone(shark_entry[0]) \
++            and max(abs(shark_entry[0][0] - w[0]), abs(shark_entry[0][1] - w[1])) <= 1
++        if blocked.get(w, 0) >= 2 or shark_lane:
+             c += 20.0
+         return c
+ 
+diff --git a/e1_hed_b81587/nhbot/castle_logic.py b/e1_hed_b81587/nhbot/castle_logic.py
+index ceef8dc..dd74def 100644
+--- a/e1_hed_b81587/nhbot/castle_logic.py
++++ b/e1_hed_b81587/nhbot/castle_logic.py
+@@ -29,8 +29,9 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from . import jf_config
++from .character import Character
+ from .exceptions import AgentChangeStrategy, AgentFinished, AgentPanic
+-from .glyph import G, SS
++from .glyph import G, MON, SS
+ from .level import Level
+ from .strategy import Strategy
+ 
+@@ -639,12 +640,78 @@ class CastlePassage:
+                     self._set_state(f'zapping striking at what blocks {(mx, my)}')
+                     agent.zap(wand, d)
+                     return
++            if self._shark_backoff((mx, my)):
++                return
+             self._set_state(f'attacking what blocks {(mx, my)}')
+             with agent.atom_operation():
+                 agent.step(A.Command.FIGHT)
+                 agent.direction(d)
+             return
++        start = self._pos()
+         agent.direction(d)
++        if self._pos() == (mx, my):
++            self._remember_moat_entry(start, (mx, my))
++
++    def _remember_moat_entry(self, start, end):
++        """Keep the last two successful wet steps from a known dry square."""
++        agent = self.agent
++        if agent.character.role != Character.RANGER or agent.character.race != Character.GNOME or \
++                west_zone(end) is None or not self.levitating() or self._timed_levitation() or \
++                self._tries.get('shark_backoff_done'):
++            return
++        now = agent.blstats.time
++        then, path = self._tries.pop('shark_moat_path', (-1, ()))
++        if path and path[-1] == start and now - then <= 6:
++            if len(path) < 3:
++                self._tries['shark_moat_path'] = (now, (*path, end))
++        elif map_char(*start) != '}' and agent.current_level().objects[to_bot(*start)] in G.FLOOR:
++            self._tries['shark_moat_path'] = (now, (start, end))
++
++    def _shore_step_open(self, pos):
++        y, x = to_bot(*pos)
++        level = self.agent.current_level()
++        return not (self._monster_at(*pos) or self._boulder_at(*pos) or level.forbidden[y, x] or
++                    level.objects[y, x] in G.TRAPS | G.WALL | G.DOOR_CLOSED | G.STONE | G.BARS)
++
++    def _shark_backoff(self, blocker):
++        """On a lasting lift, backtrack out of a west moat passage a shark has just stopped."""
++        agent = self.agent
++        then, path = self._tries.get('shark_moat_path', (-1, ()))
++        now = agent.blstats.time
++        if not path or path[-1] != self._pos() or now - then > 6 or self._tries.get('shark_backoff_done') or \
++                west_zone(blocker) != west_zone(path[-1]) or not agent._hurt_recently(1):
++            return False
++        square = to_bot(*blocker)
++        glyph = agent.glyphs[square]
++        if agent.monster_tracker.peaceful_monster_mask[square] or not nh.glyph_is_monster(glyph) or \
++                MON.permonst(glyph).mname != 'shark' or \
++                not any('The shark bites!' in m for m in agent._message_history[-8:] + [agent.message]) or \
++                not all(self._shore_step_open(p) for p in path[:-1]):
++            return False
++        self._tries['shark_backoff_done'] = True
++        self._tries['shark_retrace'] = tuple(reversed(path[:-1]))
++        if not self._retrace_shore():
++            return False
++        self._tries['shark_blocked_entry'] = (path[1], now + 30)
++        return True
++
++    def _retrace_shore(self):
++        path = self._tries.pop('shark_retrace', ())
++        if not path:
++            return False
++        agent = self.agent
++        prop = agent.character.prop
++        if not self.levitating() or self._timed_levitation() or prop.confusion or prop.stun or prop.blind or \
++                prop.hallu or prop.polymorph or not self._shore_step_open(path[0]):
++            return False
++        y, x = to_bot(*path[0])
++        if max(abs(y - agent.blstats.y), abs(x - agent.blstats.x)) != 1:
++            return False
++        self._set_state(f'retracing to shore at {path[0]} after a shark bite')
++        agent.direction(agent.calc_direction(agent.blstats.y, agent.blstats.x, y, x))
++        if self._pos() == path[0] and len(path) > 1:
++            self._tries['shark_retrace'] = path[1:]
++        return True
+ 
+     def _step_downhill(self, dist, pos, prefer_route=False):
+         nexts = _downhill(dist, pos)
+@@ -1444,7 +1511,7 @@ class CastlePassage:
+             return
+         if jf_config.BREACH_LEVWARN and self.levitating() and self._timed_levitation() and self._levwarn_step(pos):
+             return
+-        if self._rest_stop(pos):
++        if self._rest_stop(pos) or self._retrace_shore():
+             return
+         if jf_config.CFP_ZAP:
+             # castle-first-pass: open the back door from the east courtyard's row 8, out of the eels' reach
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..a139ceb 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "gnome-ranger-castle-shore-retrace",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
