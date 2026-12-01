@@ -1,0 +1,60 @@
+diff --git a/e0_base_dee75b/pf_vk_s25/mino_guard.py b/e0_base_dee75b/pf_vk_s25/mino_guard.py
+index 6600725..92b943f 100644
+--- a/e0_base_dee75b/pf_vk_s25/mino_guard.py
++++ b/e0_base_dee75b/pf_vk_s25/mino_guard.py
+@@ -43,6 +43,7 @@ from nle.nethack import actions as A
+ 
+ from . import castle_power, jf_config, opp_items, power, utils
+ from . import objects as O
++from .character import Character
+ from .glyph import G
+ from .item import Item
+ from .level import Level
+@@ -520,7 +521,31 @@ class MinoGuard:
+             scroll, p = self._unknown_scroll()
+             if scroll is not None and p > 0:
+                 yield ('read', scroll, f'unknown scroll P(save)={p:.2f}')
+-        return
++        step = self._samurai_retreat(awake)
++        if step is not None:
++            yield ('step_away', step, 'withdraw from the minotaur after interrupted digging or a dangerous hit')
++
++    def _samurai_retreat(self, awake):
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        if (agent.character.role != Character.SAMURAI or not self.dive.diving or len(awake) != 1
++                or awake[0][0] != 1 or prop.blind or prop.confusion or prop.stun or agent.in_pit()
++                or bl.time < self._step_blocked_until):
++            return None
++        previous = [hp for turn, hp in self.dive._hp_history if turn >= bl.time - 2]
++        badly_hit = (bl.hitpoints < 0.6 * bl.max_hitpoints and previous
++                     and max(previous) - bl.hitpoints >= 0.25 * bl.max_hitpoints)
++        main = agent.inventory.items.main_hand
++        interrupted = ('You stop digging.' in (agent.message or '')
++                       and main is not None and main is self.dive.digging_tool())
++        if not (badly_hit or interrupted):
++            return None
++        spot = self._step_away(awake)
++        if spot is None or any(max(abs(int(m[1]) - spot[0]), abs(int(m[2]) - spot[1])) <= 1
++                               for m in agent.get_visible_monsters()):
++            return None
++        return spot
+ 
+     def _instruments(self):
+         """HORN_SCARE: {'scare': [(item, scare radius^2)], 'horn': [unknown horns], 'camera': [cameras]}."""
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..b8008e7 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "Samurai withdraws when a minotaur interrupts digging",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
