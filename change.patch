@@ -1,0 +1,30 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..6de5034 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -2329,6 +2329,25 @@ class DiveLogic:
+         of the time (a lone newt/rat/jackal is still fought: it is food and can't kill us)."""
+         agent = self.agent
+         bl = agent.blstats
++        if (agent.character.role == Character.CAVEMAN and not self.diving and bl.depth <= 3
++                and bl.hunger_state >= Hunger.HUNGRY
++                and bl.time - getattr(self, '_food_route_diag_last', -1000) >= 60):
++            self._food_route_diag_last = bl.time
++            level = agent.current_level()
++            dis = agent.bfs()
++            floor_food = []
++            for y, x in zip(*(level.item_count > 0).nonzero()):
++                d = int(dis[y, x])
++                if 0 <= d <= 12:
++                    floor_food.extend((d,int(y),int(x),it.text) for it in level.items[y,x]
++                                      if it.category == nh.FOOD_CLASS)
++            corpses = [(int(dis[y,x]),int(y),int(x),list(mapping.items()))
++                       for (y,x),mapping in level.corpses_to_eat.items() if 0 <= dis[y,x] <= 12]
++            downs = [(int(dis[y,x]),int(y),int(x)) for y,x in zip(*utils.isin(level.objects, G.STAIR_DOWN).nonzero())]
++            agent.log(f'GNOME FOOD DIAG hunger={bl.hunger_state} pos={(int(bl.y), int(bl.x))} '
++                      f'nearby_food={floor_food!r} corpses={corpses!r} downs={downs!r} '
++                      f'food_in_pack={[it.text for it in agent.edible_carried_food()]} last_prayer={agent.last_prayer_turn} '
++                      f'visible={[(m[3].mname,int(m[1]),int(m[2])) for m in agent.get_visible_monsters()]}')
+         # FAINT_GUARD_RESCUE: after a failed prayer (the rescue dive) no prayer is coming, but a faint next to a
+         # monster still kills before starvation does (base2-jf25 s0/s3: fainted on Dlvl 2-3 of the rescue among
+         # a wererat pack / a dwarf zombie and kobold mummy); hold only while the threat is close (no idle hold)
