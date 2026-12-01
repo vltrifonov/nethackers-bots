@@ -1,0 +1,28 @@
+diff --git a/e0_base_dee75b/nhbot_dt736_abi/agent.py b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+index 8526959..01c22db 100644
+--- a/e0_base_dee75b/nhbot_dt736_abi/agent.py
++++ b/e0_base_dee75b/nhbot_dt736_abi/agent.py
+@@ -2974,6 +2974,23 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            if self.character.role == Character.RANGER and self.character.race == Character.ORC and self.in_pit():
++                adj = self.global_logic.dive._near_hostiles(radius=1)
++                if {'black naga', 'nurse'} <= {m[3].mname for m in adj}:
++                    guard = self.global_logic.known
++                    level = self.current_level()
++                    y0, x0 = int(self.blstats.y), int(self.blstats.x)
++                    lanes = []
++                    for target in adj:
++                        ddy, ddx = int(target[1]) - y0, int(target[2]) - x0
++                        lanes.append((target[3].mname, (ddy, ddx), guard._free_run_behind(target, ddy, ddx),
++                                      guard._line_hits_peaceful(ddy, ddx)))
++                    wand = guard.mino._sleep_or_death()
++                    self.log(f'NAGA_RAY_CONTEXT choice={best_action} pos={(y0, x0)} lanes={lanes} '
++                             f'known_sleep_or_death={wand.text if wand is not None else None!r} '
++                             f'ward={self.inventory.engraving_below_me!r} '
++                             f'sight={not self.character.prop.blind} hp_history={self.global_logic.dive._hp_history[-5:]} '
++                             f'objects_on_row={level.objects[y0,max(x0-10,0):x0+2].tolist()}')
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
