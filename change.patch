@@ -1,0 +1,58 @@
+diff --git a/e0_base_dee75b/nhbot_v3/agent.py b/e0_base_dee75b/nhbot_v3/agent.py
+index 9f089e4..39fc30a 100644
+--- a/e0_base_dee75b/nhbot_v3/agent.py
++++ b/e0_base_dee75b/nhbot_v3/agent.py
+@@ -3160,6 +3160,25 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _shallow_last_resort_retreat(self, adjacent):
++        bl = self.blstats
++        prop = self.character.prop
++        if (self.character.role != Character.CAVEMAN or bl.depth > 5 or bl.hunger_state >= Hunger.FAINTING
++                or len(adjacent) != 1 or prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph
++                or self.in_pit() or self.global_logic.dive.levitating() or utils.any_in(self.glyphs, G.SWALLOW)
++                or bl.time - getattr(self, '_shallow_retreat_turn', -1000) < 3):
++            return None
++        level = self.current_level()
++        distance = self.bfs()
++        floor = {SS.S_room, SS.S_darkroom, SS.S_corr, SS.S_litcorr}
++        threats = self.get_visible_monsters()
++        for spot in self.neighbors(bl.y, bl.x, shuffle=False, diagonal=False):
++            if distance[spot] != 1 or level.objects[spot] not in floor or self.monster_tracker.monster_mask[spot]:
++                continue
++            if all(max(abs(int(m[1]) - spot[0]), abs(int(m[2]) - spot[1])) > 1 for m in threats):
++                return spot
++        return None
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self):
+@@ -3416,6 +3435,12 @@ class Agent:
+                 for item in items:
+                     if item.category == nh.POTION_CLASS and not item.is_unambiguous():
+                         yield True
++                        retreat = self._shallow_last_resort_retreat(adjacent)
++                        if retreat is not None:
++                            self._shallow_retreat_turn = self.blstats.time
++                            self.log(f'LAST RESORT: moving out of melee to mapped floor {retreat}')
++                            self.move(*retreat)
++                            return
+                         self.log(f'LAST RESORT: quaffing unknown {item.text!r}')
+                         self.inventory.quaff(item)
+                         return
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 7a8cff6..a8ce9a7 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9115838",
++  "name": "Caveman takes a mapped escape from early melee before a last-resort potion",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@265500166ee5f1e6c44bb65ef416aaceecdfbfdf",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
