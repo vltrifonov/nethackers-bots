@@ -1,0 +1,77 @@
+diff --git a/e0_base_dee75b/nhbot_orc_800e/dive_logic.py b/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
+index d2062d0..341d37a 100644
+--- a/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
++++ b/e0_base_dee75b/nhbot_orc_800e/dive_logic.py
+@@ -1558,6 +1558,8 @@ class DiveLogic:
+                 rescue or late_rescue or planned:
+             tag = ', rescue' if rescue else ', late rescue' if late_rescue else ', early' if planned else ''
+             agent.log(f'DIVE phase starts (milestone {gl.milestone.name}{tag})')
++            for context in getattr(agent, '_orc_weld_diag_contexts', ()):
++                agent.log(f'ROGUE_WELD_AT_DIVE {context!r}')
+             self.diving = True
+             self.dive_start_turn = agent.blstats.time
+             self.rescue = rescue or late_rescue
+diff --git a/e0_base_dee75b/nhbot_orc_800e/item/inventory.py b/e0_base_dee75b/nhbot_orc_800e/item/inventory.py
+index c5e7fda..d2eb331 100644
+--- a/e0_base_dee75b/nhbot_orc_800e/item/inventory.py
++++ b/e0_base_dee75b/nhbot_orc_800e/item/inventory.py
+@@ -1,5 +1,6 @@
+ import contextlib
+ import re
++import sys
+ from functools import partial
+ from itertools import chain
+ 
+@@ -122,8 +123,10 @@ class Inventory:
+         self.items.on_panic()
+ 
+     def update(self):
++        diag_before = self.items.main_hand
+         self.item_manager.update()
+         self.items.update()
++        self._orc_weld_diag_observe(diag_before)
+ 
+         # WR_BLIND_LOOK: sight is back on a square whose floor was never looked at -- look now (the engraving under us
+         # may be a good Elbereth that a blind '' would have us wipe and rewrite)
+@@ -146,6 +149,33 @@ class Inventory:
+ 
+         assert self.items_below_me is not None and self.letters_below_me is not None and self.engraving_below_me is not None
+ 
++    def _orc_weld_diag_observe(self, previous):
++        agent = self.agent
++        if agent.character.role != Character.ROGUE or agent.character.race != Character.ORC:
++            return
++        main = self.items.main_hand
++        if main is None or main.status != Item.CURSED or (previous is not None and previous.status == Item.CURSED):
++            return
++        contexts = getattr(agent, '_orc_weld_diag_contexts', [])
++        if len(contexts) >= 4 or any(old[0] == main.text for old in contexts):
++            return
++        tools = tuple(i.text for i in self.items if i.is_unambiguous() and i.object.name in ('pick-axe', 'dwarvish mattock'))
++        context = (main.text, int(agent.blstats.time), agent.current_level().key(),
++                   (previous.text, previous.status) if previous is not None else None,
++                   tools, getattr(agent, '_orc_weld_diag_request', None),
++                   agent._message_history[-8:] + [agent.message])
++        agent._orc_weld_diag_contexts = [*contexts, context]
++        agent.log(f'ROGUE_WELD_CONTEXT {context!r}')
++
++    def _orc_weld_diag_intent(self, item, caller):
++        agent = self.agent
++        if agent.character.role != Character.ROGUE or agent.character.race != Character.ORC:
++            return
++        main = self.items.main_hand
++        agent._orc_weld_diag_request = (int(agent.blstats.time), caller,
++                                        (main.text, main.status) if main is not None else None,
++                                        (item.text, item.status) if item is not None else None)
++
+     @contextlib.contextmanager
+     def panic_if_items_below_me_change(self):
+         old_items_below_me = self.items_below_me
+@@ -191,6 +221,7 @@ class Inventory:
+                 (item is not None and item.objs[0].bi and self.items.off_hand is not None):
+             return False
+ 
++        self._orc_weld_diag_intent(item, sys._getframe(1).f_code.co_name)
+         with self.agent.atom_operation():
+             self.agent.step(A.Command.WIELD)
+             if "Don't be ridiculous" in self.agent.message:
