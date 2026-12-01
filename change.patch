@@ -1,0 +1,82 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..5b7cb41 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -2127,6 +2127,17 @@ class DiveLogic:
+         except Exception:
+             return False
+ 
++    def _leocrotta_at_castle_chokepoint(self, level, here, near):
++        agent = self.agent
++        if len(near) != 1 or near[0][3].mname != 'leocrotta' or utils.adjacent(here, (near[0][1], near[0][2])):
++            return False
++        if level.objects[here] not in PLAIN_FLOOR or level.shop[here] or agent.in_pit():
++            return False
++        distance = agent.bfs()
++        exits = [p for p in agent.neighbors(*here, shuffle=False, diagonal=False) if distance[p] == 1]
++        return len(exits) == 2 and all(agent.glyphs[p] in PLAIN_FLOOR for p in exits) and \
++            (exits[0][0] == exits[1][0] or exits[0][1] == exits[1][1])
++
+     @Strategy.wrap
+     @_hold_loop
+     def elbereth_rest(self):
+@@ -2140,8 +2151,21 @@ class DiveLogic:
+         # a fast hitter (a leocrotta took a dive from 100 to 14 HP in 6 turns) can't be outrun: hide
+         # behind Elbereth as soon as HP falls fast, not only below 40%
+         falling = not resting and self._fast_hp_loss()
+-        if (bl.hitpoints >= threshold * bl.max_hitpoints and not falling) or \
+-                agent.current_level().dungeon_number == GEHENNOM:
++        level = agent.current_level()
++        here = (bl.y, bl.x)
++        near = None
++        early_ward = False
++        ward_cover = False
++        if self.diving and level.key() == self.castle.castle_key and agent.character.role == Character.SAMURAI:
++            near = self._near_hostiles()
++            guard = getattr(self, '_leocrotta_ward', None)
++            if guard is None:
++                early_ward = self._leocrotta_at_castle_chokepoint(level, here, near)
++            elif guard[0] == level.key() and guard[1] == here and bl.time < guard[2] and bl.hitpoints >= guard[3]:
++                ward_cover = len(near) == 1 and near[0][3].mname == 'leocrotta' and \
++                    agent.inventory.engraving_below_me.lower() == 'elbereth'
++        if (bl.hitpoints >= threshold * bl.max_hitpoints and not (falling or early_ward or ward_cover)) or \
++                level.dungeon_number == GEHENNOM:
+             self._elbereth_resting = False
+             yield False
+         if DIG_ESCAPE and self._dig_escape_action() is not None:
+@@ -2149,7 +2173,8 @@ class DiveLogic:
+             # behind (base-public s0 rested among Medusa-4's snakes, then fought them from the square)
+             self._elbereth_resting = False
+             yield False
+-        near = self._near_hostiles()
++        if near is None:
++            near = self._near_hostiles()
+         # a lone weak monster is better killed than hidden from (engraving gives it a free hit)
+         if len(near) == 1 and getattr(near[0][3], 'mlevel', 99) <= 2 and bl.hitpoints >= 6 and \
+                 not self._lone_weak_deadly(near[0]):
+@@ -2174,6 +2199,10 @@ class DiveLogic:
+             self._elbereth_resting = False
+             yield False
+         yield True
++        if early_ward:
++            # Use the warning turn before the first swing. A leocrotta can land six hits in one exchange.
++            self._leocrotta_ward = (level.key(), here, bl.time + 5, bl.hitpoints)
++            agent.log('CASTLE ward before leocrotta contact')
+         if not self._elbereth_resting:
+             agent.log(f'ELBERETH rest start: {[m[3].mname for m in near]}')
+         self._elbereth_resting = True
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..898e191 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "samurai-castle-leocrotta",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
