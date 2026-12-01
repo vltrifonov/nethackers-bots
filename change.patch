@@ -1,0 +1,29 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..6b13f60 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -8816,6 +8816,24 @@ class DiveLogic:
+                  if self._stairs_ok(level, y, x)]
+         if downs:
+             return self._stall_unblock(downs, 'stairs >')
++        bl = agent.blstats
++        if self.castle.castle_key == level.key() and self.castle.given_up and not agent.character.prop.blind and                 self.turns_on_level() >= 150 and bl.time - getattr(self, '_boxed_diagnostic_last', -1000) >= 300:
++            self._boxed_diagnostic_last = bl.time
++            pos = (int(bl.y), int(bl.x))
++            dis = agent.bfs()
++            options = []
++            for y, x in agent.neighbors(*pos, shuffle=False, diagonal=False):
++                if agent.glyphs[y, x] not in G.BOULDER:
++                    continue
++                mask = np.zeros_like(level.walkable)
++                mask[y, x] = True
++                opened = agent.bfs(open_mask=mask)
++                options.append((int(y), int(x), int(level.objects[y, x]), int((opened >= 0).sum())))
++            tool = self.digging_tool()
++            agent.log(f'CASTLE BOX DIAG pos={pos} reach={int((dis >= 0).sum())} '
++                      f'nearby={options} gear={getattr(tool, "text", None)!r} '
++                      f'pit={self._in_own_pit()} far_threats={len(agent.get_visible_monsters())} '
++                      f'history={self._hp_history[-5:]}')
+         # shallow levels only: below Dlvl 10 the maze levels, Medusa's and the castle (no '>' at all) have their own logic
+         # (ga-b1 jf43 s1 fired on Dlvl 28)
+         if not jf_config.STALL_DOWNSEARCH_TURNS or level.dungeon_number != Level.DUNGEONS_OF_DOOM or \
