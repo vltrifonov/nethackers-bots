@@ -1,0 +1,82 @@
+diff --git a/e0_base_dee75b/nhbot/agent.py b/e0_base_dee75b/nhbot/agent.py
+index d012388..34a5956 100644
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -3334,7 +3334,7 @@ class Agent:
+             return False
+         hp_ratio = self.blstats.hitpoints / self.blstats.max_hitpoints
+         low_hp = hp_ratio < 0.5 or (self.blstats.hitpoints < 10 and self.blstats.max_hitpoints > 10)
+-        return self.blstats.energy >= 5 and low_hp
++        return self.blstats.energy >= 5 and (low_hp or self.global_logic.dive.blind_medusa_crawl_recovery())
+ 
+     def should_cast_extra_heal(self):
+         if not self.spell_action_capacity():
+@@ -3385,6 +3385,7 @@ class Agent:
+ 
+         if self.should_cast_heal():
+             yield True
++            self.global_logic.dive._medusa_flood_crawl = None
+             self.cast('healing', direction=(0, 0))
+             self._deep_pray_after_heal()
+             return
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..e60971f 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -1044,6 +1044,7 @@ class DiveLogic:
+         self._raven_cycles = 0             # RAVEN_CYCLE climbs off the raven island
+         self._raven_arrival_turn = -1      # turn we last arrived on the current level
+         self._raven_flood_turn = -10       # turn a hole last filled with water on Medusa's level
++        self._medusa_flood_crawl = None    # successful crawl out of the just-flooded dig
+         self._raven_contact_turn = -100    # last turn a hostile was next to us / hurt us on the raven island
+         self._last_level_key = None
+         self._medusa_floods = 0            # holes that flooded on Medusa's level (MEDUSA_SKIP)
+@@ -1105,6 +1106,7 @@ class DiveLogic:
+             self._raven_arrival_turn = turn   # RAVEN_CYCLE: floods count per visit
+         if key == self.medusa_level and 'fills with water' in agent.message:
+             self._raven_flood_turn = turn
++        self._note_medusa_flood_crawl(key, turn)
+         if key == self.medusa_level and key not in self._raven_levels:
+             if DiveLogic.RAVEN is None:
+                 DiveLogic.RAVEN = MON.from_name('raven')
+@@ -3921,6 +3923,25 @@ class DiveLogic:
+             return None
+         return ('raven_gap', spot)
+ 
++    def _note_medusa_flood_crawl(self, key, turn):
++        agent = self.agent
++        char = agent.character
++        if self.diving and key == self.medusa_level and char.role == Character.MONK and char.race == Character.HUMAN \
++                and 0 <= turn - self._raven_flood_turn <= 1 and 'You try to crawl out of the water' in agent.message \
++                and 'Pheew!' in agent.message:
++            self._medusa_flood_crawl = (key, agent.blstats.y, agent.blstats.x, turn)
++
++    def blind_medusa_crawl_recovery(self):
++        """Cure blindness with the known healing spell immediately after crawling out of a flooded dig."""
++        if self._medusa_flood_crawl is None:
++            return False
++        agent = self.agent
++        bl = agent.blstats
++        key, y, x, turn = self._medusa_flood_crawl
++        return (agent.current_level().key(), bl.y, bl.x) == (key, y, x) and 0 <= bl.time - turn <= 1 and \
++            agent.character.prop.blind and bl.hitpoints < 0.75 * bl.max_hitpoints and \
++            not self._EEL_GRAB.search(agent.message)
++
+     def _eel_hold_escape_due(self):
+         """Held by an eel (or kraken) and not yet on an Elbereth written since the grab (a typo'd one is
+         rewritten: the drowning comes with the eel's next hit)."""
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..5f62fc4 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "monk-healing-after-medusa-flood",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
