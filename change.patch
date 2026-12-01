@@ -1,0 +1,39 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..d911664 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -1105,6 +1105,13 @@ class DiveLogic:
+             self._raven_arrival_turn = turn   # RAVEN_CYCLE: floods count per visit
+         if key == self.medusa_level and 'fills with water' in agent.message:
+             self._raven_flood_turn = turn
++        if key == self.medusa_level and self._EEL_GRAB.search(agent.message):
++            sig = (turn, agent.blstats.y, agent.blstats.x)
++            if getattr(self, '_readback_last_eel', None) != sig:
++                self._readback_last_eel = sig
++                agent.log(f'READBACK eel {sig} remembered={self._eel_hold_turn} '
++                          f'kit={[i.text for i in agent.inventory.items if i.is_wand()]} '
++                          f'ward={agent.inventory.engraving_below_me!r} message={agent.message[-250:]!r}')
+         if key == self.medusa_level and key not in self._raven_levels:
+             if DiveLogic.RAVEN is None:
+                 DiveLogic.RAVEN = MON.from_name('raven')
+@@ -3846,6 +3853,20 @@ class DiveLogic:
+                 if plan[0] == 'zap':
+                     return self._freeze_action() or plan   # MEDUSA_FREEZE: ice first, then the zap is sure
+                 return plan
++        if self.on_medusa_level() and self._in_own_pit() and \
++                getattr(self, '_readback_last_dig', None) != bl.time:
++            self._readback_last_dig = bl.time
++            y, x = int(bl.y), int(bl.x)
++            wet = self._wet_neighbours(y, x)
++            alt_dry = self._dig_walk_target(0)
++            alt_less_wet = self._dig_walk_target(wet - 1) if wet > 0 else None
++            dis = agent.bfs()
++            agent.log(f'READBACK pit {(y, x)} wet={wet} min={max_wet} '
++                      f'exits={self._crawl_exits(y, x)}/{self._crawl_exits(y, x, count_monsters=False)} '
++                      f'dry={alt_dry} dist={None if alt_dry is None else dis[alt_dry]} '
++                      f'lesswet={alt_less_wet} dist={None if alt_less_wet is None else dis[alt_less_wet]} '
++                      f'blind={agent.character.prop.blind} ward={agent.inventory.engraving_below_me!r} '
++                      f'near={[(m[3].mname, int(m[0])) for m in adjacent]}')
+         # our own pit is the best square of all (4 dig turns to the hole), even when the map shows the pit
+         # there (#terrain or invisibility write S_pit at our square). A staircase we just took shows us, not
+         # the stairs, so the map doesn't know it (base-public s6 wasted its first turn on Medusa-3 on "The
