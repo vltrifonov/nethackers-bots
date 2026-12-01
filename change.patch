@@ -1,0 +1,36 @@
+diff --git a/e0_base_dee75b/nhbot_dt736_abi/combat/fight_heur.py b/e0_base_dee75b/nhbot_dt736_abi/combat/fight_heur.py
+index 9d60e21..e41dfaf 100644
+--- a/e0_base_dee75b/nhbot_dt736_abi/combat/fight_heur.py
++++ b/e0_base_dee75b/nhbot_dt736_abi/combat/fight_heur.py
+@@ -186,6 +186,8 @@ def ranger_point_blank_priority(agent, monster, default):
+             ret += 15
+         if 'were' in mon.mname:
+             ret += 1
++        if agent.character.race == agent.character.ORC and focus_ignorer(agent, mon):
++            ret += jf_config.AT_FOCUS
+         return ret
+     except Exception:
+         return default
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..77a37c3 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "orc-ranger-ready-shot-focus",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
+@@ -45,6 +46,7 @@
+     "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
+   ],
+   "influences": [
++    "github.com/vltrifonov/nethackers-bots@616e692daa821569c55b438f62fc8d1b70e68b3e",
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
+     "github.com/CleverShovel/nethacker@29ab0a7a56c47bcdc90548d726aa305ff3491023",
+     "github.com/CleverShovel/nethacker@9dc0822a3c90a39dad16684bd2014f611d0bebee",
