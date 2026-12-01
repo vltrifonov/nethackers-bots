@@ -1,0 +1,20 @@
+diff --git a/e0_base_dee75b/nhbot_dt448_main/agent.py b/e0_base_dee75b/nhbot_dt448_main/agent.py
+index 2a4e94a..07ea854 100644
+--- a/e0_base_dee75b/nhbot_dt448_main/agent.py
++++ b/e0_base_dee75b/nhbot_dt448_main/agent.py
+@@ -2065,6 +2065,15 @@ class Agent:
+ 
+         else:
+             from_y, from_x = self.blstats.y, self.blstats.x
++            level = self.current_level()
++            if self.global_logic.dive.castle.castle_key == level.key() and \
++                    (self.in_pit() or any('crawl to the edge of the pit' in msg for msg in self._message_history[-8:])):
++                here = (from_y, from_x)
++                dis = self.bfs()
++                options = [(int(y), int(x), int(dis[y, x]), int(level.objects[y, x]), int(self.glyphs[y, x]),
++                            bool(self.monster_tracker.monster_mask[y, x])) for y, x in self.neighbors(*here, shuffle=False)]
++                self.log(f'PIT move context from={here} to={(expected_y, expected_x)} '
++                         f'pit={self.in_pit()} nearby={options}, msg={self.message[:120]!r}')
+             self.direction(dir)
+ 
+             if self.blstats.y != expected_y or self.blstats.x != expected_x:
