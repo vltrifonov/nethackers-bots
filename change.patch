@@ -1,0 +1,63 @@
+diff --git a/e0_base_dee75b/pf_pa_5c1186c/agent.py b/e0_base_dee75b/pf_pa_5c1186c/agent.py
+index 77e71a5..7bfbf89 100644
+--- a/e0_base_dee75b/pf_pa_5c1186c/agent.py
++++ b/e0_base_dee75b/pf_pa_5c1186c/agent.py
+@@ -2443,6 +2443,34 @@ class Agent:
+         self.inventory.arrange_items().run()
+         self.inventory.unreachable_items_until[self.inventory._here()] = self.blstats.time + 5000
+ 
++    def _back_away_from_fleeing_mimic(self, target_y, target_x):
++        bl = self.blstats
++        target = (target_y, target_x)
++        here = (bl.y, bl.x)
++        level = self.current_level()
++        attack = self._attack_ctx
++        if self.character.role != Character.ROGUE or not level.shop[here] or \
++                bl.hitpoints * 3 > bl.max_hitpoints * 2 or self.character.prop.blind or \
++                self.character.prop.hallu or self.in_pit() or attack is None or \
++                attack[:4] != (bl.time - 1, target, None, here) or \
++                'You strike the giant mimic from behind!' not in self.message:
++            return False
++        # Native backstab text confirms both that the mimic is fleeing and that it is not holding us.
++        monsters = self.get_visible_monsters()
++        if len(monsters) != 1 or monsters[0][1:3] != target or monsters[0][3].mname != 'giant mimic':
++            return False
++        dis = self.bfs()
++        dry_floor = (SS.S_room, SS.S_darkroom, SS.S_corr, SS.S_litcorr)
++        for step in self.neighbors(*here, shuffle=False, diagonal=False):
++            if dis[step] == 1 and self.glyphs[step] in dry_floor and not self.monster_tracker.monster_mask[step] \
++                    and max(abs(step[0] - target_y), abs(step[1] - target_x)) >= 2:
++                self.move(*step)
++                glyph = monsters[0][4]
++                self._fight_ignored[(level.key(), glyph)] = [target_y, target_x, bl.time + 12, False]
++                self.log(f'MIMIC disengage to {tuple(map(int, step))} after a confirmed backstab')
++                return True
++        return False
++
+     def _fight2_perform_action(self, best_action, wait_counter):
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+@@ -2456,6 +2484,8 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            if self._back_away_from_fleeing_mimic(target_y, target_x):
++                return 0
+             if self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..1a3c2fc 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "rogue-mimic-disengage",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
