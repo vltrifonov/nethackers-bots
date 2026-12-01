@@ -1,0 +1,195 @@
+diff --git a/e1_hed_b81587/nhbot/agent.py b/e1_hed_b81587/nhbot/agent.py
+index ee64cdf..cbe4c6d 100644
+--- a/e1_hed_b81587/nhbot/agent.py
++++ b/e1_hed_b81587/nhbot/agent.py
+@@ -81,6 +81,8 @@ class Agent:
+         self._last_resort_stairs_turn = -10 ** 9
+         self._last_resort_dig_turn = -1   # LAST_RESORT_DIG: at most one zap per turn
+         self._last_resort_tele_turn = None
++        self._last_frost_hit_turn = -10 ** 9
++        self._last_frost_ring_attempt = -10 ** 9
+         self._last_resort_zapped = set()  # LR_WAND_ONCE: glyphs of unknown wands the last resort already zapped
+         self.prayer_failed = False
+         self._monk_meat_meals = 0
+@@ -630,6 +632,8 @@ class Agent:
+ 
+         self.blstats = BLStats(*self.last_observation['blstats'])
+         self.glyphs = self.last_observation['glyphs']
++        if 'The blast of frost hits you!' in self.message:
++            self._last_frost_hit_turn = self.blstats.time
+ 
+         if self._prayer_model_active():
+             try:
+@@ -3341,6 +3345,27 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _frost_breath_ring(self):
++        """Equip known cold resistance while fresh frost damage is still dangerous."""
++        from .item.ring_amulet_logic import _free_slot, _safe_to_put_on
++
++        bl = self.blstats
++        prop = self.character.prop
++        dive = self.global_logic.dive
++        if self.character.role != Character.WIZARD or not dive.diving or \
++                not 0 <= bl.time - self._last_frost_hit_turn <= 1 or \
++                bl.time - self._last_frost_ring_attempt <= jf_config.RANGED_BREAK_TURNS or \
++                not dive._fast_hp_loss() or prop.blind or prop.confusion or prop.stun or prop.hallu or \
++                prop.polymorph or self.hands_welded() or self.inventory.items.gloves is not None or \
++                utils.any_in(self.glyphs, G.SWALLOW):
++            return None
++        rings = [item for item in self.inventory.items if item.category == nh.RING_CLASS and
++                 item.is_unambiguous() and item.object.name == 'cold resistance']
++        if any(item.equipped for item in rings):
++            return None
++        return next((item for item in rings if item.shop_status != Item.UNPAID and
++                     _safe_to_put_on(self.inventory, item) and _free_slot(self.inventory, item)), None)
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self, rescue_priority=False):
+@@ -3484,6 +3509,14 @@ class Agent:
+             yield False
+             return
+ 
++        frost_ring = self._frost_breath_ring()
++        if frost_ring is not None:
++            yield True
++            self._last_frost_ring_attempt = self.blstats.time
++            self.log('FROST RESPONSE: wearing known cold resistance')
++            self.inventory.put_on(frost_ring)
++            return
++
+         # Last resort (LAST_RESORT): about to die, no safe prayer, a hostile adjacent. The game is
+         # usually lost here, so gambles have positive value for a max-progress score: stairs (down
+         # also banks depth), unknown wands at the attacker, unknown potions, unknown scrolls.
+diff --git a/e3_hed_e3ce2e/nhbot/agent.py b/e3_hed_e3ce2e/nhbot/agent.py
+index ee64cdf..cbe4c6d 100644
+--- a/e3_hed_e3ce2e/nhbot/agent.py
++++ b/e3_hed_e3ce2e/nhbot/agent.py
+@@ -81,6 +81,8 @@ class Agent:
+         self._last_resort_stairs_turn = -10 ** 9
+         self._last_resort_dig_turn = -1   # LAST_RESORT_DIG: at most one zap per turn
+         self._last_resort_tele_turn = None
++        self._last_frost_hit_turn = -10 ** 9
++        self._last_frost_ring_attempt = -10 ** 9
+         self._last_resort_zapped = set()  # LR_WAND_ONCE: glyphs of unknown wands the last resort already zapped
+         self.prayer_failed = False
+         self._monk_meat_meals = 0
+@@ -630,6 +632,8 @@ class Agent:
+ 
+         self.blstats = BLStats(*self.last_observation['blstats'])
+         self.glyphs = self.last_observation['glyphs']
++        if 'The blast of frost hits you!' in self.message:
++            self._last_frost_hit_turn = self.blstats.time
+ 
+         if self._prayer_model_active():
+             try:
+@@ -3341,6 +3345,27 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _frost_breath_ring(self):
++        """Equip known cold resistance while fresh frost damage is still dangerous."""
++        from .item.ring_amulet_logic import _free_slot, _safe_to_put_on
++
++        bl = self.blstats
++        prop = self.character.prop
++        dive = self.global_logic.dive
++        if self.character.role != Character.WIZARD or not dive.diving or \
++                not 0 <= bl.time - self._last_frost_hit_turn <= 1 or \
++                bl.time - self._last_frost_ring_attempt <= jf_config.RANGED_BREAK_TURNS or \
++                not dive._fast_hp_loss() or prop.blind or prop.confusion or prop.stun or prop.hallu or \
++                prop.polymorph or self.hands_welded() or self.inventory.items.gloves is not None or \
++                utils.any_in(self.glyphs, G.SWALLOW):
++            return None
++        rings = [item for item in self.inventory.items if item.category == nh.RING_CLASS and
++                 item.is_unambiguous() and item.object.name == 'cold resistance']
++        if any(item.equipped for item in rings):
++            return None
++        return next((item for item in rings if item.shop_status != Item.UNPAID and
++                     _safe_to_put_on(self.inventory, item) and _free_slot(self.inventory, item)), None)
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self, rescue_priority=False):
+@@ -3484,6 +3509,14 @@ class Agent:
+             yield False
+             return
+ 
++        frost_ring = self._frost_breath_ring()
++        if frost_ring is not None:
++            yield True
++            self._last_frost_ring_attempt = self.blstats.time
++            self.log('FROST RESPONSE: wearing known cold resistance')
++            self.inventory.put_on(frost_ring)
++            return
++
+         # Last resort (LAST_RESORT): about to die, no safe prayer, a hostile adjacent. The game is
+         # usually lost here, so gambles have positive value for a max-progress score: stairs (down
+         # also banks depth), unknown wands at the attacker, unknown potions, unknown scrolls.
+diff --git a/e4_hed_213a5e/nhbot/agent.py b/e4_hed_213a5e/nhbot/agent.py
+index ee64cdf..cbe4c6d 100644
+--- a/e4_hed_213a5e/nhbot/agent.py
++++ b/e4_hed_213a5e/nhbot/agent.py
+@@ -81,6 +81,8 @@ class Agent:
+         self._last_resort_stairs_turn = -10 ** 9
+         self._last_resort_dig_turn = -1   # LAST_RESORT_DIG: at most one zap per turn
+         self._last_resort_tele_turn = None
++        self._last_frost_hit_turn = -10 ** 9
++        self._last_frost_ring_attempt = -10 ** 9
+         self._last_resort_zapped = set()  # LR_WAND_ONCE: glyphs of unknown wands the last resort already zapped
+         self.prayer_failed = False
+         self._monk_meat_meals = 0
+@@ -630,6 +632,8 @@ class Agent:
+ 
+         self.blstats = BLStats(*self.last_observation['blstats'])
+         self.glyphs = self.last_observation['glyphs']
++        if 'The blast of frost hits you!' in self.message:
++            self._last_frost_hit_turn = self.blstats.time
+ 
+         if self._prayer_model_active():
+             try:
+@@ -3341,6 +3345,27 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _frost_breath_ring(self):
++        """Equip known cold resistance while fresh frost damage is still dangerous."""
++        from .item.ring_amulet_logic import _free_slot, _safe_to_put_on
++
++        bl = self.blstats
++        prop = self.character.prop
++        dive = self.global_logic.dive
++        if self.character.role != Character.WIZARD or not dive.diving or \
++                not 0 <= bl.time - self._last_frost_hit_turn <= 1 or \
++                bl.time - self._last_frost_ring_attempt <= jf_config.RANGED_BREAK_TURNS or \
++                not dive._fast_hp_loss() or prop.blind or prop.confusion or prop.stun or prop.hallu or \
++                prop.polymorph or self.hands_welded() or self.inventory.items.gloves is not None or \
++                utils.any_in(self.glyphs, G.SWALLOW):
++            return None
++        rings = [item for item in self.inventory.items if item.category == nh.RING_CLASS and
++                 item.is_unambiguous() and item.object.name == 'cold resistance']
++        if any(item.equipped for item in rings):
++            return None
++        return next((item for item in rings if item.shop_status != Item.UNPAID and
++                     _safe_to_put_on(self.inventory, item) and _free_slot(self.inventory, item)), None)
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self, rescue_priority=False):
+@@ -3484,6 +3509,14 @@ class Agent:
+             yield False
+             return
+ 
++        frost_ring = self._frost_breath_ring()
++        if frost_ring is not None:
++            yield True
++            self._last_frost_ring_attempt = self.blstats.time
++            self.log('FROST RESPONSE: wearing known cold resistance')
++            self.inventory.put_on(frost_ring)
++            return
++
+         # Last resort (LAST_RESORT): about to die, no safe prayer, a hostile adjacent. The game is
+         # usually lost here, so gambles have positive value for a max-progress score: stairs (down
+         # also banks depth), unknown wands at the attacker, unknown potions, unknown scrolls.
