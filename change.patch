@@ -1,0 +1,23 @@
+diff --git a/e0_base_dee75b/pf_dt448_s25/dive_logic.py b/e0_base_dee75b/pf_dt448_s25/dive_logic.py
+index e6934c1..b2f304f 100644
+--- a/e0_base_dee75b/pf_dt448_s25/dive_logic.py
++++ b/e0_base_dee75b/pf_dt448_s25/dive_logic.py
+@@ -5838,6 +5838,18 @@ class DiveLogic:
+         self.__dict__.setdefault('_engrave_turn', {})[spot] = bl.time
+         agent.log(f'DIVE Elbereth before digging{" (blind)" if blind else ""}'
+                   f'{" in the pit" if spot[3] else ""}: {[m[3].mname for m in near]}')
++        if agent.character.role == Character.RANGER and agent.character.race == Character.ELF and \
++                any(m[3].mname == 'winged gargoyle' and max(abs(m[1]-bl.y), abs(m[2]-bl.x)) == 1 for m in near):
++            known = getattr(agent.global_logic, 'known', None)
++            inv = agent.inventory
++            items = [(i.text, [o.name for o in i.objs], i.status, i.uses, i.shop_status, inv.is_known_empty(i))
++                     for i in inv.items]
++            agent.log(f'GARGOYLE_RESOURCE_CONTEXT pos={(bl.y,bl.x)} own_pit={spot[3]} '
++                      f'ac={bl.armor_class} ward={inv.engraving_below_me!r} '
++                      f'terrain={agent.current_level().objects[bl.y,bl.x]} '
++                      f'known_teleport_ok={known._teleport_ok() if known is not None else None} '
++                      f'known_unpaid={known._unpaid() if known is not None else None} '
++                      f'known_dig={getattr(self._dig_wand(),"text",None)!r} items={items!r}')
+         agent.engrave('Elbereth')
+         return True
+ 
