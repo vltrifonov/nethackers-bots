@@ -1,0 +1,41 @@
+diff --git a/e0_base_dee75b/nhbot_v2/dive_logic.py b/e0_base_dee75b/nhbot_v2/dive_logic.py
+index 4b45f91..1b0f9e2 100644
+--- a/e0_base_dee75b/nhbot_v2/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v2/dive_logic.py
+@@ -3345,6 +3345,18 @@ class DiveLogic:
+         level = agent.current_level()
+         what, arg = action
+         monsters = agent.get_visible_monsters()
++        bl = agent.blstats
++        if (what == 'dig' and bl.depth >= 10 and self.shot_recently()
++                and bl.time != getattr(self, '_barb_ranged_diag_turn', None)):
++            self._barb_ranged_diag_turn = bl.time
++            pos = (int(bl.y),int(bl.x))
++            dis = agent.bfs()
++            near = [(int(y),int(x),int(dis[y,x]),int(level.objects[y,x]),int(agent.glyphs[y,x]),
++                     bool(agent.monster_tracker.monster_mask[y,x])) for y,x in agent.neighbors(*pos,shuffle=False)]
++            items = [(i.text, i.is_unambiguous()) for i in agent.inventory.items]
++            agent.log(f'BARB RANGED PIT DIAG pos={pos} pit={agent.in_pit()} nearby={near} '
++                      f'threats={[(m[3].mname,int(m[1]),int(m[2])) for m in monsters]} '
++                      f'inventory={items!r} msg={(agent.message or "")[:170]!r}')
+         if what == 'eel':
+             agent.log('DIVE held by an eel: Elbereth to make it let go')
+             self._eel_engraved = agent.blstats.time
+@@ -6087,6 +6099,17 @@ class DiveLogic:
+         agent = self.agent
+         key = agent.current_level().key()
+         spot = (agent.blstats.y, agent.blstats.x)
++        bl = agent.blstats
++        if (bl.depth >= 10 and self.shot_recently() and self._in_own_pit()
++                and bl.time != getattr(self, '_barb_tele_diag_t', None)):
++            self._barb_tele_diag_t = bl.time
++            known = agent.global_logic.known
++            scroll = known._tele_scroll()
++            danger = known._danger()
++            agent.log(f'BARB TELE DIAG pos={spot} hp_hist={self._hp_history[-8:]} hp={bl.hitpoints}/{bl.max_hitpoints} '
++                      f'danger={None if danger is None else danger[1:]} legal={known._teleport_ok()} '
++                      f'paid={not known._unpaid()} scroll={getattr(scroll,"text",None)!r} '
++                      f'last_prayer={agent.last_prayer_turn} msg={(agent.message or "")[:130]!r}')
+         if DIG_BOULDER_FIX and self._boulder_blocks_dig(key, spot):
+             return
+         if self._elbereth_before_digging():
