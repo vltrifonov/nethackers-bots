@@ -1,0 +1,21 @@
+diff --git a/e0_base_dee75b/pf_vk_s25/mino_guard.py b/e0_base_dee75b/pf_vk_s25/mino_guard.py
+index 6600725..b03d805 100644
+--- a/e0_base_dee75b/pf_vk_s25/mino_guard.py
++++ b/e0_base_dee75b/pf_vk_s25/mino_guard.py
+@@ -348,6 +348,16 @@ class MinoGuard:
+         for plan in self._candidates():
+             if self._blocked.get(self._block_key(plan), -1) < turn:
+                 return plan
++        agent = self.agent
++        awake = [m for m in self._minos() if not self._frozen(m)]
++        if awake and awake[0][0] <= 1 and turn != getattr(self, '_mino_step_diag_turn', None):
++            self._mino_step_diag_turn = turn
++            bl = agent.blstats
++            step = self._step_away(awake)
++            visible = [(m[3].mname, int(m[1]), int(m[2])) for m in agent.get_visible_monsters()]
++            agent.log(f'MINO STEP DIAG no normal plan, at={(int(bl.y), int(bl.x))} '
++                      f'next={step} on_pit={agent.in_pit()} hp_recent={self.dive._hp_history[-5:]} '
++                      f'visible={visible} prayer_first={self._prayer_first()} {(agent.message or "")[:100]!r}')
+         return None
+ 
+     @staticmethod
