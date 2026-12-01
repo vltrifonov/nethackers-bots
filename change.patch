@@ -1,0 +1,76 @@
+diff --git a/e1_hed_b81587/nhbot/castle_logic.py b/e1_hed_b81587/nhbot/castle_logic.py
+index ceef8dc..e9028b1 100644
+--- a/e1_hed_b81587/nhbot/castle_logic.py
++++ b/e1_hed_b81587/nhbot/castle_logic.py
+@@ -1171,6 +1171,62 @@ class CastlePassage:
+             return True
+         return False
+ 
++    def _front_harp_probe(self):
++        agent = self.agent
++        bl = agent.blstats
++        prop = agent.character.prop
++        if self._tries.get('front_harp_done') or self._tries.get('front_harp_steps', 0) >= 30 or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or \
++                self.levitating() or not self.dive.diving or agent._critically_low_hp():
++            return False
++        harp = next((item for item in self._items() if item.category == nh.TOOL_CLASS and item.objs and
++                     all(obj.name in ('wooden harp', 'magic harp') for obj in item.objs)), None)
++        if harp is None or self.dive.digging_tool() is None:
++            return False
++        self._tries['front_harp_steps'] = self._tries.get('front_harp_steps', 0) + 1
++        stage, player = (3, 8), (4, 8)
++        pos = self._pos()
++        if pos not in (stage, player):
++            if not self._tries.get('front_harp_moving'):
++                self._tries['front_harp_moving'] = True
++                self._log(f'FRONT HARP PROBE approaching dry {stage} from {pos} with {harp.text!r}')
++            return self._approach(stage)
++        level = agent.current_level()
++        target = to_bot(*player)
++        span, bridge_wall = (agent.glyphs[to_bot(*p)] for p in ((5, 8), (6, 8)))
++        threats = self.dive._near_hostiles(radius=2)
++        self._log(f'FRONT HARP PROBE pos={pos} span={span} bridge_wall={bridge_wall} '
++                  f'target_terrain={level.objects[target]} target_walkable={bool(level.walkable[target])} '
++                  f'threats={[(m[1], m[2], m[3].mname) for m in threats]}')
++        if span != SS.S_pool or bridge_wall not in (SS.S_hcdbridge, SS.S_vcdbridge) or \
++                not level.walkable[target] or level.objects[target] not in G.VISIBLE_FLOOR or \
++                agent.monster_tracker.monster_mask[target] or threats or self._condition(nh.BL_MASK_DEAF):
++            return False
++        if pos == stage:
++            agent.move(*target)
++            return True
++        if agent.in_pit():
++            return False
++        self._tries['front_harp_done'] = True
++        letter = agent.inventory.items.get_letter(harp)
++
++        def replies():
++            if 'What do you want to use or apply?' not in agent.single_message:
++                return
++            yield letter
++            if 'Improvise?' not in agent.single_message:
++                return
++            yield 'n'
++            if 'Play the passtune?' in agent.single_message:
++                yield 'n'
++            if 'What tune are you playing?' in agent.single_message:
++                self._log(f'FRONT HARP PROBE reached native tune prompt: {agent.single_message!r}')
++                yield A.Command.ESC
++
++        with agent.atom_operation():
++            agent.step(A.Command.APPLY, replies())
++        return True
++
+     def plan_step(self):
+         """Dive plan hook on the castle level while still on the west side: walk to the courtyard, then
+         freeze the moat or try what might lift us over it. False: nothing (left) to try."""
+@@ -1198,6 +1254,8 @@ class CastlePassage:
+         if jf_config.BREACH_WANDS and self._wand_test_step():
+             return True
+         if not plan and cold is None:
++            if self._front_harp_probe():
++                return True
+             self._give_up('nothing that crosses water')
+             return False
+         pos = self._pos()
