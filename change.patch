@@ -1,0 +1,47 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..cfe9056 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -8816,6 +8816,8 @@ class DiveLogic:
+                  if self._stairs_ok(level, y, x)]
+         if downs:
+             return self._stall_unblock(downs, 'stairs >')
++        if jf_log.enabled():
++            self._trace_boxed_pit_route()
+         # shallow levels only: below Dlvl 10 the maze levels, Medusa's and the castle (no '>' at all) have their own logic
+         # (ga-b1 jf43 s1 fired on Dlvl 28)
+         if not jf_config.STALL_DOWNSEARCH_TURNS or level.dungeon_number != Level.DUNGEONS_OF_DOOM or \
+@@ -8831,6 +8833,33 @@ class DiveLogic:
+                       f'the unseen part of the level')
+         return self._search_toward_void(lambda: bool(self.down_targets()), since, 0)
+ 
++    def _trace_boxed_pit_route(self):
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        here = (int(bl.y), int(bl.x))
++        if bl.depth < jf_config.CASTLE_SCARE_DEPTH or level.objects[here] not in PITS or \
++                self.turns_on_level() < jf_config.STALL_MIN_TURNS or (agent.bfs() >= 0).sum() != 1:
++            return
++        marker = (level.key(), here)
++        if getattr(self, '_trace_boxed_pit', None) == marker:
++            return
++        self._trace_boxed_pit = marker
++        stairs = list(zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()))
++        rows = []
++        for pos in agent.neighbors(*here, shuffle=False, diagonal=False):
++            if level.objects[pos] not in PITS and agent.glyphs[pos] not in G.BOULDER:
++                continue
++            mask = np.zeros(level.walkable.shape, dtype=bool)
++            mask[pos] = True
++            dis = agent.bfs(open_mask=mask)
++            rows.append((tuple(map(int, pos)), int(level.objects[pos]), int(agent.glyphs[pos]),
++                         bool(level.forbidden[pos]), bool(agent.monster_tracker.monster_mask[pos]),
++                         [int(dis[stair]) for stair in stairs], int((dis >= 0).sum())))
++        hand = agent.inventory.items.main_hand
++        agent.log(f'BOXED_PIT_DIAG at={here} stairs={stairs} rows={rows} in_pit={agent.in_pit()} '
++                  f'known_weapon={None if hand is None else hand.text!r} near={len(self._near_hostiles(radius=2))}')
++
+     _BOULDER_STUCK = ('in vain', 'Perhaps that', 'monster behind', 'You try to move', 'carrying too much to get through',
+                       'will not fit')
+ 
