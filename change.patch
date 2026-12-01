@@ -1,0 +1,161 @@
+diff --git a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+index b391b1c..dabea75 100644
+--- a/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
++++ b/e0_base_dee75b/pf_vlom_9ef4063/dive_logic.py
+@@ -4768,6 +4768,8 @@ class DiveLogic:
+         if not near:
+             if self._walk_through_traps(climbing=direction == '<'):
+                 return self._take_stairs(stairs, direction)
++            if direction == '<' and self._lighten_shield_for_mines_exit(stairs):
++                return True
+             return False
+         d, (y, x) = min(near)
+         if not utils.adjacent(pos, (y, x)):
+@@ -4779,6 +4781,59 @@ class DiveLogic:
+         agent.move(agent.calc_direction(pos[0], pos[1], y, x))
+         return True
+ 
++    def _lighten_shield_for_mines_exit(self, stairs):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        here = (bl.y, bl.x)
++        visit = self._visit_start
++        if not self.diving or char.role != Character.HEALER or char.race != Character.GNOME or \
++                level.dungeon_number != Level.GNOMISH_MINES or level.level_number != 1 or \
++                self.turns_on_level() < MINES_STUCK_TURNS or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph or bl.hitpoints * 3 < 2 * bl.max_hitpoints or \
++                agent.hands_welded() or level.shop[here] or getattr(self, '_shield_squeeze_visit', None) == visit:
++            return False
++        inv = agent.inventory
++        items = inv.items
++        shield = items.off_hand
++        if items.total_weight <= 600 or shield is None or not shield.is_armor() or \
++                not shield.is_unambiguous() or shield.status == Item.CURSED or shield.shop_status != Item.NOT_SHOP or \
++                items.total_weight - shield.weight() > 600:
++            return False
++        if any(m[3].mname not in ('gas spore', 'floating eye') for m in self._near_hostiles(radius=2)):
++            return False
++        distance = agent.bfs()
++        if any(distance[stair] >= 0 for stair in stairs):
++            return False
++        squeezed = agent.bfs(force_squeeze=True)
++        if not any(squeezed[stair] >= 0 for stair in stairs):
++            return False
++
++        self._shield_squeeze_visit = visit
++        letter = items.get_letter(shield)
++        with agent.atom_operation():
++            if not inv.takeoff(shield):
++                return False
++            if agent.current_level().key() != key or (agent.blstats.y, agent.blstats.x) != here or \
++                    agent.blstats.hitpoints * 3 < 2 * agent.blstats.max_hitpoints:
++                return True
++            items.update()
++            removed = next((it for item_letter, it in zip(items.all_letters, items.all_items)
++                            if item_letter == letter), None)
++            if removed is None or removed.equipped or not removed.is_unambiguous() or \
++                    removed.object != shield.object or not removed.can_be_dropped_from_inventory():
++                return True
++            # Keep the freed weight until the stair is reached; pickup would close the squeeze again.
++            agent._squeeze_cap_until = agent.blstats.time + 300
++            inv.unreachable_items_until[(*key, *here)] = agent.blstats.time + 5000
++            agent.log(f'MINES SQUEEZE: leaving {shield.text!r} to reach the up stairs')
++            inv.drop(removed, smart=False)
++            agent.last_bfs_step = -1
++        return True
++
+     def return_to_main_dungeon(self):
+         """Back to the main line from a side branch: up out of the Mines, down out of Sokoban."""
+         agent = self.agent
+diff --git a/e2_hed_8e23ec/nhbot/dive_logic.py b/e2_hed_8e23ec/nhbot/dive_logic.py
+index 21e0650..4b8ac5a 100644
+--- a/e2_hed_8e23ec/nhbot/dive_logic.py
++++ b/e2_hed_8e23ec/nhbot/dive_logic.py
+@@ -8528,6 +8528,8 @@ class DiveLogic:
+         if not near:
+             if self._walk_through_traps(climbing=direction == '<'):
+                 return self._take_stairs(stairs, direction)
++            if direction == '<' and self._lighten_shield_for_mines_exit(stairs):
++                return True
+             # STALL_SESSILE / STALL_BOULDER: cut off by a mold or floating eye in a corridor, or by boulders
+             if self._stall_unblock([(int(p[0]), int(p[1])) for p in stairs], f'stairs {direction}'):
+                 return True
+@@ -8945,6 +8947,59 @@ class DiveLogic:
+             self._dig_blocked_until = agent.blstats.time + 100
+         agent.last_bfs_step = -1
+ 
++    def _lighten_shield_for_mines_exit(self, stairs):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        here = (bl.y, bl.x)
++        visit = self._visit_start
++        if not self.diving or char.role != Character.HEALER or char.race != Character.GNOME or \
++                level.dungeon_number != Level.GNOMISH_MINES or level.level_number != 1 or \
++                self.turns_on_level() < MINES_STUCK_TURNS or prop.blind or prop.hallu or prop.confusion or \
++                prop.stun or prop.polymorph or bl.hitpoints * 3 < 2 * bl.max_hitpoints or \
++                agent.hands_welded() or level.shop[here] or getattr(self, '_shield_squeeze_visit', None) == visit:
++            return False
++        inv = agent.inventory
++        items = inv.items
++        shield = items.off_hand
++        if items.total_weight <= 600 or shield is None or not shield.is_armor() or \
++                not shield.is_unambiguous() or shield.status == Item.CURSED or shield.shop_status != Item.NOT_SHOP or \
++                items.total_weight - shield.weight() > 600:
++            return False
++        if any(m[3].mname not in ('gas spore', 'floating eye') for m in self._near_hostiles(radius=2)):
++            return False
++        distance = agent.bfs()
++        if any(distance[stair] >= 0 for stair in stairs):
++            return False
++        squeezed = agent.bfs(force_squeeze=True)
++        if not any(squeezed[stair] >= 0 for stair in stairs):
++            return False
++
++        self._shield_squeeze_visit = visit
++        letter = items.get_letter(shield)
++        with agent.atom_operation():
++            if not inv.takeoff(shield):
++                return False
++            if agent.current_level().key() != key or (agent.blstats.y, agent.blstats.x) != here or \
++                    agent.blstats.hitpoints * 3 < 2 * agent.blstats.max_hitpoints:
++                return True
++            items.update()
++            removed = next((it for item_letter, it in zip(items.all_letters, items.all_items)
++                            if item_letter == letter), None)
++            if removed is None or removed.equipped or not removed.is_unambiguous() or \
++                    removed.object != shield.object or not removed.can_be_dropped_from_inventory():
++                return True
++            # Keep the freed weight until the stair is reached; pickup would close the squeeze again.
++            agent._squeeze_cap_until = agent.blstats.time + 300
++            inv.unreachable_items_until[(*key, *here)] = agent.blstats.time + 5000
++            agent.log(f'MINES SQUEEZE: leaving {shield.text!r} to reach the up stairs')
++            inv.drop(removed, smart=False)
++            agent.last_bfs_step = -1
++        return True
++
+     def return_to_main_dungeon(self):
+         """Back to the main line from a side branch: up out of the Mines, down out of Sokoban."""
+         agent = self.agent
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..fa77b2c 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Healer shield removal for a confirmed Mines squeeze",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
