@@ -1,0 +1,88 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..4ac4cdb 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -1031,6 +1031,8 @@ class DiveLogic:
+         self._home_search = {}             # level key -> turn the dive began searching it for its digger
+         self.medusa_level = None           # level key of Medusa's level once seen (see MEDUSA_WET_SQUARES)
+         self._pit_at = None                # (level key, (y, x)) of the pit we dug and still stand in
++        self._gas_recovery = None
++        self._gas_recovery_attempt = None
+         self._dig_applies = {}             # level key -> all pick-axe applies (DIG_TRY_FIX)
+         self._max_wet_cache = None         # (turn, level key, max_wet) for _dig_max_wet
+         self._hurt_on_elbereth = -1        # last turn HP fell while we stood on an intact Elbereth
+@@ -1072,6 +1074,7 @@ class DiveLogic:
+         level = agent.current_level()
+         key = level.key()
+         turn = agent.blstats.time
++        self._note_gas_recovery()
+         if not self._hp_history or self._hp_history[-1][0] != turn:
+             if self._hp_history and agent.blstats.hitpoints < self._hp_history[-1][1] and \
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
+@@ -8029,6 +8032,41 @@ class DiveLogic:
+             return None
+         return 'rest'
+ 
++    def _note_gas_recovery(self):
++        agent = self.agent
++        if self.diving and 'The gas cloud enveloping you dissipates.' in agent.message:
++            bl = agent.blstats
++            self._gas_recovery = (agent.current_level().key(), (bl.y, bl.x), bl.time)
++
++    def _gas_recovery_escape(self):
++        """Use the lone visibly clear square when poison still fills the passage around us."""
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        spot = (bl.y, bl.x)
++        current = (level.key(), spot, bl.time)
++        if current != self._gas_recovery or current == self._gas_recovery_attempt:
++            return None
++        if agent.last_prayer_turn != bl.time or agent.prayer_failed or not agent._critically_low_hp():
++            return None
++        prop = agent.character.prop
++        if (prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or agent.in_pit()
++                or self._in_own_pit() or self.levitating() or utils.any_in(agent.glyphs, G.SWALLOW)):
++            return None
++        if level.objects[spot] not in PLAIN_FLOOR or not self._castle_scare():
++            return None
++        if any(power.is_known_scare(agent, item) for item in agent.inventory.items_below_me or ()):
++            return None
++        corridor = agent.neighbors(*spot, shuffle=False, diagonal=False)
++        if sum(agent.glyphs[p] == SS.S_poisoncloud for p in corridor) < 2:
++            return None
++        distance = agent.bfs()
++        clear = [p for p in agent.neighbors(*spot, shuffle=False)
++                 if distance[p] == 1 and p not in level.stair_destination
++                 and agent.glyphs[p] in PLAIN_FLOOR and level.objects[p] in PLAIN_FLOOR
++                 and not agent.monster_tracker.monster_mask[p]]
++        return clear[0] if len(clear) == 1 else None
++
+     def _scare_hold_loop(self):
+         """The hold repeats inside this strategy while it lasts: agent.preempt re-runs the lower stack after a
+         preempting body returns, and a lower strategy (the Valley retreat, fight2's moves) then acted once before
+@@ -8040,6 +8078,12 @@ class DiveLogic:
+                 return
+             steps = agent.step_count
+             if what == 'dig':
++                retreat = self._gas_recovery_escape()
++                if retreat is not None:
++                    self._gas_recovery_attempt = self._gas_recovery
++                    agent.log(f'DIVE retreating after poison gas to the clear floor at {retreat}')
++                    agent.move(*retreat)
++                    return
+                 self._task('scare monster: dig down')
+                 self.dig_with_tool(self.digging_tool())
+             else:
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..4ac0fa4 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -3,6 +3,7 @@
+   "name": "daglar-zPublicPick9179190",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
