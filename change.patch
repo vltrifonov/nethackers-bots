@@ -1,0 +1,35 @@
+diff --git a/e0_base_dee75b/nhbot_v3/dive_logic.py b/e0_base_dee75b/nhbot_v3/dive_logic.py
+index ec01d32..824bd04 100644
+--- a/e0_base_dee75b/nhbot_v3/dive_logic.py
++++ b/e0_base_dee75b/nhbot_v3/dive_logic.py
+@@ -3499,7 +3499,15 @@ class DiveLogic:
+             tries = self.__dict__.setdefault('_elbereth_tries', {})
+             tries[arg] = tries.get(arg, 0) + 1
+             agent.log(f'DIVE Elbereth to scare {[m[3].mname for m in monsters[:3]]} before walking to a dig square')
++            raven_island = self.on_medusa_level() and self.medusa_level in self._raven_levels and \
++                len(monsters) == 1 and monsters[0][3].mname == 'raven'
++            history_start = len(agent._message_history)
+             agent.engrave('Elbereth')
++            if raven_island and (agent.inventory.engraving_below_me or '').lower() == 'elbereth' and \
++                    any('The raven turns to flee.' in message for message in agent._message_history[history_start:]):
++                # Give the raven time to move away after the ward turns it. Moving after one turn can follow it.
++                agent.log('DIVE holding intact ward while the raven retreats')
++                agent.search(2)
+             return
+         if what == 'wait':
+             # DROWN_GUARD: monsters stand on the squares a flooded digger would crawl out to; on Elbereth they flee
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..253d5b1 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "archaeologist-medusa-raven-departure",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
