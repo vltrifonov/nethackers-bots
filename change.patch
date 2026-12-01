@@ -1,0 +1,131 @@
+diff --git a/e1_hed_b81587/nhbot/dive_logic.py b/e1_hed_b81587/nhbot/dive_logic.py
+index 21e0650..cd4eef6 100644
+--- a/e1_hed_b81587/nhbot/dive_logic.py
++++ b/e1_hed_b81587/nhbot/dive_logic.py
+@@ -8816,6 +8816,8 @@ class DiveLogic:
+                  if self._stairs_ok(level, y, x)]
+         if downs:
+             return self._stall_unblock(downs, 'stairs >')
++        if self._step_between_boxed_pits():
++            return True
+         # shallow levels only: below Dlvl 10 the maze levels, Medusa's and the castle (no '>' at all) have their own logic
+         # (ga-b1 jf43 s1 fired on Dlvl 28)
+         if not jf_config.STALL_DOWNSEARCH_TURNS or level.dungeon_number != Level.DUNGEONS_OF_DOOM or \
+@@ -8831,6 +8833,44 @@ class DiveLogic:
+                       f'the unseen part of the level')
+         return self._search_toward_void(lambda: bool(self.down_targets()), since, 0)
+ 
++    def _step_between_boxed_pits(self):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        here = (int(bl.y), int(bl.x))
++        marker = (key, here)
++        if not self.diving or char.role != Character.WIZARD or char.race != Character.ORC or \
++                level.dungeon_number != Level.DUNGEONS_OF_DOOM or self.castle.castle_key != key or \
++                level.objects[here] not in PITS or not agent.in_pit() or self.levitating() or \
++                self.turns_on_level() < jf_config.STALL_MIN_TURNS or bl.hitpoints * 3 < 2 * bl.max_hitpoints or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or \
++                getattr(self, '_boxed_pit_step', None) == marker:
++            return False
++        if (agent.bfs() >= 0).sum() != 1 or self.shot_recently() or self._near_hostiles(radius=2):
++            return False
++        stairs = list(zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()))
++        if not stairs:
++            return False
++
++        # NetHack allows stepping from one pit to an adjacent known pit.
++        # The reachable stair confirms that the step opens the maze.
++        for pos in agent.neighbors(*here, shuffle=False, diagonal=False):
++            if level.objects[pos] not in PITS or not level.walkable[pos] or level.forbidden[pos] or \
++                    level.forbidden_until[pos] > bl.time or agent.monster_tracker.monster_mask[pos]:
++                continue
++            opening = np.zeros(level.walkable.shape, dtype=bool)
++            opening[pos] = True
++            distance = agent.bfs(open_mask=opening)
++            if any(distance[stair] >= 0 for stair in stairs):
++                self._boxed_pit_step = marker
++                agent.log(f'CASTLE PIT EXIT: stepping into adjacent known pit at {pos}')
++                agent.move(*pos)
++                return True
++        return False
++
+     _BOULDER_STUCK = ('in vain', 'Perhaps that', 'monster behind', 'You try to move', 'carrying too much to get through',
+                       'will not fit')
+ 
+diff --git a/e3_hed_8e23ec/nhbot/dive_logic.py b/e3_hed_8e23ec/nhbot/dive_logic.py
+index 21e0650..cd4eef6 100644
+--- a/e3_hed_8e23ec/nhbot/dive_logic.py
++++ b/e3_hed_8e23ec/nhbot/dive_logic.py
+@@ -8816,6 +8816,8 @@ class DiveLogic:
+                  if self._stairs_ok(level, y, x)]
+         if downs:
+             return self._stall_unblock(downs, 'stairs >')
++        if self._step_between_boxed_pits():
++            return True
+         # shallow levels only: below Dlvl 10 the maze levels, Medusa's and the castle (no '>' at all) have their own logic
+         # (ga-b1 jf43 s1 fired on Dlvl 28)
+         if not jf_config.STALL_DOWNSEARCH_TURNS or level.dungeon_number != Level.DUNGEONS_OF_DOOM or \
+@@ -8831,6 +8833,44 @@ class DiveLogic:
+                       f'the unseen part of the level')
+         return self._search_toward_void(lambda: bool(self.down_targets()), since, 0)
+ 
++    def _step_between_boxed_pits(self):
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        here = (int(bl.y), int(bl.x))
++        marker = (key, here)
++        if not self.diving or char.role != Character.WIZARD or char.race != Character.ORC or \
++                level.dungeon_number != Level.DUNGEONS_OF_DOOM or self.castle.castle_key != key or \
++                level.objects[here] not in PITS or not agent.in_pit() or self.levitating() or \
++                self.turns_on_level() < jf_config.STALL_MIN_TURNS or bl.hitpoints * 3 < 2 * bl.max_hitpoints or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or \
++                getattr(self, '_boxed_pit_step', None) == marker:
++            return False
++        if (agent.bfs() >= 0).sum() != 1 or self.shot_recently() or self._near_hostiles(radius=2):
++            return False
++        stairs = list(zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()))
++        if not stairs:
++            return False
++
++        # NetHack allows stepping from one pit to an adjacent known pit.
++        # The reachable stair confirms that the step opens the maze.
++        for pos in agent.neighbors(*here, shuffle=False, diagonal=False):
++            if level.objects[pos] not in PITS or not level.walkable[pos] or level.forbidden[pos] or \
++                    level.forbidden_until[pos] > bl.time or agent.monster_tracker.monster_mask[pos]:
++                continue
++            opening = np.zeros(level.walkable.shape, dtype=bool)
++            opening[pos] = True
++            distance = agent.bfs(open_mask=opening)
++            if any(distance[stair] >= 0 for stair in stairs):
++                self._boxed_pit_step = marker
++                agent.log(f'CASTLE PIT EXIT: stepping into adjacent known pit at {pos}')
++                agent.move(*pos)
++                return True
++        return False
++
+     _BOULDER_STUCK = ('in vain', 'Perhaps that', 'monster behind', 'You try to move', 'carrying too much to get through',
+                       'will not fit')
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..b7bd372 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "Orc Wizard escape through an adjacent Castle pit",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
