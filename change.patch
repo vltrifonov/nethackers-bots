@@ -1,0 +1,33 @@
+diff --git a/e3_hed_8e23ec/nhbot/dive_logic.py b/e3_hed_8e23ec/nhbot/dive_logic.py
+index 21e0650..dce9213 100644
+--- a/e3_hed_8e23ec/nhbot/dive_logic.py
++++ b/e3_hed_8e23ec/nhbot/dive_logic.py
+@@ -1774,9 +1774,12 @@ class DiveLogic:
+         bl = agent.blstats
+         digger = DIVE_REST and self._digger_here()
+         rest_below = DIG_REST_BELOW if digger else REST_BELOW
++        # A shot from outside sight can still hit a Ranger resting on the Castle's floor.
++        castle_under_fire = (agent.character.role == Character.RANGER and self.castle.castle_key == level.key()
++                             and self.shot_recently())
+         if bl.hitpoints < rest_below * bl.max_hitpoints and not agent.get_visible_monsters() and \
+                 bl.hunger_state < Hunger.WEAK and not (digger and self._in_own_pit()) and \
+-                not self._gehennom_digger() and not self._mino_alert():
++                not self._gehennom_digger() and not self._mino_alert() and not castle_under_fire:
+             self._task('rest')
+             if digger and self._rest_elbereth():
+                 return
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..d858492 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "Human Ranger avoids resting under Castle fire",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
