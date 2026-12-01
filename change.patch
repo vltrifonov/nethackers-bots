@@ -1,0 +1,30 @@
+diff --git a/e0_base_dee75b/pf_s25p8/agent.py b/e0_base_dee75b/pf_s25p8/agent.py
+index ff18e42..26ff6c8 100644
+--- a/e0_base_dee75b/pf_s25p8/agent.py
++++ b/e0_base_dee75b/pf_s25p8/agent.py
+@@ -2733,6 +2733,25 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            held = self.inventory.items.main_hand
++            if (self.character.role == Character.RANGER and self.in_pit() and held is not None
++                    and held.is_unambiguous() and held.object.name == 'dwarvish mattock'):
++                selected, rank_dps = self.inventory.get_best_melee_weapon(return_dps=True)
++                glyph = int(self.glyphs[target_y, target_x])
++                target = MON.permonst(glyph) if MON.is_monster(glyph) else None
++                large = target is not None and target.msize >= MON.MZ_LARGE
++                held_bonus = self.character.get_melee_bonus(held, large_monster=large)
++                selected_bonus = self.character.get_melee_bonus(selected, large_monster=large)
++                nearby = [(m[3].mname, int(m[0]), int(m[1]), int(m[2]))
++                          for m in self.global_logic.dive._near_hostiles(radius=2)]
++                self.log(f'MATTOCK_SWAP_DIAG intent={best_action} pos={self.blstats.y,self.blstats.x} '
++                         f'target={target.mname if target else "unknown"} target_ac={target.ac if target else None} '
++                         f'held={held.text!r} selected={selected.text if selected else None!r} '
++                         f'held_status={held.status} held_modifier={held.modifier} '
++                         f'held_model={held_bonus} selected_model={selected_bonus} '
++                         f'held_dps={utils.calc_dps(*held_bonus):.4f} '
++                         f'selected_dps={utils.calc_dps(*selected_bonus):.4f} ranking_dps={rank_dps:.4f} '
++                         f'skills={self.character.get_skill_str_list()} nearby={nearby}')
+             if self.wield_best_melee_weapon():
+                 return wait_counter
+             with self.env.debug_tiles([[self.blstats.y, self.blstats.x],
