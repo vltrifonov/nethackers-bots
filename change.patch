@@ -1,0 +1,109 @@
+diff --git a/e0_base_dee75b/nhbot/item/ring_amulet_logic.py b/e0_base_dee75b/nhbot/item/ring_amulet_logic.py
+index 0f96c1e..e5932ab 100644
+--- a/e0_base_dee75b/nhbot/item/ring_amulet_logic.py
++++ b/e0_base_dee75b/nhbot/item/ring_amulet_logic.py
+@@ -24,7 +24,7 @@ import sys
+ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+-from .. import jf_config, objects as O, utils
++from .. import jf_config, utils
+ from ..glyph import Hunger
+ from ..strategy import Strategy
+ from . import ring_amulet_config as cfg
+@@ -77,6 +77,13 @@ def _is_combat_only_item(item):
+     return False
+ 
+ 
++def _keep_jewelry_when_weak(item):
++    if item.is_unambiguous() and (item.object.name in cfg.NEVER_SHED or
++            (item.category == nh.AMULET_CLASS and item.object.name == 'amulet of life saving')):
++        return True
++    return _is_combat_only_item(item)
++
++
+ def _log(inv, what):
+     if cfg.RING_DEBUG:
+         print(f'RINGSTAT pid={os.getpid()} {what} depth={inv.agent.blstats.depth} turn={inv.agent.blstats.time}',
+@@ -287,7 +294,6 @@ def shed_rings_amulets_when_hungry(self):
+         yield False
+ 
+     hungry = self.agent.blstats.hunger_state >= Hunger.HUNGRY
+-    life_saving = O.from_name('amulet of life saving', nh.AMULET_CLASS)
+ 
+     if hungry:
+         def sheddable(i):
+@@ -297,12 +303,12 @@ def shed_rings_amulets_when_hungry(self):
+                 return False  # PORT: never the TC / levitation rings the dive and the power route wear on purpose
+             if i.status == Item.CURSED or i.glyphs[0] in self._known_stuck_ring_amulet_glyphs:
+                 return False
+-            if i.is_unambiguous() and (i.object == life_saving or i.object.name in cfg.NEVER_SHED):
++            if _keep_jewelry_when_weak(i):
+                 return False
+             from .scroll_identify import _always_wear
+             if _always_wear(i) and self.agent.blstats.hunger_state < Hunger.WEAK:
+                 return False  # free action & co: they save more than the 1/20 nutrition they cost
+-            return not _is_combat_only_item(i)
++            return True
+ 
+         candidate = next((i for i in self.items if sheddable(i)), None)
+         if candidate is not None:
+diff --git a/e0_base_dee75b/nhbot/item/scroll_identify.py b/e0_base_dee75b/nhbot/item/scroll_identify.py
+index 74bb121..a317aa1 100644
+--- a/e0_base_dee75b/nhbot/item/scroll_identify.py
++++ b/e0_base_dee75b/nhbot/item/scroll_identify.py
+@@ -19,6 +19,7 @@ import nle.nethack as nh
+ from nle.nethack import actions as A
+ 
+ from .. import jf_config, utils
++from ..glyph import Hunger
+ from ..strategy import Strategy
+ from . import ring_amulet_config as cfg
+ from .item import Item
+@@ -222,13 +223,31 @@ def _always_wear(item):
+ def wear_identified_beneficial(self):
+     """Wear an identified ring/amulet that helps whenever it is worn (see cfg.ALWAYS_WEAR_*); the
+     combat-only ones are the other strategy's."""
+-    from .ring_amulet_logic import _wear_allowed, _hostile_within, _safe_to_put_on, _puton_blocked
++    from .ring_amulet_logic import (
++        _wear_allowed, _hostile_within, _safe_to_put_on, _puton_blocked, _keep_jewelry_when_weak,
++    )
+     if not jf_config.RING_WEAR_IDENTIFIED or not _wear_allowed(self):
+         yield False
+     worn_rings = [i for i in self.items if i.category == nh.RING_CLASS and i.equipped]
+     worn_amulet = any(i.category == nh.AMULET_CLASS and i.equipped for i in self.items)
+     stuck = self._known_stuck_ring_amulet_glyphs
++    shedding = jf_config.RING_NUTRITION_REMOVE and self.agent.blstats.hunger_state >= Hunger.WEAK
++    if shedding and not _hostile_within(self, cfg.AMULET_WEAR_SAFE_RADIUS):
++        for item in self.items:
++            if item.equipped or not _always_wear(item):
++                continue
++            fails, when = self._puton_failures.get(item.glyphs[0], (0, -10 ** 9))
++            puton_ready = fails < cfg.PUTON_FAIL_LIMIT or self.agent.blstats.time - when >= cfg.PUTON_FAIL_COOLDOWN
++            if item.glyphs[0] not in stuck and \
++                    self._wear_benefit_tries.get(item.glyphs[0], 0) < 2 and _safe_to_put_on(self, item) and \
++                    puton_ready and (len(worn_rings) < 2 if item.category == nh.RING_CLASS else not worn_amulet):
++                stamp = (self.agent.blstats.hunger_state, item.text)
++                if not _keep_jewelry_when_weak(item) and stamp != getattr(self, '_traced_hunger_jewelry', None):
++                    self._traced_hunger_jewelry = stamp
++                    self.agent.log(f'HUNGER JEWELRY TRACE skip-passive-puton hunger={stamp[0]} item={stamp[1]!r}')
++                break
+     candidate = next((i for i in self.items if not i.equipped and _always_wear(i) and i.glyphs[0] not in stuck
++                       and (not shedding or _keep_jewelry_when_weak(i))
+                        and self._wear_benefit_tries.get(i.glyphs[0], 0) < 2
+                        and _safe_to_put_on(self, i) and not _puton_blocked(self, i)
+                        and (len(worn_rings) < 2 if i.category == nh.RING_CLASS else not worn_amulet)), None)
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..2e88738 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -42,7 +42,8 @@
+     "github.com/daglar-dragomirov/nethacker@a4c2c2f5d4a2ca3da7091ba0e439959c23ee4e47",
+     "github.com/DT6A/nethacker@cd7b27193f40efba24f74cc9125240a5c41ae50a",
+     "github.com/daglar-dragomirov/nethacker@96597c11db0a602f3e12b2ee6d03275d9c4bcddd",
+-    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
++    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0",
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6"
+   ],
+   "influences": [
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
