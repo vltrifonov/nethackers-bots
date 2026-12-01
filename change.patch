@@ -1,0 +1,27 @@
+diff --git a/e0_base_dee75b/pf_s25p8/agent.py b/e0_base_dee75b/pf_s25p8/agent.py
+index 32e7c83..86f871d 100755
+--- a/e0_base_dee75b/pf_s25p8/agent.py
++++ b/e0_base_dee75b/pf_s25p8/agent.py
+@@ -2751,6 +2751,22 @@ class Agent:
+             _, dy, dx = best_action
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
++            if self.character.role == Character.RANGER and self.character.race == Character.ELF and \
++                    2 * self.blstats.hitpoints <= self.blstats.max_hitpoints:
++                observed = self.get_visible_monsters()
++                if any(m[3].mname == 'leocrotta' for m in observed):
++                    y0, x0 = self.blstats.y, self.blstats.x
++                    level = self.current_level()
++                    dive = self.global_logic.dive
++                    prop = self.character.prop
++                    self.log(f'LEOCROTTA_WARD_CONTEXT intent={best_action} pos={(y0, x0)} '
++                             f'ac={self.blstats.armor_class} floor={level.objects[y0,x0]} '
++                             f'forbidden={self._forbidden_engrave_position} sight={not prop.blind} '
++                             f'poly={prop.polymorph} stun={prop.stun} confusion={prop.confusion} '
++                             f'no_free_hand={self.no_free_hand()} '
++                             f'ward={self.inventory.engraving_below_me!r} ranged={dive.shot_recently()} '
++                             f'falling={dive._fast_hp_loss()} resting={dive._elbereth_resting} '
++                             f'near={[(m[0], int(m[1]), int(m[2]), m[3].mname) for m in observed[:10]]}')
+             launcher, ammo = self.inventory.get_best_ranged_set()
+             assert ammo is not None
+             if launcher is not None and not launcher.equipped:
