@@ -1,0 +1,59 @@
+diff --git a/e0_base_dee75b/pf_s25p8/dive_logic.py b/e0_base_dee75b/pf_s25p8/dive_logic.py
+index e6934c1..c7fde1e 100644
+--- a/e0_base_dee75b/pf_s25p8/dive_logic.py
++++ b/e0_base_dee75b/pf_s25p8/dive_logic.py
+@@ -1934,7 +1934,7 @@ class DiveLogic:
+         # a fast hitter (a leocrotta took a dive from 100 to 14 HP in 6 turns) can't be outrun: hide
+         # behind Elbereth as soon as HP falls fast, not only below 40%
+         falling = not resting and self._fast_hp_loss()
+-        if (bl.hitpoints >= threshold * bl.max_hitpoints and not falling) or \
++        if (bl.hitpoints >= threshold * bl.max_hitpoints and not falling and not self._leocrotta_ward_due()) or \
+                 agent.current_level().dungeon_number == GEHENNOM:
+             self._elbereth_resting = False
+             yield False
+@@ -1975,6 +1975,30 @@ class DiveLogic:
+             return
+         agent.search()
+ 
++    def _leocrotta_ward_due(self):
++        """A fast leocrotta can reach an injured Ranger and land several attacks before another action."""
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        if char.role != Character.RANGER or char.race != Character.ELF or 2 * bl.hitpoints > bl.max_hitpoints or \
++                prop.blind or prop.confusion or prop.stun or prop.hallu or prop.polymorph:
++            return False
++        level = agent.current_level()
++        terrain = level.objects[bl.y, bl.x]
++        if level.dungeon_number != Level.DUNGEONS_OF_DOOM or (terrain not in PLAIN_FLOOR and terrain != SS.S_ndoor):
++            return False
++        from .nhmodel.prayer import monster_turn_damage
++        for distance, _, _, monster, _ in self._near_hostiles():
++            if not 0 < distance <= 2 or monster.mname != 'leocrotta':
++                continue
++            mean, _, speed = monster_turn_damage(monster.mname, int(bl.armor_class), int(bl.depth),
++                                                  int(bl.experience_level))
++            # Over two player actions, allow one monster move to close a two-square gap.
++            if mean * (2 * speed - (int(distance) - 1)) >= bl.hitpoints:
++                return True
++        return False
++
+     WATER_DEMON = None
+     RAVEN = None
+     TITAN = None
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 8e7e660..f4ab27e 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9163352",
++  "name": "elf-ranger-leocrotta-ward",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@dfcbb8f20d92c74ed0687c65cffb1e3d77ba9ac5",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
