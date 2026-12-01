@@ -1,0 +1,81 @@
+diff --git a/e0_base_dee75b/pf_v36/dive_logic.py b/e0_base_dee75b/pf_v36/dive_logic.py
+index 792c5c4..ec4ac42 100644
+--- a/e0_base_dee75b/pf_v36/dive_logic.py
++++ b/e0_base_dee75b/pf_v36/dive_logic.py
+@@ -683,6 +683,7 @@ class DiveLogic:
+         self._medusa_floods = 0            # holes that flooded on Medusa's level (MEDUSA_SKIP)
+         self._eel_hold_turn = -10          # last turn an eel/kraken grabbed us (or we failed to break free)
+         self._eel_engraved = -10           # last turn we engraved Elbereth against such a hold
++        self._castle_prayer_grip = None
+         self._fed_wait_start = None     # DIVE_FED: turn the grind first reached its end XL
+         self._prayer_wait_start = None  # DIVE_PRAYER_GAP: turn the dive first had to wait for the prayer
+         self._hp_wait_start = None      # DIVE_START_HP: turn the dive first had to wait for its HP
+@@ -696,6 +697,7 @@ class DiveLogic:
+         level = agent.current_level()
+         key = level.key()
+         turn = agent.blstats.time
++        self._note_castle_prayer_grip()
+         if not self._hp_history or self._hp_history[-1][0] != turn:
+             if self._hp_history and agent.blstats.hitpoints < self._hp_history[-1][1] and \
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
+@@ -2362,12 +2364,46 @@ class DiveLogic:
+         tools.sort(key=lambda i: i.object != O.from_name('pick-axe'))
+         return tools[0] if tools else None
+ 
++    def _note_castle_prayer_grip(self):
++        agent = self.agent
++        if 'The giant eel loosens its grip slightly.' not in agent.message:
++            return
++        bl = agent.blstats
++        key = agent.current_level().key()
++        if key == self.castle.castle_key:
++            self._castle_prayer_grip = (key, (bl.y, bl.x), bl.time)
++
++    def _castle_prayer_eel_due(self):
++        """Prayer postpones the holding eel's attack. Put up a ward before ordinary melee resumes."""
++        agent = self.agent
++        bl = agent.blstats
++        level = agent.current_level()
++        key = level.key()
++        pos = (bl.y, bl.x)
++        grip = self._castle_prayer_grip
++        if grip is None or grip[:2] != (key, pos) or key != self.castle.castle_key or key not in self.undiggable or \
++                not 0 <= bl.time - grip[2] <= 1 or self._eel_engraved >= bl.time or \
++                agent.prayer_failed or agent.last_prayer_turn is None or not 0 <= bl.time - agent.last_prayer_turn <= 1:
++            return False
++        prop = agent.character.prop
++        if level.objects[pos] not in PLAIN_FLOOR or self.levitating() or agent.in_pit() or self._in_own_pit() or \
++                prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or not agent.can_engrave() or \
++                (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
++            return False
++        threats = self._near_hostiles(radius=1)
++        return len(threats) == 1 and threats[0][3].mname == 'giant eel'
++
+     @Strategy.wrap
+     def dig_first(self):
+         """Preempts fight2 while diving with a digging tool: finish the hole rather than walk to a fight."""
+         agent = self.agent
+         if not DIG_FIRST or not self.diving:
+             yield False
++        if ESCAPE_V2 and self._castle_prayer_eel_due():
++            yield True
++            self._castle_prayer_grip = None
++            self._escape_act(('eel', None))
++            return
+         level = agent.current_level()
+         if level.key() in self.undiggable or level.dungeon_number not in MAIN_LINE or \
+                 agent.blstats.time < self._dig_blocked_until:
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 688066b..bafcfd5 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -42,7 +42,8 @@
+     "github.com/daglar-dragomirov/nethacker@a4c2c2f5d4a2ca3da7091ba0e439959c23ee4e47",
+     "github.com/DT6A/nethacker@cd7b27193f40efba24f74cc9125240a5c41ae50a",
+     "github.com/daglar-dragomirov/nethacker@96597c11db0a602f3e12b2ee6d03275d9c4bcddd",
+-    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
++    "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0",
++    "github.com/daglar-dragomirov/nethacker@87e19f4e10b5274179cec3003afcefd39beb8a51"
+   ],
+   "influences": [
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
