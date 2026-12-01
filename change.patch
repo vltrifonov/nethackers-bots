@@ -1,0 +1,85 @@
+diff --git a/e0_base_dee75b/pf_dt448_s25/dive_logic.py b/e0_base_dee75b/pf_dt448_s25/dive_logic.py
+index e6934c1..09b4e94 100644
+--- a/e0_base_dee75b/pf_dt448_s25/dive_logic.py
++++ b/e0_base_dee75b/pf_dt448_s25/dive_logic.py
+@@ -5834,6 +5834,8 @@ class DiveLogic:
+                 return False
+         elif tries.get(spot, 0) >= ELBERETH_TRIES_ESCAPE:
+             return False
++        if self._gargoyle_pit_teleport(spot, near):
++            return True
+         tries[spot] = tries.get(spot, 0) + 1
+         self.__dict__.setdefault('_engrave_turn', {})[spot] = bl.time
+         agent.log(f'DIVE Elbereth before digging{" (blind)" if blind else ""}'
+@@ -5841,6 +5843,48 @@ class DiveLogic:
+         agent.engrave('Elbereth')
+         return True
+ 
++    def _gargoyle_pit_teleport(self, spot, near):
++        """Leave a pit before a winged gargoyle can land a lethal burst during engraving."""
++        agent = self.agent
++        char = agent.character
++        prop = char.prop
++        bl = agent.blstats
++        if not jf_config.KNOWN_ITEMS or char.role != Character.RANGER or char.race != Character.ELF or \
++                not spot[3] or prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or \
++                bl.carrying_capacity >= 4 or getattr(self, '_gargoyle_pit_scroll_attempt', None) == spot:
++            return False
++        if not any(mon.mname == 'winged gargoyle' and max(abs(y - bl.y), abs(x - bl.x)) == 1
++                   for _, y, x, mon, _ in near):
++            return False
++        from math import ceil
++        from .nhmodel.prayer import monster_turn_damage
++        mean, _, speed = monster_turn_damage('winged gargoyle', int(bl.armor_class), int(bl.depth),
++                                              int(bl.experience_level))
++        if mean * ceil(speed) < bl.hitpoints or self._dig_wand() is not None:
++            return False
++        level = agent.current_level()
++        square = (bl.y, bl.x)
++        known = agent.global_logic.known
++        if level.dungeon_number != Level.DUNGEONS_OF_DOOM or level.shop[square] or level.shop_interior[square] or \
++                not known._teleport_ok() or known._unpaid():
++            return False
++        scroll = known._tele_scroll()
++        if scroll is None or scroll.shop_status != Item.NOT_SHOP:
++            return False
++        from . import power_route
++        reserved = power_route.cursed_tele_scrolls(agent)
++        count = sum(i.count for i in agent.inventory.items if i.category == nh.SCROLL_CLASS and i.is_unambiguous() and
++                    i.object.name == 'teleportation' and i.status != Item.CURSED and
++                    i.shop_status == Item.NOT_SHOP and i not in reserved)
++        if count < 2:
++            return False
++        plan = ('read', scroll, 'known teleport before a winged gargoyle attacks us in a pit')
++        if known._blocked.get(known._block_key(plan), -1) >= bl.time:
++            return False
++        self._gargoyle_pit_scroll_attempt = spot
++        known._act(plan + (([], 'potential lethal burst', 0),))
++        return True
++
+     def _boulder_blocks_dig(self, key, spot):
+         """DIG_BOULDER_FIX: 'There isn't enough room to dig in here' since our last apply on this square (it arrives a
+         step after the apply): a boulder lies on it -- give the square up (see DIG_BOULDER_FIX)."""
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..5dcc481 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "elf-ranger-gargoyle-pit-teleport",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
+@@ -45,6 +46,7 @@
+     "github.com/daglar-dragomirov/nethacker@3cb890b9c29934f161cbabf68f60dc55422bdac0"
+   ],
+   "influences": [
++    "github.com/vltrifonov/nethackers-bots@67491625b4f93715348b98f17c35caeafa1daf0c",
+     "github.com/CleverShovel/nethacker@0d1fb22498024cdcac06be9d15d0f70e8cae803c",
+     "github.com/CleverShovel/nethacker@29ab0a7a56c47bcdc90548d726aa305ff3491023",
+     "github.com/CleverShovel/nethacker@9dc0822a3c90a39dad16684bd2014f611d0bebee",
