@@ -1,0 +1,70 @@
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..242ac51 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -1049,6 +1049,7 @@ class DiveLogic:
+         self._medusa_floods = 0            # holes that flooded on Medusa's level (MEDUSA_SKIP)
+         self._medusa_hops = 0              # moat steps toward dry land on Medusa's level (MEDUSA_HOP)
+         self._eel_hold_turn = -10          # last turn an eel/kraken grabbed us (or we failed to break free)
++        self._medusa_eel_hold = None       # wrap seen before a Monk's higher-priority healing spell
+         self._eel_engraved = -10           # last turn we engraved Elbereth against such a hold
+         self._at_obs = []                  # AT_THREAT_AVOID: (turn, level key, distance of the nearest @ in view)
+         self._at_seen = None               # AT_THREAT_AVOID: (level key, turn) an @ was last seen within the radius
+@@ -1072,6 +1073,7 @@ class DiveLogic:
+         level = agent.current_level()
+         key = level.key()
+         turn = agent.blstats.time
++        self._observe_medusa_eel_hold(key, turn)
+         if not self._hp_history or self._hp_history[-1][0] != turn:
+             if self._hp_history and agent.blstats.hitpoints < self._hp_history[-1][1] and \
+                     (agent.inventory.engraving_below_me or '').lower() == 'elbereth':
+@@ -3921,6 +3923,18 @@ class DiveLogic:
+             return None
+         return ('raven_gap', spot)
+ 
++    def _observe_medusa_eel_hold(self, key, turn):
++        agent = self.agent
++        position = (key, (agent.blstats.y, agent.blstats.x))
++        held = self._medusa_eel_hold
++        if 'You get released' in agent.message or (held is not None and held[:2] != position):
++            self._medusa_eel_hold = None
++            return
++        char = agent.character
++        if key == self.medusa_level and char.role == Character.MONK and char.race == Character.HUMAN and \
++                self._EEL_GRAB.search(agent.message):
++            self._medusa_eel_hold = (*position, turn)
++
+     def _eel_hold_escape_due(self):
+         """Held by an eel (or kraken) and not yet on an Elbereth written since the grab (a typo'd one is
+         rewritten: the drowning comes with the eel's next hit)."""
+@@ -3930,10 +3944,13 @@ class DiveLogic:
+             self._eel_hold_turn = turn
+         if 'You get released' in agent.message:
+             self._eel_hold_turn = -10
+-        if turn - self._eel_hold_turn > 3 or agent.character.prop.polymorph or not agent.can_engrave():
++        hold_turn = self._eel_hold_turn
++        if self._medusa_eel_hold is not None:
++            hold_turn = max(hold_turn, self._medusa_eel_hold[2])
++        if turn - hold_turn > 3 or agent.character.prop.polymorph or not agent.can_engrave():
+             return False
+         if (agent.inventory.engraving_below_me or '').lower() == 'elbereth' and not agent.character.prop.blind \
+-                and self._eel_engraved >= self._eel_hold_turn:
++                and self._eel_engraved >= hold_turn:
+             return False
+         return self._eel_engraved < turn   # at most one engraving per turn
+ 
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index b74a05f..eede3aa 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9107919",
++  "name": "monk-medusa-eel-wrap-memory",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@7641d25f85e0ade42bbf3f96d35f93ed00e7dafa",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
