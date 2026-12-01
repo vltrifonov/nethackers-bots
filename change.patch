@@ -1,0 +1,215 @@
+diff --git a/e0_base_dee75b/nhbot/agent.py b/e0_base_dee75b/nhbot/agent.py
+index 55b861b..456b397 100644
+--- a/e0_base_dee75b/nhbot/agent.py
++++ b/e0_base_dee75b/nhbot/agent.py
+@@ -3033,9 +3033,17 @@ class Agent:
+             dir = self.calc_direction(self.blstats.y, self.blstats.x, self.blstats.y + dy, self.blstats.x + dx,
+                                       allow_nonunit_distance=True)
+ 
++            sighting = self.global_logic.dive._named_projectile_hit
++            caused_by_throw = sighting is not None and 0 <= self.blstats.time - sighting[0] <= 1 and \
++                wand.is_unambiguous() and wand.object.name == 'magic missile' and \
++                any(m[3].mname.lower() == sighting[1] for _, _, m in targeted_monsters)
++            if caused_by_throw:
++                self.log(f'PROJECTILE RESCUE ZAP direction={dir} thrower={sighting[1]!r} item={wand.text!r}')
+             with self.env.debug_tiles([[my, mx] for my, mx, _ in targeted_monsters],
+                                       (255, 0, 255, 255), mode='frame'):
+                 self.zap(wand, dir)
++            if caused_by_throw:
++                self.log(f'PROJECTILE RESCUE ZAP outcome={self.message!r}')
+             return wait_counter
+ 
+         elif best_action[0] == 'pickup':
+diff --git a/e0_base_dee75b/nhbot/combat/fight_heur.py b/e0_base_dee75b/nhbot/combat/fight_heur.py
+index d5c5beb..f592ecc 100644
+--- a/e0_base_dee75b/nhbot/combat/fight_heur.py
++++ b/e0_base_dee75b/nhbot/combat/fight_heur.py
+@@ -1,6 +1,8 @@
+ from collections import defaultdict
+ from itertools import product
++import re
+ 
++import nle.nethack as nh
+ import numpy as np
+ from scipy import signal
+ 
+@@ -288,7 +290,7 @@ def get_next_states(agent, wand, y, x, dy, dx):
+     return [(y + dy, x + dx, dy, dx, 1.0, 0)]
+ 
+ 
+-def _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, range_left, hit_targets, probability):
++def _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, range_left, hit_targets, probability, contact_cost):
+     if range_left < 0:
+         return
+ 
+@@ -299,35 +301,36 @@ def _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, range_left, hit_tar
+             assert len(monster) == 1
+             monster = monster[0]
+             # For each monster hit, range decreases by 2.
+-            branch_range -= 2
++            branch_range -= contact_cost
+         elif inside(agent, y, x) and agent.glyphs[y, x] in G.PETS:
+             monster = 'pet'
+             # For each monster hit, range decreases by 2.
+-            branch_range -= 2
++            branch_range -= contact_cost
+         elif inside(agent, y, x) and agent.glyphs[y, x] in G.MONS and (y, x) != (agent.blstats.y, agent.blstats.x):
+             # a monster that isn't a known hostile: a peaceful (a lightning bolt at a wraith hit a watch
+             # captain and the Watch killed the XL10)
+             monster = 'peaceful'
+-            branch_range -= 2
++            branch_range -= contact_cost
+         elif agent.blstats.y == y and agent.blstats.x == x:
+             monster = 'self'
+-            branch_range -= 2
++            branch_range -= contact_cost
+         else:
+             monster = None
+ 
+         hit_targets[(y, x, monster)] += probability * next_prob
+ 
+-        _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, branch_range - 1, hit_targets, probability * next_prob)
++        _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, branch_range - 1, hit_targets,
++                            probability * next_prob, contact_cost)
+ 
+ 
+-def simulate_wand_path(agent, wand, monsters, dy, dx):
++def simulate_wand_path(agent, wand, monsters, dy, dx, *, contact_cost=2):
+     """ Returns list of tuples (y, x, hit_object, expected_hit_count).
+     """
+     y, x = agent.blstats.y, agent.blstats.x
+ 
+     # TODO: random range left from 6 or 7 to 13
+     hit_targets = defaultdict(int)
+-    _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, 13, hit_targets, 1.0)
++    _simulate_wand_path(agent, wand, monsters, y, x, dy, dx, 13, hit_targets, 1.0, contact_cost)
+     for (y, x, hit_object), expected_hit_count in hit_targets.items():
+         yield y, x, hit_object, expected_hit_count
+ 
+@@ -335,11 +338,53 @@ def simulate_wand_path(agent, wand, monsters, dy, dx):
+ _WAN_COLD = None
+ 
+ 
++def _projectile_rescue_target(agent, monsters, dy, dx):
++    dive = getattr(getattr(agent, 'global_logic', None), 'dive', None)
++    sighting = getattr(dive, '_named_projectile_hit', None)
++    if sighting is None or dive.diving or abs(dy) + abs(dx) != 1:
++        return None
++    bl = agent.blstats
++    prop = agent.character.prop
++    if bl.hitpoints * 2 >= bl.max_hitpoints or not 0 <= bl.time - sighting[0] <= 1 or \
++            bl.carrying_capacity >= 4 or agent.character.role != agent.character.WIZARD or \
++            prop.blind or prop.confusion or prop.stun or prop.hallu or prop.polymorph or \
++            (agent.inventory.engraving_below_me or '').lower() == 'elbereth' or not agent._hurt_recently(2):
++        return None
++    sources = [m for m in monsters if m[3].mname.lower() == sighting[1] and nh.glyph_is_monster(m[4])]
++    if len(sources) != 1:
++        return None
++    target = sources[0]
++    y, x = target[1] - bl.y, target[2] - bl.x
++    distance = y * dy + x * dx
++    return target if 1 <= distance <= 6 and (y, x) == (dy * distance, dx * distance) else None
++
++
++def _projectile_rescue_ray_safe(agent, wand, monsters, dy, dx):
++    level = agent.current_level()
++    peaceful = agent.monster_tracker.peaceful_monster_mask
++    # A miss does not spend the monster-hit range. Check the longest possible cardinal bounce.
++    for y, x, contact, _ in simulate_wand_path(agent, wand, monsters, dy, dx, contact_cost=0):
++        if contact == 'self':
++            if not any(item.category == nh.ARMOR_CLASS and item.equipped and item.is_unambiguous() and
++                       item.object.name == 'cloak of magic resistance' for item in agent.inventory.items):
++                return False
++            continue
++        if not inside(agent, y, x):
++            return False
++        terrain = level.objects[y, x]
++        glyph = agent.glyphs[y, x]
++        if terrain == -1 or (not level.walkable[y, x] and terrain not in G.STONE | G.WALL | G.DOOR_CLOSED) or \
++                (glyph in G.STONE and terrain not in G.STONE) or \
++                contact in ('pet', 'peaceful') or peaceful[y, x] or level.shop[y, x] or level.shop_interior[y, x] or \
++                glyph in G.INVISIBLE_MON or unseen_pet_may_be_at(agent, y, x):
++            return False
++    return True
++
++
+ def get_potential_wand_usages(agent, monsters, dy, dx):
+     global _WAN_COLD
+     if _WAN_COLD is None:
+         from .. import objects as O
+-        import nle.nethack as nh
+         _WAN_COLD = O.from_name('cold', nh.WAND_CLASS)
+     ret = []
+     if missiles_risk_the_watch(agent):
+@@ -348,6 +393,9 @@ def get_potential_wand_usages(agent, monsters, dy, dx):
+     if jf_config.FB_OVER_RAYS and _fb_castable(agent) and (
+             not getattr(getattr(getattr(agent, 'global_logic', None), 'dive', None), 'diving', True)):
+         return ret
++    thrower = _projectile_rescue_target(agent, monsters, dy, dx)
++    if thrower is not None and agent.current_level().shop[agent.blstats.y, agent.blstats.x]:
++        thrower = None
+     player_hp_ratio = agent.blstats.hitpoints / agent.blstats.max_hitpoints
+     # TODO: also get items recursively from bags
+     for item in agent.inventory.items:
+@@ -409,6 +457,11 @@ def get_potential_wand_usages(agent, monsters, dy, dx):
+                                 default=0)
+             elif on_scaring_elbereth(agent, monsters):
+                 priority -= 100
++            if thrower is not None and any(m[1:3] == thrower[1:3] for _, _, m in targeted_monsters) and \
++                    item.is_unambiguous() and item.object.name == 'magic missile' and item.status != Item.CURSED and \
++                    item.shop_status != Item.UNPAID and re.search(r'\(\d+:[1-9]\d*\)', item.text) and \
++                    _projectile_rescue_ray_safe(agent, item, monsters, dy, dx):
++                priority = max(priority, 40)
+             ret.append((priority, ('zap', dy, dx, item, targeted_monsters)))
+     return ret
+ 
+diff --git a/e0_base_dee75b/nhbot/dive_logic.py b/e0_base_dee75b/nhbot/dive_logic.py
+index 19e4ceb..9aae890 100644
+--- a/e0_base_dee75b/nhbot/dive_logic.py
++++ b/e0_base_dee75b/nhbot/dive_logic.py
+@@ -908,6 +908,8 @@ class DiveLogic:
+         self._guard_weak_since = None      # turn the current Weak spell began (FAINT_GUARD_IDLE)
+         self._guard_hold_until = -1        # keep holding the faint guard's Elbereth until this turn (IDLE)
+         self._ranged_hit_turn = -10 ** 9   # last turn a missile, wand or ray hit us (RANGED_ON_ELB)
++        self._last_named_throw = None
++        self._named_projectile_hit = None
+         self._hold_squares = set()         # (level key, y, x) where a hold (faint guard, Elbereth rest) stood
+         self._durable_sq = {}              # DURABLE_ELBERETH: level key -> (y, x) of our engraved Elbereth there
+         self._durable_walk_blocked_until = -1
+@@ -1141,7 +1143,9 @@ class DiveLogic:
+             if start > len(hist):
+                 start = 0
+             self._ranged_seen = len(hist)
+-            m = self._RANGED_HIT.search(' '.join(hist[start:] + [agent.message]))
++            text = ' '.join(hist[start:] + [agent.message])
++            self._note_projectile_hit(text, turn)
++            m = self._RANGED_HIT.search(text)
+             if m:
+                 if turn - self._ranged_hit_turn > jf_config.RANGED_BREAK_TURNS:
+                     agent.log(f'RANGED hit: holds and Elbereth waits off for {jf_config.RANGED_BREAK_TURNS} turns')
+@@ -2084,6 +2088,25 @@ class DiveLogic:
+     # mthrowu.c thitu: 'You are hit by <missile>'; buzz()/mbhitm: 'The bolt of lightning hits you!', 'The wand
+     # hits you!'. Melee hits read 'The <monster> hits!' (no 'you').
+     _RANGED_HIT = re.compile(r"You are hit by |\bhits you[!.]")
++    _NAMED_THROW = re.compile(r'\bThe ([a-z -]+) throws an? ([^.!]+)!', re.IGNORECASE)
++    _THROWN_HIT = re.compile(r'\bYou are hit by an? ([^.!]+)[.!]', re.IGNORECASE)
++
++    def _note_projectile_hit(self, text, turn):
++        """Attribute an injury only when the game names a thrower and reports the same missile hitting us."""
++        throws = set(self._NAMED_THROW.findall(text.lower()))
++        if len(throws) == 1:
++            name, missile = next(iter(throws))
++            self._last_named_throw = (turn, name, missile)
++        elif throws:
++            self._last_named_throw = None
++        hit = self._THROWN_HIT.search(text.lower())
++        if hit is None:
++            return
++        self._named_projectile_hit = None
++        if self._last_named_throw is not None:
++            when, name, missile = self._last_named_throw
++            if 0 <= turn - when <= 1 and hit.group(1) == missile:
++                self._named_projectile_hit = (turn, name)
+ 
+     def shot_recently(self):
+         """RANGED_ON_ELB: a missile, wand or ray hit us within RANGED_BREAK_TURNS. Elbereth stops only melee
