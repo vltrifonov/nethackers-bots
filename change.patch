@@ -1,0 +1,81 @@
+diff --git a/e0_base_dee75b/nhbot_ranger_a687_enchant/agent.py b/e0_base_dee75b/nhbot_ranger_a687_enchant/agent.py
+index 9586e23..8f20854 100644
+--- a/e0_base_dee75b/nhbot_ranger_a687_enchant/agent.py
++++ b/e0_base_dee75b/nhbot_ranger_a687_enchant/agent.py
+@@ -3341,6 +3341,35 @@ class Agent:
+         low_hp = hp_ratio < 0.5 and (self.blstats.max_hitpoints - self.blstats.hitpoints > 25)
+         return self.blstats.energy >= 15 and low_hp
+ 
++    def _critical_pit_teleport_scroll(self):
++        """Use a known level-teleport scroll before another burst traps the Ranger in a lethal exchange."""
++        char = self.character
++        prop = char.prop
++        bl = self.blstats
++        dive = self.global_logic.dive
++        if char.role != Character.RANGER or char.race != Character.HUMAN or char.alignment != Character.CHAOTIC or \
++                prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph or char.teleport_control or \
++                not dive.diving or not self.in_pit() or not dive._in_own_pit() or \
++                bl.hitpoints > .4 * bl.max_hitpoints or self._last_resort_tele_turn == bl.time:
++            return None
++        level = self.current_level()
++        square = (bl.y, bl.x)
++        if level.dungeon_number != Level.DUNGEONS_OF_DOOM or level.shop[square] or level.shop_interior[square]:
++            return None
++        recent = [hp for turn, hp in dive._hp_history if bl.time - 2 <= turn <= bl.time]
++        if not recent or max(recent) - bl.hitpoints < .5 * bl.max_hitpoints:
++            return None
++        if not any(m[3].mname == 'Aleax' and dive._melee_ignores_elbereth(m[3]) for m in dive._near_hostiles(radius=1)):
++            return None
++        items = self.inventory.items
++        if any(o.name == 'Amulet of Yendor' or
++               (i.category == nh.RING_CLASS and i.equipped and o.name == 'teleport control')
++               for i in items for o in i.objs):
++            return None
++        return next((i for i in items if i.category == nh.SCROLL_CLASS and i.is_unambiguous() and
++                     i.object.name == 'teleportation' and i.status == Item.CURSED and
++                     i.shop_status == Item.NOT_SHOP), None)
++
+     @utils.debug_log('emergency_strategy')
+     @Strategy.wrap
+     def emergency_strategy(self):
+@@ -3483,8 +3512,10 @@ class Agent:
+         # also banks depth), unknown wands at the attacker, unknown potions, unknown scrolls.
+         # Overtaxed or worse: NetHack refuses zapping, reading and quaffing without using a turn, and the last
+         # resort looped on it (330 turn-inactivity asserts in one jf24 game)
+-        if jf_config.LAST_RESORT and self._critically_low_hp() and self.blstats.carrying_capacity < 4 and \
+-                not poly_buffer:
++        last_resort_hp = jf_config.LAST_RESORT and self._critically_low_hp()
++        pit_teleport = self._critical_pit_teleport_scroll() if jf_config.LAST_RESORT and not last_resort_hp else None
++        if jf_config.LAST_RESORT and (last_resort_hp or pit_teleport is not None) and \
++                self.blstats.carrying_capacity < 4 and not poly_buffer:
+             y, x = self.blstats.y, self.blstats.x
+             adjacent = [m for m in self.get_visible_monsters() if utils.adjacent((m[1], m[2]), (y, x))]
+             # WR_GRIND_PRAYER (DT6A's Tourist): in the tour a prayer that may come too soon beats the gambles
+@@ -3552,9 +3583,9 @@ class Agent:
+                 # scroll, yet 12 of 48 dead elven Wizards still carried an identified one
+                 if level.dungeon_number != Level.SOKOBAN and not self.character.prop.blind and \
+                         self._last_resort_tele_turn != self.blstats.time:
+-                    scroll = next((i for i in self.inventory.items if i.category == nh.SCROLL_CLASS and
+-                                   i.is_unambiguous() and i.object.name == 'teleportation' and
+-                                   i.shop_status == Item.NOT_SHOP), None)
++                    scroll = pit_teleport or next((i for i in self.inventory.items if i.category == nh.SCROLL_CLASS and
++                                                   i.is_unambiguous() and i.object.name == 'teleportation' and
++                                                   i.shop_status == Item.NOT_SHOP), None)
+                     if scroll is not None:
+                         yield True
+                         self._last_resort_tele_turn = self.blstats.time
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index 1f7166d..2d45b95 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9179190",
++  "name": "human-ranger-pit-level-teleport",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@582b815773b040eb09ce4b88698dbd91d765cef9",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
