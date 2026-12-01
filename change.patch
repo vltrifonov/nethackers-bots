@@ -1,0 +1,42 @@
+diff --git a/base/nhbot_v3/dive_logic.py b/base/nhbot_v3/dive_logic.py
+index ec01d32..fd5ffc2 100644
+--- a/base/nhbot_v3/dive_logic.py
++++ b/base/nhbot_v3/dive_logic.py
+@@ -3484,6 +3484,15 @@ class DiveLogic:
+         level = agent.current_level()
+         what, arg = action
+         monsters = agent.get_visible_monsters()
++        bl = agent.blstats
++        if what == 'dig' and bl.hitpoints < 0.6 * bl.max_hitpoints and any(m[3].mname == 'cobra' for m in monsters):
++            loc = (int(bl.y), int(bl.x))
++            dis = agent.bfs()
++            near = [(int(y), int(x), int(dis[y, x]), int(level.objects[y, x]), int(agent.glyphs[y, x]),
++                     bool(agent.monster_tracker.monster_mask[y, x])) for y, x in agent.neighbors(*loc, shuffle=False)]
++            agent.log(f'COBRA DIG DIAG at={loc} pit={agent.in_pit()} near={near} '
++                      f'actors={[(m[3].mname, int(m[1]), int(m[2])) for m in monsters]} '
++                      f'stairs={self.down_targets()[:2]} msg={(agent.message or "")[:120]!r}')
+         if what == 'eel':
+             agent.log('DIVE held by an eel: Elbereth to make it let go')
+             self._eel_engraved = agent.blstats.time
+diff --git a/base/nhbot_v3/known_items.py b/base/nhbot_v3/known_items.py
+index 3b33212..57cc41d 100644
+--- a/base/nhbot_v3/known_items.py
++++ b/base/nhbot_v3/known_items.py
+@@ -281,6 +281,17 @@ class KnownItemsGuard:
+         if ray_ok:
+             wand, wname = mino._wand(('lightning', 'magic missile'))
+             if wand is not None:
++                if name == 'cobra' and wname == 'lightning' and critical:
++                    rays = []
++                    for ry in (-1, 0, 1):
++                        for rx in (-1, 0, 1):
++                            if ry == rx == 0:
++                                continue
++                            contacts = [(int(y), int(x), hit if isinstance(hit, str) else hit[3].mname, p)
++                                        for y, x, hit, p in fight_heur.simulate_wand_path(
++                                            agent, wand, agent.get_visible_monsters(), ry, rx) if hit is not None]
++                            rays.append(((ry, rx), contacts))
++                    agent.log(f'COBRA RAY DIAG hp={bl.hitpoints} at={pos} direct={direction} rays={rays}')
+                 yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
+ 
+     @staticmethod
