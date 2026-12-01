@@ -1,0 +1,66 @@
+diff --git a/e0_base_dee75b/nhbot_dt448_main/agent.py b/e0_base_dee75b/nhbot_dt448_main/agent.py
+index 8686c7b..e1b5f0d 100644
+--- a/e0_base_dee75b/nhbot_dt448_main/agent.py
++++ b/e0_base_dee75b/nhbot_dt448_main/agent.py
+@@ -2961,6 +2961,33 @@ class Agent:
+             return self.inventory.items.boots is None
+         return self.inventory.items.gloves is None and self.inventory.items.main_hand is None
+ 
++    def _caveman_crowd_exit(self):
++        bl = self.blstats
++        prop = self.character.prop
++        dive = self.global_logic.dive
++        if (self.character.role != Character.CAVEMAN or not dive.diving or bl.hitpoints >= 0.7 * bl.max_hitpoints
++                or prop.blind or prop.hallu or prop.confusion or prop.stun or prop.polymorph
++                or self.in_pit() or dive.levitating() or bl.time - getattr(self, '_caveman_crowd_move', -1000) < 3):
++            return None
++        previous = [hp for turn, hp in dive._hp_history if turn >= bl.time - 3]
++        if not previous or max(previous) - bl.hitpoints < 0.25 * bl.max_hitpoints:
++            return None
++        y, x = int(bl.y), int(bl.x)
++        monsters = [(int(m[1]), int(m[2]), m[3]) for m in self.get_visible_monsters()]
++        adjacent = [mon for my, mx, mon in monsters if max(abs(my - y), abs(mx - x)) == 1
++                    and mon.mlevel >= 4 and mon.mmove > 0]
++        if len(adjacent) < 2:
++            return None
++        level = self.current_level()
++        distance = self.bfs()
++        floor = {SS.S_room, SS.S_darkroom, SS.S_corr, SS.S_litcorr}
++        for step in self.neighbors(y, x, shuffle=False):
++            if distance[step] != 1 or level.objects[step] not in floor or self.monster_tracker.monster_mask[step]:
++                continue
++            if all(max(abs(my - step[0]), abs(mx - step[1])) > 1 for my, mx, _ in monsters):
++                return step
++        return None
++
+     def _fight2_perform_action(self, best_action, wait_counter):
+         if best_action[0] == 'move':
+             _, dy, dx = best_action
+@@ -2972,6 +2999,12 @@ class Agent:
+                 return wait_counter
+         elif best_action[0] == 'melee':
+             _, dy, dx = best_action
++            escape = self._caveman_crowd_exit()
++            if escape is not None:
++                self._caveman_crowd_move = self.blstats.time
++                self.log(f'CAV CROWD RETREAT moving to mapped floor {escape}')
++                self.move(*escape)
++                return 5
+             target_y = self.blstats.y + dy
+             target_x = self.blstats.x + dx
+             if not self._keep_digging_tool_wielded() and self.wield_best_melee_weapon():
+diff --git a/nethackers.solution.json b/nethackers.solution.json
+index d3677cd..3835857 100644
+--- a/nethackers.solution.json
++++ b/nethackers.solution.json
+@@ -1,8 +1,9 @@
+ {
+   "schema": "nethackers.solution/v1",
+-  "name": "daglar-zPublicPick9131676",
++  "name": "Caveman steps clear of multiple melee attackers after a heavy hit",
+   "root": ".",
+   "parents": [
++    "github.com/daglar-dragomirov/nethacker@61fcfcc85fdbadc36fb4c948c3f1be5d5ed0a3f6",
+     "github.com/daglar-dragomirov/nethacker@ccfb1251179bad749ece88d384956363ffb2db56",
+     "github.com/daglar-dragomirov/nethacker@44b29b9299c5dcfb76e3fc6081004727c58db19a",
+     "github.com/DT6A/nethacker@37f9da35d0dbf98ed15bf89735bd601f0c0eac02",
