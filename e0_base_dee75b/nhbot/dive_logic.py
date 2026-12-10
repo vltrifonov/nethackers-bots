@@ -5159,6 +5159,11 @@ class DiveLogic:
             return min(ARC_DIG_DIVE_XL, self._min_xl(DIG_DIVE_XL))
         if self._rog_early_dig():
             return min(ROG_DIG_DIVE_XL, self._min_xl(DIG_DIVE_XL))
+        if self.agent.character.role == Character.RANGER:
+            bl = self.agent.blstats
+            # A fed Ranger with a healthy HP buffer and a digging tool can leave the grind sooner.
+            if bl.hitpoints >= max(32, 0.8 * bl.max_hitpoints) and bl.hunger_state < Hunger.WEAK:
+                return self._min_xl(min(6, DIG_DIVE_XL))
         return self._min_xl(DIG_DIVE_XL)
 
     def _grind_hunting(self):
