@@ -2805,7 +2805,8 @@ class Agent:
         if self.character.role == Character.HEALER and not self.character.prop.polymorph and \
                 self.blstats.hitpoints < self.blstats.max_hitpoints and \
                 self.blstats.hitpoints < max(12, 0.65 * self.blstats.max_hitpoints) and \
-                any(m[0] <= 2 for m in self.get_visible_monsters()):
+                any(0 <= distance <= 2 or utils.adjacent((y, x), (self.blstats.y, self.blstats.x))
+                    for distance, y, x, _, _ in self.get_visible_monsters()):
             strength = {'healing': 1, 'extra healing': 2, 'full healing': 3}
             potions = [i for i in self.inventory.items if i.is_unambiguous() and
                        i.category == nh.POTION_CLASS and i.object.name in strength and
