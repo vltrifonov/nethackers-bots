@@ -570,7 +570,8 @@ DITCH_PET_BUDGET = 300
 #   the samurai fainted 30-80 times. Its hunger-confused dog also bites (56 -> 24 HP in one replay).
 # The pet left on Dlvl 2 is met again only at the dive (XL 8): after ~15k turns away dog.c:524-545
 # mon_catchup_elapsed_time makes it wild, and a pony or little dog is harmless to an XL 8 fighter.
-DITCH_PET_ROLES = frozenset((Character.KNIGHT, Character.SAMURAI))
+# Keep the Knight’s pony as protection during the opening grind.
+DITCH_PET_ROLES = frozenset((Character.SAMURAI,))
 DITCH_PET_TRIES = 3            # attempts when the pet didn't follow us down (keepdogs needs it adjacent)
 DITCH_RETRY_WAIT = 400         # DITCH_RETRY: turns before another try after one ran out of time
 # dogmove.c:361-395: confused at hungrytime + 500, starves at + 750; don't herd a pet that is in that
