@@ -5261,6 +5261,22 @@ class DiveLogic:
             return False
         return True
 
+    def _pet_return_stair(self, level, first):
+        """Use visible upstairs before a remembered entry hidden under the hero."""
+        dis = self.agent.bfs()
+        rejected = getattr(self, '_pet_blocked_return_stairs', ())
+        key = level.key()
+        candidates = []
+        for point in zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()):
+            destination = level.stair_destination.get(point)
+            if dis[point] >= 0 and (key, point) not in rejected and (destination is None or destination[0] == first):
+                candidates.append((0, dis[point], point))
+        for point, destination in level.stair_destination.items():
+            if (destination is not None and destination[0] == first and level.objects[point] == -1
+                    and dis[point] >= 0 and (key, point) not in rejected):
+                candidates.append((1, dis[point], point))
+        return min(candidates)[2] if candidates else None
+
     @Strategy.wrap
     def ditch_pet_strategy(self):
         agent = self.agent
@@ -5318,16 +5334,22 @@ class DiveLogic:
             return
         # the '<' we arrived on is under us, so the map's objects don't show it until we step off: the
         # arrival itself recorded it as the way back to Dlvl 1 (Agent.move stair_destination)
-        ups = [tuple(p) for p, dest in level.stair_destination.items() if dest is not None and dest[0] == first]
-        ups += [p for p in zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()) if p not in ups]
-        if not ups:
+        up = self._pet_return_stair(level, first)
+        if up is None:
             self._ditch_state = 3
             return
-        y, x = ups[0]
-        if pos != (y, x):
-            agent.go_to(y, x)
+        if pos != up:
+            agent.go_to(*up)
         elif not pet_adjacent:
-            agent.move('<')
+            try:
+                agent.move('<')
+            except AssertionError:
+                if "You can't go up here" not in agent.message:
+                    raise
+                level.stair_destination.pop(pos, None)
+                self.__dict__.setdefault('_pet_blocked_return_stairs', set()).add((key, pos))
+                agent.log(f'DITCH pet: ignoring a rejected return stair at {pos}')
+                agent.search()
         else:
             agent.search()   # let it wander off
 
