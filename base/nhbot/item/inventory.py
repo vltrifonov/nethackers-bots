@@ -1620,6 +1620,39 @@ class Inventory:
 
         return possible_wand_types
 
+    @Strategy.wrap
+    def drink_gain_level(self):
+        agent = self.agent
+        char = agent.character
+        prop = char.prop
+        if (char.role != Character.RANGER or char.race != Character.GNOME
+                or prop.blind or prop.hallu or prop.polymorph or prop.stun or prop.confusion
+                or agent.blstats.experience_level >= 30 or agent.blstats.hunger_state >= Hunger.WEAK
+                or agent.blstats.carrying_capacity >= 4 or agent._hurt_recently(2)
+                or agent.blstats.prop_mask & nh.BL_MASK_STRNGL
+                or agent.global_logic.dive._near_hostiles(radius=2)):
+            yield False
+        potion = next((item for item in self.items if item.category == nh.POTION_CLASS
+                       and item.is_unambiguous() and item.object.name == 'gain level'
+                       and item.shop_status == Item.NOT_SHOP
+                       and re.match(r'^(?:(?:an?|[0-9]+) )?(?:blessed|uncursed) potions? of gain level\b',
+                                    item.text or '')), None)
+        if potion is None:
+            yield False
+        yield True
+        letter = self.items.get_letter(potion)
+
+        def select_potion():
+            environmental_sources = ('Drink from the fountain?', 'Drink from the sink?', 'Drink the water around you?')
+            while agent.single_message.startswith(environmental_sources):
+                yield 'n'
+            if agent.single_message.startswith('What do you want to drink?'):
+                yield letter
+
+        agent.log(f'RANGER using the confirmed level potion {potion.text!r}')
+        with agent.atom_operation():
+            agent.step(A.Command.QUAFF, select_potion())
+
     @utils.debug_log('inventory.read_enchant_armor')
     @Strategy.wrap
     def read_enchant_armor(self):

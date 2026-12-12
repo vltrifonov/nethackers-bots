@@ -1030,6 +1030,7 @@ class GlobalLogic:
                 self.agent.inventory.wear_best_stuff().every(25)
                 .condition(lambda: jf_config.ARMOR_UP and self.dive.diving and not self.dive.levitating() and
                            not self.dive._near_hostiles(radius=6)),
+                self.agent.inventory.drink_gain_level(),
                 self.agent.inventory.read_enchant_armor().every(10)
                 .condition(lambda: jf_config.ARMOR_UP and not self.dive._near_hostiles(radius=6)),
                 # opp-items (GENOCIDE_POLICY): a known scroll of genocide proven not cursed is read at once
