@@ -1704,13 +1704,14 @@ class Agent:
 
         return ret
 
-    def bfs(self, y=None, x=None, force_squeeze=False):
+    def bfs(self, y=None, x=None, force_squeeze=False, *, allow_safe_traps=False):
         if y is None:
             y = self.blstats.y
         if x is None:
             x = self.blstats.x
 
-        if not force_squeeze and self.last_bfs_step == self.step_count and y == self.blstats.y and \
+        if not (force_squeeze or allow_safe_traps) and self.last_bfs_step == self.step_count and \
+                y == self.blstats.y and \
                 x == self.blstats.x:
             return self.last_bfs_dis.copy()
 
@@ -1724,7 +1725,9 @@ class Agent:
         if jf_config.HAZARD_FIXES and self.inventory.items.gloves is None:
             walkable &= ~(level.petrify_until > self.blstats.time)
 
-        if self._last_turn - self._allow_walking_through_traps_turn > 50:
+        if allow_safe_traps:
+            walkable &= ~utils.isin(level.objects, self.UNSAFE_TRAPS | self.LEVEL_EXIT_TRAPS)
+        elif self._last_turn - self._allow_walking_through_traps_turn > 50:
             walkable &= ~utils.isin(level.objects, G.TRAPS)
         elif jf_config.SAFE_TRAP_WALK:
             # walking through known traps is a last resort: never into the ones that can wreck the game
@@ -1774,7 +1777,7 @@ class Agent:
                         can_squeeze=can_squeeze,
                         )
 
-        if y == self.blstats.y and x == self.blstats.x and not force_squeeze:
+        if y == self.blstats.y and x == self.blstats.x and not (force_squeeze or allow_safe_traps):
             self.last_bfs_dis = dis
             self.last_bfs_step = self.step_count
 
