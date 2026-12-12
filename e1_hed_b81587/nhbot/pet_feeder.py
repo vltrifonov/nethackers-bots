@@ -67,7 +67,8 @@ class HungryPetFeeder:
     def _named_hunger_attack(self, message):
         """Match an explicit bite by the same pet named in a recent hunger message."""
         agent = self.agent
-        if agent.character.role != Character.RANGER or agent.character.race != Character.GNOME:
+        if (agent.character.role != Character.RANGER or agent.character.race != Character.GNOME
+                or agent.blstats.carrying_capacity >= 4):
             return False
         history = agent._message_history[-4:] + [message]
         for entry in reversed(history):
