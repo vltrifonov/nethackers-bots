@@ -12,6 +12,7 @@ import re
 import nle.nethack as nh
 
 from . import utils
+from .character import Character
 from .glyph import G, MON, Hunger
 from .strategy import Strategy
 
@@ -25,6 +26,9 @@ PLAIN_FOOD = frozenset((
 # mhitu.c hitmsg names the hero hit with an exclamation; mhitm uses a target.
 PET_ATTACK = re.compile(r"\b(?:The|Your) (kitten|housecat|large cat|little dog|dog|large dog) "
                         r"(?:bites|hits|kicks|butts)!", re.IGNORECASE)
+
+_NAMED_PET_EVENT = re.compile(
+    r"(?:^|(?<=[.!?])\s+)([A-Z][A-Za-z' -]{0,40}) (is confused from hunger\.|eats\b)")
 
 
 class HungryPetFeeder:
@@ -60,6 +64,19 @@ class HungryPetFeeder:
                 return None
         return sy, sx
 
+    def _named_hunger_attack(self, message):
+        """Match an explicit bite by the same pet named in a recent hunger message."""
+        agent = self.agent
+        if agent.character.role != Character.RANGER or agent.character.race != Character.GNOME:
+            return False
+        history = agent._message_history[-4:] + [message]
+        for entry in reversed(history):
+            for name, event in reversed(_NAMED_PET_EVENT.findall(entry)):
+                attack = rf"(?:^|[.!?]\s+){re.escape(name)} (?:bites|hits|kicks|butts)!"
+                if re.search(attack, message):
+                    return event == 'is confused from hunger.'
+        return False
+
     def _plan(self):
         agent = self.agent
         bl = agent.blstats
@@ -71,8 +88,10 @@ class HungryPetFeeder:
             return None
         # A hunger message alone is not enough reason to spend the hero's last
         # ration. Feed only once the hungry pet has actually attacked us.
-        attack = PET_ATTACK.search(agent.message or "")
-        if attack is None:
+        message = agent.message or ""
+        attack = PET_ATTACK.search(message)
+        named = attack is None and self._named_hunger_attack(message)
+        if attack is None and not named:
             return None
         # Preserve the existing Knight keeper's radius; combat/escape takes priority.
         tracker = agent.monster_tracker
@@ -85,11 +104,14 @@ class HungryPetFeeder:
             return None
         y0, x0 = int(bl.y), int(bl.x)
         pets = []
-        for y, x in zip(*utils.isin(agent.glyphs, G.PETS).nonzero()):
+        visible_pets = list(zip(*utils.isin(agent.glyphs, G.PETS).nonzero()))
+        if named and len(visible_pets) != 1:
+            return None
+        for y, x in visible_pets:
             name = MON.permonst(agent.glyphs[y, x]).mname
-            # Melee hit must come from an adjacent pet of the reported species.
-            if name == attack.group(1).lower() and \
-                    max(abs(int(y) - y0), abs(int(x) - x0)) == 1:
+            # A named attack uses the lone visible pet, which must still be a tame cat or dog in reach.
+            matches = name in PETS if named else name == attack.group(1).lower()
+            if matches and max(abs(int(y) - y0), abs(int(x) - x0)) == 1:
                 pets.append((int(y), int(x)))
         if len(pets) != 1:
             return None
