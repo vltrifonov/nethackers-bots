@@ -1,0 +1,47 @@
+name: Evaluate 13 NetHackers competition submissions
+on:
+  push:
+    branches: [codex/arena-dec12-submissions]
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"key": "dec12-healer-and-ranger-guarded-throw", "commit": "7ee2eb26617b413e1ce17fb8add255e25fe5c59c", "identity": "ran-gno-neu-fem"}, {"key": "dec12-healer-and-ranger", "commit": "3bd1491ddc89b1a6f6d72b193e7030b2d272b223", "identity": "ran-gno-neu-fem"}, {"key": "dec12-healer-bounded-mines-return", "commit": "c9db68275b1a12cca3a584fce7ce0db8145f6de1", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-mines-camp-return", "commit": "38a12d73d59921aa910adc9203e8cd515be096ac", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-mines-safe-diagonal", "commit": "728f0cc4d5388ecf9592e65dd4febb68ae07de36", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-mines-witnesses", "commit": "9e8c906a52f7fcbac0f1abf0d61a53385e413584", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-observed-mines-return", "commit": "df09af92e4d61fb80b1eba00f8cead000cbbfa63", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-projectile-cover", "commit": "3a7d2d05012392eb5e1ff4cabfc33155966d9e87", "identity": "hea-gno-neu-mal"}, {"key": "dec12-healer-reserve-digging-wand", "commit": "d390ffed137e6fc65fe85fd10792a859c0511529", "identity": "hea-gno-neu-mal"}, {"key": "dec12-knight-keep-pony", "commit": "8d8f43232bdb2a8f802d101b6322f46fa013f1af", "identity": "kni-hum-law-fem"}, {"key": "dec12-ranger-gnome-level-potion", "commit": "e998d5e821ef5eb2d939f73d4a51a868bb9138ff", "identity": "ran-gno-neu-fem"}, {"key": "dec12-ranger-guarded-shelter", "commit": "990882e168c07efa47c6b5baed63b5c3e354148c", "identity": "ran-orc-cha-mal"}, {"key": "dec10-kni-hum-law-fem-keep-pony-research", "commit": "d4a4ce32920442a7d4247e7c46d9f55eb7932825", "identity": "kni-hum-law-fem"}]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.commit }}
+          persist-credentials: false
+      - name: Evaluate exact bot source on the pinned arena
+        env:
+          BOT: ${{ matrix.commit }}
+          OBJECTIVE: ${{ matrix.identity }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BOT"
+          mkdir -p "$RUNNER_TEMP/solution" "$RUNNER_TEMP/evidence"
+          git archive "$BOT" | tar -xf - -C "$RUNNER_TEMP/solution"
+          printf '%s\n' "$BOT" > "$RUNNER_TEMP/evidence/source-commit.txt"
+          python3 -m venv "$RUNNER_TEMP/nh"
+          "$RUNNER_TEMP/nh/bin/pip" install -q 'git+https://github.com/dunnolab/nethackers.git@60eef8968b1e5c8bbe33a322e1392902520608d3'
+          "$RUNNER_TEMP/nh/bin/nethackers" --prod eval "$RUNNER_TEMP/solution" --objective "$OBJECTIVE" --output json > "$RUNNER_TEMP/evidence/evidence.json"
+      - name: Save official evaluation evidence
+        if: always()
+        env:
+          GH_WORKFLOW_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+          BOT_KEY: ${{ matrix.key }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cd "$RUNNER_TEMP/evidence"
+          printf '%s\n' "$JOB_STATUS" > status.txt
+          git init -q
+          git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm 'Record official arena evaluation'
+          git -c credential.helper= -c 'credential.helper=!f() { printf "username=x-access-token\npassword=%s\n" "$GH_WORKFLOW_TOKEN"; }; f' push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/codex/arena-dec12-results/$BOT_KEY"
