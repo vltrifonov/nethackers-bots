@@ -1051,6 +1051,9 @@ class GlobalLogic:
             .preempt(self.agent, [
                 self.agent.fight2(),
             ])
+            .preempt(self.agent, [
+                self.agent.eat_sheltered_ration(),
+            ])
             # Observed hunger-confused cat/dog hit: bounded plain-food rescue.
             .preempt(self.agent, [self.pet_feeder.strategy()])
             # Knight only: throw the kit's apples/carrots to the pony before hunger confuses it into

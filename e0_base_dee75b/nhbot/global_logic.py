@@ -1049,6 +1049,9 @@ class GlobalLogic:
             .preempt(self.agent, [
                 self.agent.fight2(),
             ])
+            .preempt(self.agent, [
+                self.agent.eat_sheltered_ration(),
+            ])
             # Knight only: throw the kit's apples/carrots to the pony before hunger confuses it into
             # attacking us (dogmove.c dog_hunger / mfndpos ALLOW_U); no-op for every other role
             .preempt(self.agent, [

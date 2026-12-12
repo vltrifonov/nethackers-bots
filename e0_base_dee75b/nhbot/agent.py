@@ -3710,6 +3710,38 @@ class Agent:
             return
         yield False
 
+    @Strategy.wrap
+    def eat_sheltered_ration(self):
+        """Feed a Weak Ranger before an Elbereth fight hold can lead to fainting."""
+        bl, char = self.blstats, self.character
+        if (char.role != Character.RANGER or bl.hunger_state != Hunger.WEAK
+                or char.prop.blind or char.prop.polymorph or bl.carrying_capacity >= 4
+                or int(bl.prop_mask) & nh.BL_MASK_STRNGL):
+            yield False
+        if self.current_level().dungeon_number not in (
+                Level.DUNGEONS_OF_DOOM, Level.GNOMISH_MINES, Level.QUEST, Level.SOKOBAN):
+            yield False
+        dive = self.global_logic.dive
+        if (self.inventory.engraving_below_me or '').lower() != 'elbereth' or \
+                dive.shot_recently() or self._hurt_recently(2):
+            yield False
+        hostiles = self.get_visible_monsters()
+        if (char.prop.hallu and hostiles) or any(dive._ignores_elbereth(m[3]) or dive._lawful_minion(m[3])
+                                               for m in hostiles):
+            yield False
+        nutrition = self.inventory.BUY_FOOD_NUTRITION
+        ration = max(
+            (item for item in self.inventory.items
+             if item.category == nh.FOOD_CLASS and item.is_unambiguous() and item.object.name in nutrition and
+             item.shop_status == Item.NOT_SHOP and item.status != Item.CURSED),
+            key=lambda item: nutrition[item.object.name],
+            default=None,
+        )
+        if ration is None:
+            yield False
+        yield True
+        self.inventory.eat(ration)
+
     @utils.debug_log('eat_deep')
     @Strategy.wrap
     def eat_deep(self):
