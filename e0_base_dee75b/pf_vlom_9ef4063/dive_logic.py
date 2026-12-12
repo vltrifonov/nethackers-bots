@@ -3184,7 +3184,7 @@ class DiveLogic:
         if agent.character.prop.blind or agent.character.prop.hallu:
             return []
         mask = agent.monster_tracker.peaceful_monster_mask & utils.isin(agent.glyphs, self._dwarf_glyphs())
-        if not mask.any():
+        if not mask.any() or self._early_healer_hunt_has_witnesses():
             return []
         dis = agent.bfs()
         out = [(int(y), int(x)) for y, x in zip(*mask.nonzero()) if self._neighbour_distance(dis, y, x) is None]
@@ -3370,12 +3370,24 @@ class DiveLogic:
             return False
         return True
 
+    def _early_healer_hunt_has_witnesses(self):
+        """Avoid provoking a group in the first Mines tool fight."""
+        agent = self.agent
+        char = agent.character
+        if (char.role != Character.HEALER or char.race != Character.GNOME or
+                agent.current_level().dungeon_number != Level.GNOMISH_MINES or
+                agent.blstats.experience_level >= GRIND_HUNT_XL):
+            return False
+        mask = agent.monster_tracker.peaceful_monster_mask & utils.isin(agent.glyphs, G.MONS)
+        humanoids = sum(bool(MON.permonst(glyph).mflags1 & MON.M1_HUMANOID) for glyph in agent.glyphs[mask])
+        return humanoids > 1
+
     def _hunt_targets(self):
         """Peaceful dwarves worth attacking now: diggers only in a GRIND_HUNT_DIGGERS_ONLY grind, and (ALIGN_BUDGET)
         only while the budget also covers the other peaceful dwarves in view, which turn hostile at the attack."""
         targets = self._peaceful_dwarves()
-        if not targets:
-            return targets
+        if not targets or self._early_healer_hunt_has_witnesses():
+            return []
         key = self.agent.current_level().key()
         if self._grind_hunting() and GRIND_HUNT_DIGGERS_ONLY:
             targets = [t for t in targets if self._is_digger(key, (t[1], t[2]))]
