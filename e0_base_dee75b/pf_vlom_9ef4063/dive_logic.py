@@ -614,6 +614,7 @@ class DiveLogic:
         self._dig_blocked_until = -1       # turn until which applying the pick-axe isn't retried
         self._fetch = None                 # (level key, (y, x), turn started) of a known pick-axe
         self._fetch_given_up = set()       # (level key, (y, x)) of pick-axes not worth another trip
+        self._mines_piles_without_tools = set()
         self._fetch_scan_turn = -10 ** 9   # last turn the levels were scanned for pick-axes
         self._bad_dig_spots = set()        # (level key, (y, x)) where a boulder etc. blocks digging
         self._dead_traps = set()           # (level key, (y, x)) trap doors '>' didn't take us through
@@ -1280,6 +1281,25 @@ class DiveLogic:
 
         if RETURN_FIX and self._dig_out():
             return
+
+        if dnum == Level.GNOMISH_MINES:
+            recovery = getattr(self, '_mines_recovery', None)
+            if recovery is not None and recovery[0] == level.key():
+                key, deadline = recovery
+                if bl.time < deadline:
+                    self._task('return to main dungeon')
+                    self.return_to_main_dungeon(recovery_deadline=deadline)
+                    arrived = agent.current_level()
+                    if arrived.key() != key:
+                        self._mines_recovery = None
+                        if arrived.dungeon_number == Level.DUNGEONS_OF_DOOM:
+                            self.mines_done = True
+                            self._mines_skipped_camp = key
+                    return
+                self._mines_recovery = None
+                self._mines_recovery_timed_out = key
+            if self._start_boxed_mines_return(level):
+                return
 
         if self.should_fetch_digging_tool():
             self._task('fetch digging tool')
@@ -2230,7 +2250,10 @@ class DiveLogic:
             # pocket whose only way out was a trap and searched it for 4000 turns with the '>' in view
             if seen and jf_config.TRAP_LAST_RESORT > 0 and self._walk_through_traps():
                 return
-            reachable = lambda: any(agent.bfs()[p] != -1 for p in self._stairs_down(agent.current_level()))
+            def reachable():
+                current = agent.current_level()
+                return (any(agent.bfs()[p] != -1 for p in self._stairs_down(current))
+                        or self._boxed_mines_return_ready())
             if self.exploration(0).until(agent, reachable).run(return_condition=True):
                 return
             if not seen and level.level_number >= MINES_MIN_LEVELS:
@@ -2834,6 +2857,8 @@ class DiveLogic:
                 if any(self.is_digging_tool(i, shield_worn) for i in flatten_items(level.items[y, x])):
                     found.append((key, (int(y), int(x))))
         for key, (y, x) in self.tool_spots:
+            if key == getattr(self, '_mines_skipped_camp', None):
+                continue
             if jf_config.SHOP_GUARD and key in self.agent.levels and self.agent.levels[key].shop[y, x]:
                 continue   # a dwarf dying in a shop leaves its pick to the shopkeeper (and pickups skip shop floors)
             if (key, (y, x)) not in self._fetch_given_up and (key, (int(y), int(x))) not in found and \
@@ -2922,6 +2947,8 @@ class DiveLogic:
         agent.inventory.pickup_and_drop_items().run()
         if self.digging_tool() is None:
             agent.log(f'DIVE no usable digging tool at {(y, x)} on {key}')
+            if key[0] == Level.GNOMISH_MINES:
+                self._mines_piles_without_tools.add(key)
         else:
             agent.log(f'DIVE picked up {self.digging_tool().text!r}')
         self._fetch_given_up.add((key, (y, x)))
@@ -3611,8 +3638,10 @@ class DiveLogic:
         ok = self._hunt_level_ok(level) and level.level_number <= MINES_CAMP_MAX_LEVEL
         bl = agent.blstats
         if ok and t - started < budget and bl.hitpoints >= 0.5 * bl.max_hitpoints:
-            stop = lambda: bool(self._hunt_targets()) or (APPROACH_DWARVES and bool(self._unreachable_dwarves())) or \
-                self.digging_tool() is not None or self._fetch_scan_turn < 0 or agent.blstats.time - started >= budget
+            def stop():
+                return (bool(self._hunt_targets()) or (APPROACH_DWARVES and bool(self._unreachable_dwarves()))
+                        or self.digging_tool() is not None or self._fetch_scan_turn < 0
+                        or agent.blstats.time - started >= budget or self._boxed_mines_return_ready())
             # the unexplored parts first; an explored level is patrolled (wandering dwarves come into view; the
             # exploration's wall searching would stand still)
             self._task('camp: search for dwarves')
@@ -3646,7 +3675,9 @@ class DiveLogic:
             if agent.current_level().key() != key:
                 self._camp_moves.pop(k, None)
             return
-        reachable = lambda: any(agent.bfs()[p] != -1 for p in self._camp_stairs(agent.current_level(), direction))
+        def reachable():
+            return (any(agent.bfs()[p] != -1 for p in self._camp_stairs(agent.current_level(), direction))
+                    or self._boxed_mines_return_ready())
         if not self.exploration(None).until(agent, self._budgeted(reachable)).run(return_condition=True):
             agent.search()
 
@@ -4779,7 +4810,81 @@ class DiveLogic:
         agent.move(agent.calc_direction(pos[0], pos[1], y, x))
         return True
 
-    def return_to_main_dungeon(self):
+    def _boxed_mines_return_exits(self, level):
+        """Leave an isolated first-floor pocket when a known return is still possible."""
+        agent = self.agent
+        key = level.key()
+        if (level.dungeon_number != Level.GNOMISH_MINES or level.level_number != 1
+                or agent.character.role != Character.HEALER or agent.character.race != Character.GNOME
+                or key == getattr(self, '_mines_recovery_timed_out', None)
+                or self.turns_on_level() < 180 or self.digging_tool() is not None):
+            return []
+        # Give an unchecked camp its normal time to yield a tool before withdrawing.
+        if self.turns_on_level() < CAMP_VISIT_TURNS and key not in self._mines_piles_without_tools:
+            return []
+        dis = agent.bfs()
+        if int((dis >= 0).sum()) > 6 or any(dis[stairs] >= 0 for stairs in self._stairs_down(level)):
+            return []
+        exits = list(zip(*utils.isin(level.objects, G.STAIR_UP).nonzero()))
+        return [] if any(dis[stairs] >= 0 for stairs in exits) else exits
+
+    def _boxed_mines_return_ready(self):
+        exits = self._boxed_mines_return_exits(self.agent.current_level())
+        return self._find_mines_return_step(exits, require_diagonal=True) is not None
+
+    def _start_boxed_mines_return(self, level):
+        return self._recover_mines_return_step(self._boxed_mines_return_exits(level), start_return=True)
+
+    def _find_mines_return_step(self, exits, *, require_diagonal=False):
+        """Follow the return route past a corner that merely looks blocked to BFS."""
+        agent = self.agent
+        level = agent.current_level()
+        prop = agent.character.prop
+        if (not exits or level.dungeon_number != Level.GNOMISH_MINES or agent.inventory.items.total_weight <= 600
+                or prop.blind or prop.hallu or prop.stun or prop.confusion or prop.polymorph or agent.in_pit()):
+            return None
+        bl = agent.blstats
+        here = int(bl.y), int(bl.x)
+        live = agent.bfs()
+        attempted = getattr(self, '_tight_mines_return_attempts', ())
+        for stairs in exits:
+            back = agent.bfs(*stairs, force_squeeze=True, allow_safe_traps=True)
+            if back[here] <= 0:
+                continue
+            for point in agent.neighbors(*here, shuffle=False):
+                attempt = (level.key(), here, point)
+                if (back[point] != back[here] - 1 or level.objects[point] not in PLAIN_FLOOR
+                        or level.intact_doors[point] or level.shop[point] or level.forbidden[point]
+                        or level.forbidden_until[point] > bl.time or agent.monster_tracker.monster_mask[point]
+                        or agent.glyphs[point] in G.BOULDER or agent.glyphs[point] in G.PETS
+                        or (require_diagonal and live[point] == 1) or attempt in attempted):
+                    continue
+                corners = ((here[0], point[1]), (point[0], here[1]))
+                if live[point] != 1 and (here[0] == point[0] or here[1] == point[1]
+                                         or level.intact_doors[here] or level.objects[here] not in PLAIN_FLOOR
+                                         or not any(level.walkable[q] and level.objects[q] in PLAIN_FLOOR
+                                                    for q in corners)):
+                    continue
+                return attempt
+        return None
+
+    def _recover_mines_return_step(self, exits, *, start_return=False):
+        attempt = self._find_mines_return_step(exits, require_diagonal=start_return)
+        if attempt is None:
+            return False
+        key, here, point = attempt
+        agent = self.agent
+        attempted = self.__dict__.setdefault('_tight_mines_return_attempts', set())
+        attempted.add(attempt)
+        agent.log(f'RETURN crossing the Mines passage from {here} to {point}')
+        agent.direction(*point)
+        if agent.current_level().key() == key and (agent.blstats.y, agent.blstats.x) == point:
+            attempted.discard(attempt)
+            if start_return:
+                self._mines_recovery = (key, agent.blstats.time + EXPLORE_REPLAN_TURNS)
+        return True
+
+    def return_to_main_dungeon(self, *, recovery_deadline=None):
         """Back to the main line from a side branch: up out of the Mines, down out of Sokoban."""
         agent = self.agent
         level = agent.current_level()
@@ -4803,9 +4908,16 @@ class DiveLogic:
                         exits.append((int(p[0]), int(p[1])))
         if exits and self._take_stairs(exits, direction):
             return
-        self.exploration(None).until(agent, self._budgeted(lambda: any(
-            agent.bfs()[p] != -1 for p in zip(*utils.isin(agent.current_level().objects,
-                                                           stairs).nonzero())))).run()
+        if recovery_deadline is not None and direction == '<' and self._recover_mines_return_step(exits):
+            return
+        def reachable():
+            return any(agent.bfs()[p] != -1 for p in zip(*utils.isin(agent.current_level().objects, stairs).nonzero()))
+
+        replanned = self._budgeted(reachable)
+        if recovery_deadline is None:
+            self.exploration(None).until(agent, replanned).run()
+        else:
+            self.exploration(None).until(agent, lambda: agent.blstats.time >= recovery_deadline or replanned()).run()
 
     def leave_quest(self):
         """Home 1 is banked on arrival; walk back through the portal and keep diving."""
