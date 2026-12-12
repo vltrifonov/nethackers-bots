@@ -600,6 +600,7 @@ class DiveLogic:
         self._guard_weak_since = None      # turn the current Weak spell began (FAINT_GUARD_IDLE)
         self._guard_hold_until = -1        # keep holding the faint guard's Elbereth until this turn (IDLE)
         self._ranged_hit_turn = -10 ** 9   # last turn a missile, wand or ray hit us (RANGED_ON_ELB)
+        self._recent_projectile_volley = None  # last observed projectile at our square
         self._hold_squares = set()         # (level key, y, x) where a hold (faint guard, Elbereth rest) stood
         self._last_update_turn = 0
         self.pet_seen = {}                 # level key -> last turn a pet glyph was in view
@@ -728,7 +729,15 @@ class DiveLogic:
             if start > len(hist):
                 start = 0
             self._ranged_seen = len(hist)
-            m = self._RANGED_HIT.search(' '.join(hist[start:] + [agent.message]))
+            new_messages = ' '.join(hist[start:] + [agent.message])
+            m = self._RANGED_HIT.search(new_messages)
+            if (self.diving and agent.blstats.depth >= 10 and agent.character.role == Character.HEALER and
+                    agent.character.race == Character.GNOME and key == self._last_key):
+                projectile_messages = ' '.join(hist[start:])
+                volley = self._PROJECTILE_VOLLEY.search(projectile_messages)
+                if volley:
+                    name = None if 'Everything looks SO boring now' in projectile_messages else volley.group(1).casefold()
+                    self._recent_projectile_volley = (key, (agent.blstats.y, agent.blstats.x), turn, name)
             if m:
                 if turn - self._ranged_hit_turn > jf_config.RANGED_BREAK_TURNS:
                     agent.log(f'RANGED hit: holds and Elbereth waits off for {jf_config.RANGED_BREAK_TURNS} turns')
@@ -1451,6 +1460,11 @@ class DiveLogic:
     # mthrowu.c thitu: 'You are hit by <missile>'; buzz()/mbhitm: 'The bolt of lightning hits you!', 'The wand
     # hits you!'. Melee hits read 'The <monster> hits!' (no 'you').
     _RANGED_HIT = re.compile(r"You are hit by |\bhits you[!.]")
+
+    _PROJECTILE_VOLLEY = re.compile(
+        r"\b(?:The|An?) ([\w -]+?) (?:shoots|throws) (?:\d+|an?) (?:[\w -]+ )?"
+        r"(?:arrows?|darts?|daggers?|knives|spears?|bolts?)[.!]"
+    )
 
     def shot_recently(self):
         """RANGED_ON_ELB: a missile, wand or ray hit us within RANGED_BREAK_TURNS. Elbereth stops only melee
@@ -2564,6 +2578,10 @@ class DiveLogic:
         # finish an interrupted occupation. Use an instant escape or combat.
         if agent.character.prop.blind and agent._hurt_recently(2):
             return self._wand_escape(wand)
+        if wand is None and getattr(self, '_recent_projectile_volley', None) is not None:
+            covered = self._dig_outside_projectile_line(monsters)
+            if covered is not None:
+                return ('step', covered)
         # AT_ELBERETH_FIX + AT_DIG_RADIUS 2: one step further out too -- it is next to us after its move, before the
         # dig's first turn (at3 harness seed 0: a Grey-elf pair and a soldier 2 steps away; four digs started, each
         # stopped by their first attack, with a wield of Excalibur in between each time: 72 -> 11 HP, no pit)
@@ -2658,6 +2676,49 @@ class DiveLogic:
                 and self._eel_engraved >= self._eel_hold_turn:
             return False
         return self._eel_engraved < turn   # at most one engraving per turn
+
+    def _dig_outside_projectile_line(self, monsters):
+        """Move out of a recent projectile line before retrying an interrupted dig."""
+        agent = self.agent
+        bl = agent.blstats
+        char = agent.character
+        if (char.role != Character.HEALER or char.race != Character.GNOME or
+                char.prop.blind or char.prop.confusion or char.prop.stun or char.prop.polymorph or char.prop.hallu or
+                agent.in_pit() or bl.time < self._dig_walk_blocked_until):
+            return None
+        level = agent.current_level()
+        key, square, turn, name = self._recent_projectile_volley
+        here = (bl.y, bl.x)
+        if (key, square) != (level.key(), here) or bl.time - turn > 2:
+            return None
+        shooters = {(y, x) for _, y, x, mon, _ in monsters if mon.mname.casefold() == name}
+        # A visible archer can fire across a dark gap the pathfinder has yet to walk.
+        for y, x in zip(*utils.isin(agent.glyphs, G.MONS).nonzero()):
+            dy, dx = abs(y - bl.y), abs(x - bl.x)
+            if ((y, x) != here and 2 <= max(dy, dx) <= 6 and (dy == 0 or dx == 0 or dy == dx) and
+                    (name is None or MON.permonst(agent.glyphs[y, x]).mname.casefold() == name)):
+                shooters.add((y, x))
+        shooters = {p for p in shooters if not agent.monster_tracker.peaceful_monster_mask[p]}
+        if len(shooters) != 1 or self.digging_tool() is None:
+            return None
+        sy, sx = next(iter(shooters))
+        dy, dx = abs(sy - bl.y), abs(sx - bl.x)
+        distance = max(dy, dx)
+        if not (2 <= distance <= 6 and (dy == 0 or dx == 0 or dy == dx)):
+            return None
+        dis = agent.bfs()
+        options = []
+        for y, x in agent.neighbors(*here, shuffle=False):
+            dy, dx = abs(y - sy), abs(x - sx)
+            if (max(dy, dx) < distance or dy == 0 or dx == 0 or dy == dx or dis[y, x] != 1 or
+                    (y, x) in level.stair_destination or agent.monster_tracker.monster_mask[y, x] or
+                    agent.glyphs[y, x] in G.PETS or agent.glyphs[y, x] in G.TRAPS or
+                    level.objects[y, x] not in PLAIN_FLOOR or
+                    not self._diggable_spot(y, x) or
+                    any(max(abs(y - my), abs(x - mx)) <= 1 for _, my, mx, _, _ in monsters)):
+                continue
+            options.append((max(dy, dx), (y, x)))
+        return max(options)[1] if options else None
 
     def _wand_escape(self, wand):
         """('zap', wand) when a known wand of digging can hole the floor right here, else None (fight)."""
@@ -3881,6 +3942,11 @@ class DiveLogic:
             agent.go_to(*min(spots)[1])
             return True
         if tool is not None:
+            if self._recent_projectile_volley is not None and self.digging_wand() is None:
+                covered = self._dig_outside_projectile_line(agent.get_visible_monsters())
+                if covered is not None:
+                    self._escape_act(('step', covered))
+                    return True
             rest_below = GEHENNOM_DIG_REST_BELOW if self.in_gehennom() else DIG_REST_BELOW
             if agent.blstats.hitpoints < rest_below * agent.blstats.max_hitpoints and \
                     not (DIVE_REST and self._in_own_pit()):
